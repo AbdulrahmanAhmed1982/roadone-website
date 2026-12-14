@@ -1,0 +1,26 @@
+{
+  "siteUrl": "https://roadone.ae",
+  "defaultLang": "ar",
+  "reviewedDate": "2026-11-14",
+
+  "whatsapp": "971555551818",
+  "phone": "+971 55 555 1818",
+  "email": "info@roadone.ae",
+  "hours": { "ar": "الاثنين – السبت، 8:00 صباحاً – 6:00 مساءً", "en": "Monday – Saturday, 8:00 AM – 6:00 PM" },
+  "openingHours": { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:00" },
+  "licence": "",
+  "instagram": "roodone.tax",
+
+  "formEndpoint": "",
+
+  "showPlaceholders": false,
+
+  "_notes": {
+    "whatsapp": "Business WhatsApp in international format, digits only, e.g. 9715XXXXXXXX. When set, WhatsApp buttons appear site-wide and the enquiry form can send through WhatsApp.",
+    "formEndpoint": "Optional URL that accepts a JSON POST (your own API, or a form service once approved). When set, the form submits there and shows the confirmed success message.",
+    "showPlaceholders": "true = show clearly marked 'to be confirmed' slots for missing business details (pre-launch review). Set to false before launch to hide them.",
+    "instagram": "Confirmed by the business: @roodone.tax.",
+    "licence": "Not published: the business confirmed it is not needed. Leave empty.",
+    "openingHours": "Machine-readable hours for structured data; keep in step with hours.ar / hours.en."
+  }
+}

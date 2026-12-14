@@ -1,0 +1,15 @@
+{
+  "name": "roadone-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Road One Tax Consultancy — bilingual (Arabic/English) static website",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "content": "python3 scripts/extract-content.py",
+    "images": "node scripts/make-images.cjs",
+    "build": "node src/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "node scripts/check.cjs"
+  }
+}
