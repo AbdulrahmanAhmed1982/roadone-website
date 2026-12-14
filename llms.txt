@@ -1,0 +1,41 @@
+# Road One Tax Consultancy (روود ون للإستشارات الضريبية)
+
+> Tax consultancy for businesses and entrepreneurs in the UAE: Corporate Tax, VAT, tax returns, e-invoicing and compliance reviews. Based in Abu Dhabi, United Arab Emirates. Website available in Arabic (/ar/) and English (/en/).
+
+Road One is a private tax advisory firm. It is not a government authority and does not claim to be an accredited e-invoicing service provider. Content on the site is general educational information reviewed on 14 November 2026, not individual tax advice.
+
+## Services
+- [Corporate Tax Registration](https://roadone.ae/en/services/corporate-tax/): Understand registration requirements and prepare the information and documents for your application.
+- [Corporate Tax Returns](https://roadone.ae/en/services/tax-returns/): Organise the information behind your return and check it against your financial records.
+- [Value Added Tax (VAT)](https://roadone.ae/en/services/vat/): Assess your VAT position: registration, returns, invoices and records.
+- [E-Invoicing Readiness](https://roadone.ae/en/services/einvoicing/): Assess readiness for UAE e-invoicing and prepare a requirements checklist.
+- [Tax Readiness & Compliance Review](https://roadone.ae/en/services/tax-compliance/): A structured review of your tax information to find what needs attention.
+- [Tax Registration Amendments & Deregistration](https://roadone.ae/en/services/registration-updates/): Update your tax registration, or prepare for deregistration, when your business changes.
+- [Advice on Tax Notifications & Penalties](https://roadone.ae/en/services/tax-notices/): Understand a notice, organise your evidence and identify the deadlines that apply.
+
+## Guides
+- [How Do You Know Whether Your Business Needs to Register for VAT?](https://roadone.ae/en/insights/vat-registration-threshold/): VAT
+- [Corporate Tax in the UAE: Revenue vs. Taxable Income](https://roadone.ae/en/insights/corporate-tax-revenue-vs-taxable-income/): Corporate Tax
+- [Small Business Relief: What Changed in the UAE in 2026?](https://roadone.ae/en/insights/small-business-relief-2029/): Corporate Tax
+- [When Must You Register and File Returns? A Simple Tax Deadline Guide](https://roadone.ae/en/insights/uae-tax-deadlines-guide/): Tax Deadlines
+- [E-Invoicing in the UAE: What Does the Phased Rollout in 2027 Mean?](https://roadone.ae/en/insights/einvoicing-2027-phased-rollout/): E-Invoicing
+- [Seven Common VAT Mistakes and How to Review Them](https://roadone.ae/en/insights/common-vat-mistakes/): Tax Compliance
+- [How to Prepare Your Records for a Tax Compliance Review](https://roadone.ae/en/insights/prepare-records-for-tax-compliance-review/): Compliance Management
+- [Setting Up a New Company in the UAE: A Tax Checklist from Day One](https://roadone.ae/en/insights/new-company-tax-checklist/): New Businesses
+
+## Company
+- [About](https://roadone.ae/en/about/)
+- [Industries served](https://roadone.ae/en/industries/)
+- [FAQs](https://roadone.ae/en/faq/)
+- [Book a consultation](https://roadone.ae/en/book-consultation/)
+- [Contact](https://roadone.ae/en/contact/)
+
+## Arabic edition
+- [الرئيسية](https://roadone.ae/ar/)
+- [التسجيل في ضريبة الشركات](https://roadone.ae/ar/services/corporate-tax/)
+- [الإقرارات الضريبية لضريبة الشركات](https://roadone.ae/ar/services/tax-returns/)
+- [ضريبة القيمة المضافة VAT](https://roadone.ae/ar/services/vat/)
+- [الاستعداد للفوترة الإلكترونية](https://roadone.ae/ar/services/einvoicing/)
+- [فحص الجاهزية والامتثال الضريبي](https://roadone.ae/ar/services/tax-compliance/)
+- [تعديل البيانات وإلغاء التسجيل الضريبي](https://roadone.ae/ar/services/registration-updates/)
+- [الاستشارات بشأن الإشعارات والغرامات](https://roadone.ae/ar/services/tax-notices/)
