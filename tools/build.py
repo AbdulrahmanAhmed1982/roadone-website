@@ -25,6 +25,7 @@ from content_services import GROUPS, SERVICES, SVC  # noqa: E402
 from content_taxes import TAXES, TAX, KEY_DATES, NEWS, SRC, SRC_NAMES, REVIEWED, REVIEWED_TXT, src as src_of  # noqa: E402
 from content_pages import PAGES, FEATURES  # noqa: E402
 from content_intl import INTL, SLUGS  # noqa: E402
+from content_packages import PACKAGES, PKG_UI, PER, price_txt, all_plans  # noqa: E402
 
 # ----------------------------------------------------------------------------- config
 SITE_URL = 'https://abdulrahmanahmed1982.github.io/roadone-website'  # change when roadone.ae goes live
@@ -35,6 +36,11 @@ PHONE_HREF = '+971555551818'
 EMAIL = 'info@roadone.ae'
 INSTAGRAM = 'https://www.instagram.com/roadone.tax/'
 INSTAGRAM_HANDLE = '@roadone.tax'
+LINKEDIN = ''  # company LinkedIn URL: leave empty until the page exists (icon shows as "coming soon")
+# Lead forms: set FORM_ENDPOINT to a CRM / webhook URL (HubSpot, Zoho, Odoo, Make, Zapier, Formspree...).
+# Empty = enquiries are handed off to WhatsApp. FORM_FORMAT: 'json' or 'form' (application/x-www-form-urlencoded).
+FORM_ENDPOINT = ''
+FORM_FORMAT = 'json'
 TODAY = dt.date.fromisoformat(REVIEWED)
 ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT / 'src'
@@ -94,6 +100,9 @@ ICONS = {
     'news': '<rect x="3" y="5" width="15" height="15" rx="2"/><path d="M18 9h3v9a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/>',
     'spark': '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
     'flag': '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    'linkedin': '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+    'x': '<path d="M6 6l12 12M18 6 6 18"/>',
+    'tag': '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/>',
 }
 
 
@@ -193,7 +202,7 @@ for _l in FULL:
         register_alt('p:services/' + s['slug'] + '/', _l, 'services/' + s['slug'] + '/')
     for t in TAXES:
         register_alt('p:taxes/' + t['slug'] + '/', _l, 'taxes/' + t['slug'] + '/')
-    for _p in ('taxes/', 'key-dates/', 'updates/', 'updates/e-invoicing/', 'search/'):
+    for _p in ('taxes/', 'key-dates/', 'updates/', 'updates/e-invoicing/', 'search/', 'packages/'):
         register_alt('p:' + _p, _l, _p)
 
 
@@ -214,6 +223,9 @@ def nav_items(lang, R):
         for g in GROUPS:
             items = ''.join(f'<li><a href="{L}services/{s["slug"]}/">{E(s[lang]["title"])}</a></li>' for s in SERVICES if s['group'] == g['key'])
             svc_cols.append(f'<div class="mega-col"><p class="mega-h">{icon(g["icon"])}<span>{E(g[lang]["title"])}</span></p><ul>{items}</ul></div>')
+        pu = PKG_UI[lang]
+        pk_items = ''.join(f'<li><a href="{L}packages/#{pk["id"]}">{E(pk[lang]["title"])}</a></li>' for pk in PACKAGES)
+        svc_cols.append(f'<div class="mega-col"><p class="mega-h">{icon("tag")}<span>{E(pu["group"])}</span></p><ul>{pk_items}<li><a href="{L}packages/"><strong>{E(pu["all"])}</strong></a></li></ul></div>')
         svc_menu = (f'<div class="mega" id="m-services"><div class="mega-grid">{"".join(svc_cols)}</div>'
                     f'<a class="mega-all" href="{L}services/">{E(t["all_services"])} {dirarrow(lang)}</a></div>')
         tax_items = ''.join(f'<li><a href="{L}taxes/{x["slug"]}/"><strong>{E(x[lang]["name"])}</strong><span>{E(x[lang]["start_txt"])}</span></a></li>' for x in TAXES)
@@ -259,14 +271,21 @@ def lang_menu(lang, path, R):
         href = R + l + '/' + (target or '')
         cur = ' aria-current="true"' if l == lang else ''
         note = f'<span class="lang-fb">{E(t["home"])}</span>' if fb and l != lang else ''
-        badge = '' if info['reviewed'] else '<span class="lang-mt" aria-hidden="true">AI</span>'
         rows.append(f'<li><a href="{href}" hreflang="{info["html"]}" lang="{info["html"]}" dir="{info["dir"]}" data-lang-switch="{l}"{cur}'
                     f'{" title=" + chr(34) + E(t["lang_unavailable"]) + chr(34) if fb and l != lang else ""}>'
-                    f'<span class="lang-flag" aria-hidden="true">{info["flag"]}</span><span class="lang-name">{E(info["name"])}</span>{badge}{note}</a></li>')
+                    f'<span class="lang-name">{E(info["name"])}</span>{note}</a></li>')
     return ''.join(rows)
 
 
 THEMES = [('classic', '#102C54', '#C5A466'), ('royal', '#0A4FA6', '#00B2F3'), ('sand', '#7D5F28', '#E9E2D3'), ('midnight', '#0C2344', '#DCC79A')]
+
+
+def linkedin_link(lang, cls='icon', label=False):
+    t = T(lang)
+    if LINKEDIN:
+        return f'<a class="li-link" href="{LINKEDIN}" rel="noopener" target="_blank" aria-label="LinkedIn">{icon("linkedin", cls)}{"<span>LinkedIn</span>" if label else ""}</a>'
+    return (f'<span class="li-link li-soon" title="LinkedIn · {E(t["soon"])}">{icon("linkedin", cls)}'
+            f'<span class="{"" if label else "sr-only"}">LinkedIn ({E(t["soon"])})</span></span>')
 
 
 def header(lang, path, R, nav_key):
@@ -292,7 +311,8 @@ def header(lang, path, R, nav_key):
 <header class="site-header" data-header>
   <div class="topbar"><div class="container topbar-inner"><p class="topbar-tag">{E(t["tagline"])}</p>
     <ul class="topbar-links"><li><a href="https://wa.me/{WHATSAPP}" rel="noopener" target="_blank">{icon("wa", "icon icon-sm")}<span dir="ltr">{PHONE}</span></a></li>
-    <li><a href="{INSTAGRAM}" rel="noopener" target="_blank">{icon("insta", "icon icon-sm")}<bdi dir="ltr">{INSTAGRAM_HANDLE}</bdi></a></li></ul></div></div>
+    <li><a href="{INSTAGRAM}" rel="noopener" target="_blank">{icon("insta", "icon icon-sm")}<bdi dir="ltr">{INSTAGRAM_HANDLE}</bdi></a></li>
+    <li>{linkedin_link(lang, "icon icon-sm")}</li></ul></div></div>
   <div class="container header-inner">
     <a class="brand" href="{L}" aria-label="{E(t["brand"])} — {E(t["home"])}">{mark()}<span class="brand-text"><span class="brand-name">{E(t["brand"])}</span><span class="brand-alt" lang="{"en" if lang == "ar" else "ar"}">{E(t["brand_alt"])}</span></span></a>
     <nav class="site-nav" id="site-nav" aria-label="{E(t["menu"])}" data-nav data-current="{nav_key}">
@@ -312,8 +332,8 @@ def header(lang, path, R, nav_key):
       <button class="tool menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="menu-open">{icon("menu")}<span class="sr-only">{E(t["menu"])}</span></span><span class="menu-close">{icon("close")}<span class="sr-only">{E(t["close"])}</span></span></button>
     </div>
   </div>
-</header>
-{ticker(lang, R)}'''
+{ticker(lang, R)}
+</header>'''
 
 
 def news_items(lang):
@@ -376,7 +396,7 @@ def footer(lang, R):
     year = TODAY.year
     return f'''<footer class="site-footer">
   <div class="container footer-insta"><div>{icon("insta")}<p><strong>{E(t["instagram"])}</strong> <a href="{INSTAGRAM}" rel="noopener" target="_blank"><bdi dir="ltr">{INSTAGRAM_HANDLE}</bdi></a></p></div>
-    <a class="btn btn-outline-light" href="{INSTAGRAM}" rel="noopener" target="_blank">{icon("insta")}<span>Instagram</span></a></div>
+    <div class="footer-social"><a class="btn btn-outline-light" href="{INSTAGRAM}" rel="noopener" target="_blank">{icon("insta")}<span>Instagram</span></a>{linkedin_link(lang, "icon", True)}</div></div>
   <div class="container footer-grid {"footer-grid--4" if full else ""}">
     <div class="footer-brand">
       <a class="brand brand--light" href="{L}">{mark(False)}<span class="brand-text"><span class="brand-name">{E(t["brand"])}</span><span class="brand-alt">{E(t["brand_alt"])}</span></span></a>
@@ -387,6 +407,7 @@ def footer(lang, R):
         <li>{icon("wa")}<a href="https://wa.me/{WHATSAPP}" rel="noopener" target="_blank">{E(t["whatsapp"])}</a></li>
         <li>{icon("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
         <li>{icon("insta")}<a href="{INSTAGRAM}" rel="noopener" target="_blank"><bdi dir="ltr">{INSTAGRAM_HANDLE}</bdi></a></li>
+        <li>{linkedin_link(lang, "icon", True)}</li>
       </ul>
     </div>
     {cols}
@@ -452,7 +473,7 @@ def layout(lang, path, title, desc, body, *, nav_key='', og_type='website', ld=(
         lds.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': abs_url(lang, p)} for i, (n, p) in enumerate(breadcrumbs)]})
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>' for x in lds)
-    ro = dict(lang=lang, root=R, whatsapp=WHATSAPP, endpoint='', form=form_strings(lang),
+    ro = dict(lang=lang, root=R, whatsapp=WHATSAPP, endpoint=FORM_ENDPOINT, endpointFormat=FORM_FORMAT, form=form_strings(lang),
               i18n=dict(count=t['search_count'], other=t['search_other_lang'], days=P('ar' if lang == 'ar' else 'en')['kd_days'] if lang in FULL else '{n}',
                         today=P(lang)['kd_today'] if lang in FULL else '', past=P(lang)['kd_past'] if lang in FULL else ''),
               search=[lang] + ([x for x in ('ar', 'en') if x != lang] if lang in FULL else ['en']))
@@ -590,6 +611,10 @@ def service_options(lang, preselect=None):
     for g in GROUPS:
         inner = ''.join(f'<option value="{E(s[lang]["title"])}"{" selected" if s["slug"] == preselect else ""}>{E(s[lang]["title"])}</option>' for s in SERVICES if s['group'] == g['key'])
         opts.append(f'<optgroup label="{E(g[lang]["title"])}">{inner}</optgroup>')
+    if lang in FULL:
+        inner = ''.join(f'<option value="{E(n)}"{" selected" if preselect == pk["id"] and i == 0 else ""}>{E(n)}</option>'
+                        for pk in PACKAGES for i, (n, *_r) in enumerate(all_plans(pk, lang)))
+        opts.append(f'<optgroup label="{E(PKG_UI[lang]["group"])}">{inner}</optgroup>')
     opts.append(f'<option value="{E(P(lang)["form_service_other"])}">{E(P(lang)["form_service_other"])}</option>')
     return ''.join(opts)
 
@@ -698,6 +723,8 @@ def build_services_hub(lang):
     crumbs = [(t['home'], ''), (p['svch_h1'], path)]
     body = page_hero(lang, R, crumbs, p['svch_h1'], p['svch_lead'], kicker=t['tagline'], img='1758518730151-cf64fddb4f0a')
     body += f'<section class="section"><div class="container">{services_groups(lang, R, "h2")}</div></section>'
+    pu = PKG_UI[lang]
+    body += f'<section class="section section--alt" id="packages"><div class="container">{sec_head(pu["teaser_eb"], pu["teaser_h"], pu["teaser_lead"], (f"{R}{lang}/packages/", pu["all"], dirarrow(lang)))}{pkg_cards(lang, R)}</div></section>'
     body += cta_band(lang, R)
     ld = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': p['svch_h1'], 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'url': abs_url(lang, f'services/{s["slug"]}/'), 'name': s[lang]['title']} for i, s in enumerate(SERVICES)]}]
@@ -895,6 +922,108 @@ def build_keydates(lang):
     add_search(lang, path, p['kd_h1'], p['kd_page_lead'], t['nav_taxes'], ' '.join(k[lang]['name'] + ' ' + k[lang]['desc'] for k in KEY_DATES))
 
 
+# ----------------------------------------------------------------------------- pages: packages & pricing
+def pkg_price_html(n, per, lang):
+    u = PER[lang][per]
+    return f'<span class="pk-price"><bdi>{E(price_txt(n, lang))}</bdi></span>{f"<span class=pk-per>{E(u)}</span>" if u else ""}'
+
+
+def pkg_list(items, cls='check-list'):
+    return f'<ul class="{cls}">' + ''.join(f'<li>{icon("check", "icon icon-sm")}<span>{E(x)}</span></li>' for x in items) + '</ul>'
+
+
+def pkg_cell(v, lang):
+    u = PKG_UI[lang]
+    if v is True:
+        return f'<td class="pm-yes">{icon("check", "icon icon-sm")}<span class="sr-only">{E(u["yes"])}</span></td>'
+    if v is False:
+        return f'<td class="pm-no">{icon("x", "icon icon-sm")}<span class="sr-only">{E(u["no"])}</span></td>'
+    return f'<td class="pm-val"><bdi>{E(v)}</bdi></td>'
+
+
+def pkg_cards(lang, R, h='h3'):
+    u = PKG_UI[lang]
+    L = R + lang + '/'
+    out = []
+    for pk in PACKAGES:
+        d = pk[lang]
+        out.append(f'<li class="pk-card reveal"><a href="{L}packages/#{pk["id"]}"><span class="pk-ic">{icon(pk["icon"])}</span><{h}>{E(d["title"])}</{h}>'
+                   f'<p>{E(d["lead"])}</p><p class="pk-from"><span>{E(u["from_"])}</span> <strong><bdi>{E(price_txt(pk["from_price"], lang))}</bdi></strong></p>'
+                   f'<span class="link-arrow">{E(T(lang)["learn_more"])} {dirarrow(lang)}</span></a></li>')
+    return '<ul class="pk-cards">' + ''.join(out) + '</ul>'
+
+
+def build_packages(lang):
+    path = 'packages/'
+    R = depth_prefix(lang, path)
+    L = R + lang + '/'
+    t, u = T(lang), PKG_UI[lang]
+    crumbs = [(t['home'], ''), (t['nav_services'], 'services/'), (u['h1'], path)]
+    body = page_hero(lang, R, crumbs, u['h1'], u['lead'], kicker=u['kicker'], img='1554224155-8d04cb21cd6c')
+    rows = []
+    for pk in PACKAGES:
+        for n, price, per, tm in all_plans(pk, lang):
+            rows.append(f'<tr><th scope="row"><a href="#{pk["id"]}">{E(n)}</a></th><td>{pkg_price_html(price, per, lang)}</td><td>{E(tm)}</td></tr>')
+    body += f"""<section class="section"><div class="container">
+  <h2>{E(u["overview_h"])}</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="{E(u["overview_h"])}"><table class="kd-table pk-table">
+    <thead><tr><th scope="col">{E(u["col_service"])}</th><th scope="col">{E(u["col_fee"])}</th><th scope="col">{E(u["col_time"])}</th></tr></thead>
+    <tbody>{"".join(rows)}</tbody></table></div>
+  <p class="small muted">{E(u["note"])}</p>
+</div></section>"""
+    offers = []
+    for i, pk in enumerate(PACKAGES):
+        d = pk[lang]
+        alt = ' section--alt' if i % 2 == 0 else ''
+        parts = [f'<div class="pk-head"><span class="pk-ic">{icon(pk["icon"])}</span><div><h2 id="{pk["id"]}-h">{E(d["title"])}</h2><p class="lead">{E(d["lead"])}</p></div></div>']
+        if 'plans' in pk:
+            plans = ''.join(f'<li class="pk-plan{" pk-plan--hi" if j == len(pk["plans"]) - 1 and len(pk["plans"]) > 1 else ""}"><h3>{E(pl["name"][lang])}</h3>'
+                            f'<p>{pkg_price_html(pl["price"], pl["per"], lang)}</p><p class="pk-time">{icon("clock", "icon icon-sm")}<span>{E(u["time"])}: {E(pl["time"][lang])}</span></p>'
+                            f'<a class="btn {"btn-gold" if j == len(pk["plans"]) - 1 else "btn-outline"}" href="#enquire" data-pick-service="{E(all_plans(pk, lang)[j][0])}">{E(u["choose"])}</a></li>'
+                            for j, pl in enumerate(pk['plans']))
+            parts.append(f'<ul class="pk-plans pk-plans--{len(pk["plans"])}">{plans}</ul>')
+        if 'matrix' in pk:
+            ths = ''.join(f'<th scope="col">{E(pl["name"][lang])}</th>' for pl in pk['plans'])
+            mrows = ''.join(f'<tr><th scope="row">{E(lab[lang])}</th>{"".join(pkg_cell(v, lang) for v in vals)}</tr>' for lab, vals in pk['matrix'])
+            parts.append(f'<h3 class="pk-sub">{E(u["features"])}</h3><div class="table-wrap" tabindex="0" role="region" aria-label="{E(u["features"])}: {E(d["title"])}">'
+                         f'<table class="pm-table"><thead><tr><th scope="col">{E(u["feature"])}</th>{ths}</tr></thead><tbody>{mrows}</tbody></table></div>')
+        if 'subs' in pk:
+            subs = []
+            for sb in pk['subs']:
+                x = sb[lang]
+                subs.append(f'<li class="pk-subcard"><h3>{E(x["name"])}</h3><p>{E(x["text"])}</p>'
+                            f'<p class="pk-meta"><span>{pkg_price_html(sb["price"], sb["per"], lang)}</span><span class="pk-time">{icon("clock", "icon icon-sm")}{E(sb["time"][lang])}</span></p>'
+                            f'<div class="pk-cols"><div><h4>{E(u["req"])}</h4>{pkg_list(x["req"])}</div><div><h4>{E(u["out"])}</h4>{pkg_list(x["out"])}</div></div>'
+                            f'<a class="btn btn-outline" href="#enquire" data-pick-service="{E(x["name"])}">{E(u["choose"])}</a></li>')
+            parts.append(f'<ul class="pk-subs">{"".join(subs)}</ul>')
+        cols = []
+        if d.get('scope'):
+            cols.append(f'<div><h3 class="pk-sub">{E(u["scope"])}</h3>{pkg_list(d["scope"])}</div>')
+        if d.get('req'):
+            cols.append(f'<div><h3 class="pk-sub">{E(u["req"])}</h3>{pkg_list(d["req"])}</div>')
+        if d.get('out'):
+            cols.append(f'<div><h3 class="pk-sub">{E(u["out"])}</h3>{pkg_list(d["out"])}</div>')
+        if cols:
+            parts.append(f'<div class="pk-cols pk-cols--{len(cols)}">{"".join(cols)}</div>')
+        if d.get('notice'):
+            src = f' <a href="{pk["src"]}" rel="noopener" target="_blank">{E(t["source"])}{icon("ext", "icon icon-sm")}</a>' if pk.get('src') else ''
+            parts.append(f'<p class="pk-notice" role="note">{icon("bell", "icon icon-sm")}<span>{E(d["notice"])}{src}</span></p>')
+        offers.append(f'<section class="section pk-sec{alt}" id="{pk["id"]}" aria-labelledby="{pk["id"]}-h"><div class="container">{"".join(parts)}</div></section>')
+    body += ''.join(offers)
+    body += cta_band(lang, R)
+    offers_ld = []
+    for pk in PACKAGES:
+        for n, price, per, tm in all_plans(pk, lang):
+            offers_ld.append({'@type': 'Offer', 'name': n, 'price': str(price), 'priceCurrency': 'AED', 'url': abs_url(lang, path) + '#' + pk['id'],
+                              'seller': {'@id': f'{SITE_URL}/#organization'}})
+    ld = [{'@context': 'https://schema.org', '@type': 'OfferCatalog', 'name': u['h1'], 'url': abs_url(lang, path), 'itemListElement': offers_ld}]
+    write_page(lang, path, layout(lang, path, u['title'], u['desc'], body, nav_key='services', ld=ld, breadcrumbs=crumbs))
+    extra = ' '.join(pk[lang]['title'] + ' ' + pk[lang]['lead'] for pk in PACKAGES)
+    add_search(lang, path, u['h1'], u['lead'], t['nav_services'], extra)
+    for pk in PACKAGES:
+        add_search(lang, path + '#' + pk['id'], pk[lang]['title'], pk[lang]['lead'], u['group'])
+
+
 # ----------------------------------------------------------------------------- pages: updates
 def feature_cards(lang, R, n=None):
     L = R + lang + '/'
@@ -1009,10 +1138,12 @@ def build_profile(lang):
         dl = (f'<a class="btn btn-gold" href="{R}assets/docs/{pdf_name(lang)}" download type="application/pdf">{icon("download")}<span>{E(t["download_pdf"])}</span></a>'
               f'<p class="small muted">{E(P(lang)["pr_pdf_note"])}</p>')
     else:
-        dl = (f'<p class="small">{E(t["lang_unavailable"].split(";")[0]) if False else ""}</p>'
-              f'<div class="btn-row"><a class="btn btn-outline" href="{R}assets/docs/{pdf_name("ar")}" download hreflang="ar" lang="ar">{icon("download")}<span>PDF · العربية</span></a>'
-              f'<a class="btn btn-outline" href="{R}assets/docs/{pdf_name("en")}" download hreflang="en" lang="en">{icon("download")}<span>PDF · English</span></a></div>'
-              f'<p class="small muted">{E(INTL_PDF_NOTE[lang])}</p>')
+        dl = (f'<a class="btn btn-gold" href="{R}assets/docs/{pdf_name(lang)}" download type="application/pdf">{icon("download")}<span>{E(t["download_pdf"])}</span></a>'
+              f'<p class="small muted">{E(t["pdf_draft"])}</p>'
+              f'<div class="btn-row"><a class="btn btn-outline btn-sm" href="{R}assets/docs/{pdf_name("ar")}" download hreflang="ar" lang="ar">{icon("download")}<span>PDF · العربية</span></a>'
+              f'<a class="btn btn-outline btn-sm" href="{R}assets/docs/{pdf_name("en")}" download hreflang="en" lang="en">{icon("download")}<span>PDF · English</span></a></div>')
+    others = ''.join(f'<li><a href="{R}assets/docs/{pdf_name(l)}" download hreflang="{LANGS[l]["html"]}" lang="{LANGS[l]["html"]}">{E(LANGS[l]["name"])}</a></li>' for l in ORDER if l != lang)
+    dl += f'<p class="small pr-other-h">{E(t["lang_label"])} · PDF</p><ul class="pr-other">{others}</ul>'
     vals = ''.join(f'<li class="reveal"><h3>{E(a)}</h3>{f"<p>{E(b)}</p>" if b else ""}</li>' for a, b in c['values'])
     grps = ''.join(f'<li class="reveal"><h3>{E(a)}</h3><p>{E(b)}</p><ul class="dot-list">{"".join(f"<li>{E(x)}</li>" for x in items)}</ul></li>' for a, b, items in c['groups'])
     how = ''.join(f'<li class="road-step reveal"><span class="road-node" aria-hidden="true">{i + 1}</span><h3>{E(a)}</h3><p>{E(b)}</p></li>' for i, (a, b) in enumerate(c['how']))
@@ -1124,6 +1255,10 @@ def build_home(lang):
         body += f'''<section class="section svc-home" id="services"><div class="container">
   {sec_head(p["svc_eyebrow"], p["svc_h2"], p["svc_lead"], (f"{L}services/", t["all_services"], dirarrow(lang)))}
   {services_groups(lang, R)}
+</div></section>
+<section class="section section--alt pk-home"><div class="container">
+  {sec_head(PKG_UI[lang]["teaser_eb"], PKG_UI[lang]["teaser_h"], PKG_UI[lang]["teaser_lead"], (f"{L}packages/", PKG_UI[lang]["all"], dirarrow(lang)))}
+  {pkg_cards(lang, R)}
 </div></section>
 <section class="section section--navy taxes-home"><div class="container">
   {sec_head(p["tax_eyebrow"], p["tax_h2"], p["tax_lead"], (f"{L}taxes/", t["all_taxes"], dirarrow(lang)), light=True)}
@@ -1271,7 +1406,7 @@ def build_search_page(lang):
 # ----------------------------------------------------------------------------- root files
 def build_root():
     langs = json.dumps({l: LANGS[l]['html'] for l in ORDER})
-    links = ''.join(f'<li><a href="{l}/" hreflang="{LANGS[l]["html"]}" lang="{LANGS[l]["html"]}">{LANGS[l]["flag"]} {E(LANGS[l]["name"])}</a></li>' for l in ORDER)
+    links = ''.join(f'<li><a href="{l}/" hreflang="{LANGS[l]["html"]}" lang="{LANGS[l]["html"]}">{E(LANGS[l]["name"])}</a></li>' for l in ORDER)
     hl = ''.join(f'<link rel="alternate" hreflang="{LANGS[l]["html"].split("-")[0] if l != "zh" else "zh-Hans"}" href="{SITE_URL}/{l}/">' for l in ORDER)
     (ROOT / 'index.html').write_text(f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -1376,6 +1511,7 @@ def main():
         for i, x in enumerate(TAXES):
             build_tax(lang, x, i)
         build_keydates(lang)
+        build_packages(lang)
         build_updates(lang)
         build_einvoicing(lang)
         build_profile(lang)
