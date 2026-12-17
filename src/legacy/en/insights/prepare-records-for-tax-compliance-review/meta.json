@@ -1,0 +1,58 @@
+{
+ "title": "How to Prepare Your Records for a Tax Compliance Review | Road One",
+ "description": "Good compliance does not begin when an information request arrives. It begins with how contracts, invoices, bank statements, reconciliations and tax returns…",
+ "og_type": "article",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "@id": "https://roadone.ae/en/insights/prepare-records-for-tax-compliance-review/#article",
+   "headline": "How to Prepare Your Records for a Tax Compliance Review",
+   "description": "Good compliance does not begin when an information request arrives. It begins with how contracts, invoices, bank statements, reconciliations and tax returns…",
+   "inLanguage": "en",
+   "datePublished": "2026-11-14",
+   "dateModified": "2026-11-14",
+   "articleSection": "Compliance Management",
+   "keywords": "tax review, tax records, documentation",
+   "author": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "publisher": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "mainEntityOfPage": "https://roadone.ae/en/insights/prepare-records-for-tax-compliance-review/",
+   "image": "https://roadone.ae/assets/img/og-en.png",
+   "citation": [
+    "https://tax.gov.ae/en/"
+   ],
+   "about": {
+    "@type": "Thing",
+    "name": "Compliance Management"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://roadone.ae/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Insights & Articles",
+     "item": "https://roadone.ae/en/insights/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to Prepare Your Records for a Tax Compliance Review",
+     "item": "https://roadone.ae/en/insights/prepare-records-for-tax-compliance-review/"
+    }
+   ]
+  }
+ ]
+}

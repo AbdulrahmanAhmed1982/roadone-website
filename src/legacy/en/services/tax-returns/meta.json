@@ -1,0 +1,48 @@
+{
+ "title": "Corporate Tax Returns in the UAE | Road One",
+ "description": "Organise the information for your Corporate Tax Return and review its consistency with your financial data and supporting documents.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Service",
+   "@id": "https://roadone.ae/en/services/tax-returns/#service",
+   "name": "Corporate Tax Returns",
+   "description": "We help businesses organise the information required to prepare a Corporate Tax Return and review its consistency with available financial data and supporting documents. The review scope, assumptions and information requiring client confirmation will be clearly identified.",
+   "serviceType": "Corporate Tax Returns",
+   "provider": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Arab Emirates"
+   },
+   "url": "https://roadone.ae/en/services/tax-returns/",
+   "inLanguage": "en"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://roadone.ae/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Services",
+     "item": "https://roadone.ae/en/services/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Corporate Tax Returns",
+     "item": "https://roadone.ae/en/services/tax-returns/"
+    }
+   ]
+  }
+ ]
+}

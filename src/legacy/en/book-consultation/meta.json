@@ -1,0 +1,25 @@
+{
+ "title": "Book a Tax Consultation | Road One",
+ "description": "Send a tax consultation request: tell us about your business and the service you need, and we’ll contact you about scope and documents.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://roadone.ae/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Book a Consultation",
+     "item": "https://roadone.ae/en/book-consultation/"
+    }
+   ]
+  }
+ ]
+}

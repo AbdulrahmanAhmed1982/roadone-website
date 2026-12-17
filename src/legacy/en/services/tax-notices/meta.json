@@ -1,0 +1,48 @@
+{
+ "title": "Advice on UAE Tax Notifications & Penalties | Road One",
+ "description": "Understand a tax notice, organise supporting documents and identify applicable deadlines and procedural options.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Service",
+   "@id": "https://roadone.ae/en/services/tax-notices/#service",
+   "name": "Advice on Tax Notifications & Penalties",
+   "description": "Tax notifications require careful review of the facts and relevant deadlines. We help clients understand the notice, organise supporting documents and identify available procedural options. Where formal representation is required, we identify the need to refer the matter to an appropriately authorised Tax Agent.",
+   "serviceType": "Advice on Tax Notifications & Penalties",
+   "provider": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Arab Emirates"
+   },
+   "url": "https://roadone.ae/en/services/tax-notices/",
+   "inLanguage": "en"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://roadone.ae/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Services",
+     "item": "https://roadone.ae/en/services/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Advice on Tax Notifications & Penalties",
+     "item": "https://roadone.ae/en/services/tax-notices/"
+    }
+   ]
+  }
+ ]
+}

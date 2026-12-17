@@ -1,0 +1,58 @@
+{
+ "title": "ضريبة الشركات في الإمارات: ما الفرق بين الإيرادات والدخل الخاضع للضريبة؟ | روود ون",
+ "description": "من أكثر المفاهيم التي تحتاج إلى توضيح الاعتقاد بأن ضريبة الشركات تحتسب على إجمالي مبيعات المنشأة. في النظام الأساسي لضريبة الشركات، ترتبط النسبة الضريبية…",
+ "og_type": "article",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "@id": "https://roadone.ae/ar/insights/corporate-tax-revenue-vs-taxable-income/#article",
+   "headline": "ضريبة الشركات في الإمارات: ما الفرق بين الإيرادات والدخل الخاضع للضريبة؟",
+   "description": "من أكثر المفاهيم التي تحتاج إلى توضيح الاعتقاد بأن ضريبة الشركات تحتسب على إجمالي مبيعات المنشأة. في النظام الأساسي لضريبة الشركات، ترتبط النسبة الضريبية…",
+   "inLanguage": "ar",
+   "datePublished": "2026-11-14",
+   "dateModified": "2026-11-14",
+   "articleSection": "ضريبة الشركات",
+   "keywords": "9% ضريبة الشركات, 375000, الدخل الخاضع",
+   "author": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "publisher": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "mainEntityOfPage": "https://roadone.ae/ar/insights/corporate-tax-revenue-vs-taxable-income/",
+   "image": "https://roadone.ae/assets/img/og-ar.png",
+   "citation": [
+    "https://mof.gov.ae/ar/news/ministry-of-finance-confirms-applicable-taxable-income-threshold-for-corporate-tax-abu-dhabi-uae/"
+   ],
+   "about": {
+    "@type": "Thing",
+    "name": "ضريبة الشركات"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "الرئيسية",
+     "item": "https://roadone.ae/ar/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "المقالات",
+     "item": "https://roadone.ae/ar/insights/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "ضريبة الشركات في الإمارات: ما الفرق بين الإيرادات والدخل الخاضع للضريبة؟",
+     "item": "https://roadone.ae/ar/insights/corporate-tax-revenue-vs-taxable-income/"
+    }
+   ]
+  }
+ ]
+}

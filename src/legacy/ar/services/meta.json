@@ -1,0 +1,25 @@
+{
+ "title": "خدمات الاستشارات الضريبية في الإمارات | روود ون",
+ "description": "استكشف خدمات روود ون: التسجيل الضريبي، مراجعة الإقرارات، ضريبة القيمة المضافة، الفوترة الإلكترونية وفحص الامتثال.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "الرئيسية",
+     "item": "https://roadone.ae/ar/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "خدماتنا",
+     "item": "https://roadone.ae/ar/services/"
+    }
+   ]
+  }
+ ]
+}

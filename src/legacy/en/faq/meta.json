@@ -1,0 +1,119 @@
+{
+ "title": "UAE Tax FAQs | Road One Tax Consultancy",
+ "description": "Short answers on VAT registration, the Corporate Tax rate, return deadlines, Small Business Relief and e-invoicing in the UAE.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does every company have to register for VAT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. This depends on the nature of taxable supplies and imports and the applicable registration thresholds and conditions. The mandatory registration threshold for UAE-resident businesses is AED 375,000 under the applicable rules. Different rules may apply to non-residents."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the voluntary VAT registration threshold?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "AED 187,500, subject to conditions relating to taxable supplies and imports or taxable expenses and the relevant period."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the standard VAT rate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "5% applies to standard-rated supplies. Certain supplies may be zero-rated or exempt, depending on the legislation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Corporate Tax at 9% charged on total sales?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Under the general regime, the 9% rate applies to the portion of taxable income exceeding AED 375,000, not to total revenue."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a company with no profits need to register for Corporate Tax?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not necessarily. Registration and the obligation to file a return are separate from whether tax is payable. The company’s status, legal form and applicable exemptions must be assessed under current legislation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When must a Corporate Tax Return be filed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The general rule is within nine months from the end of the tax period, unless a special deadline or exception applies. The company’s specific tax period must be confirmed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When is a VAT return due?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Generally, within 28 days after the end of the tax period assigned to the business, subject to applicable rules or special extensions."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Small Business Relief mean that registration is no longer required?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It is a conditional relief under the Corporate Tax regime, not a general exemption from registration or filing requirements. It has been extended for eligible tax periods ending on or before 31 December 2029."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a PDF invoice qualify as an e-invoice under the new system?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. According to the Ministry of Finance, e-invoicing concerns structured invoice data issued, exchanged and reported electronically in accordance with the requirements. An ordinary PDF file is not sufficient."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you guarantee that no penalties will be imposed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Decisions by the competent authorities and the outcomes of examinations cannot be guaranteed. We help clients understand their obligations, organise their information and take appropriate steps within the agreed service scope."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a consultation be conducted remotely?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A remote consultation may be arranged depending on the service and available methods. We can then determine whether any steps require documents or a specific authorisation."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://roadone.ae/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Frequently Asked Questions",
+     "item": "https://roadone.ae/en/faq/"
+    }
+   ]
+  }
+ ]
+}

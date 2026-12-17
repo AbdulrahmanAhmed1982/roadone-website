@@ -1,0 +1,25 @@
+{
+ "title": "احجز استشارة ضريبية | روود ون",
+ "description": "أرسل طلب استشارة ضريبية وحدد نوع نشاطك والخدمة المطلوبة، وسنتواصل معك لتحديد النطاق والمستندات.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "الرئيسية",
+     "item": "https://roadone.ae/ar/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "احجز استشارة",
+     "item": "https://roadone.ae/ar/book-consultation/"
+    }
+   ]
+  }
+ ]
+}

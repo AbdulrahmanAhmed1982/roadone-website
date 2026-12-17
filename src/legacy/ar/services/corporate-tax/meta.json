@@ -1,0 +1,48 @@
+{
+ "title": "استشارات ضريبة الشركات في الإمارات | روود ون",
+ "description": "مساعدة الشركات في فهم التسجيل ومتطلبات إقرار ضريبة الشركات وتنظيم المستندات والفترات الضريبية.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Service",
+   "@id": "https://roadone.ae/ar/services/corporate-tax/#service",
+   "name": "التسجيل في ضريبة الشركات",
+   "description": "نساعد المنشآت الخاضعة لضريبة الشركات على فهم متطلبات التسجيل وتجهيز البيانات والمستندات اللازمة لمتابعة الطلب عبر القنوات الرسمية، مع الانتباه لاختلاف المواعيد بحسب الشكل القانوني وتاريخ التأسيس وصفة الشخص الخاضع للضريبة.",
+   "serviceType": "التسجيل في ضريبة الشركات",
+   "provider": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Arab Emirates"
+   },
+   "url": "https://roadone.ae/ar/services/corporate-tax/",
+   "inLanguage": "ar"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "الرئيسية",
+     "item": "https://roadone.ae/ar/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "خدماتنا",
+     "item": "https://roadone.ae/ar/services/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "التسجيل في ضريبة الشركات",
+     "item": "https://roadone.ae/ar/services/corporate-tax/"
+    }
+   ]
+  }
+ ]
+}

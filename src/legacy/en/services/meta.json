@@ -1,0 +1,25 @@
+{
+ "title": "Tax Consultancy Services in the UAE | Road One",
+ "description": "Explore Road One services: tax registration, return reviews, VAT, e-invoicing readiness and tax compliance reviews.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://roadone.ae/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Services",
+     "item": "https://roadone.ae/en/services/"
+    }
+   ]
+  }
+ ]
+}

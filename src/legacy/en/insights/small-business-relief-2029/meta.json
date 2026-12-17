@@ -1,0 +1,58 @@
+{
+ "title": "Small Business Relief: What Changed in the UAE in 2026? | Road One",
+ "description": "On 7 August 2026, the Ministry of Finance announced an extension of the availability of Small Business Relief for eligible Corporate Tax periods ending on or…",
+ "og_type": "article",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "@id": "https://roadone.ae/en/insights/small-business-relief-2029/#article",
+   "headline": "Small Business Relief: What Changed in the UAE in 2026?",
+   "description": "On 7 August 2026, the Ministry of Finance announced an extension of the availability of Small Business Relief for eligible Corporate Tax periods ending on or…",
+   "inLanguage": "en",
+   "datePublished": "2026-11-14",
+   "dateModified": "2026-11-14",
+   "articleSection": "Corporate Tax",
+   "keywords": "Small Business Relief, AED 3 million, 2029",
+   "author": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "publisher": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "mainEntityOfPage": "https://roadone.ae/en/insights/small-business-relief-2029/",
+   "image": "https://roadone.ae/assets/img/og-en.png",
+   "citation": [
+    "https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/"
+   ],
+   "about": {
+    "@type": "Thing",
+    "name": "Corporate Tax"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://roadone.ae/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Insights & Articles",
+     "item": "https://roadone.ae/en/insights/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Small Business Relief: What Changed in the UAE in 2026?",
+     "item": "https://roadone.ae/en/insights/small-business-relief-2029/"
+    }
+   ]
+  }
+ ]
+}
