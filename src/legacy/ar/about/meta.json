@@ -1,0 +1,41 @@
+{
+ "title": "من نحن | روود ون للإستشارات الضريبية",
+ "description": "تعرف على رسالة روود ون في تبسيط الالتزامات الضريبية للأعمال في دولة الإمارات وتقديم حلول استشارية عملية.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "AboutPage",
+   "@id": "https://roadone.ae/ar/about/#webpage",
+   "url": "https://roadone.ae/ar/about/",
+   "name": "من نحن | روود ون للإستشارات الضريبية",
+   "description": "تعرف على رسالة روود ون في تبسيط الالتزامات الضريبية للأعمال في دولة الإمارات وتقديم حلول استشارية عملية.",
+   "inLanguage": "ar",
+   "isPartOf": {
+    "@id": "https://roadone.ae/#website"
+   },
+   "about": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "dateModified": "2026-11-14"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "الرئيسية",
+     "item": "https://roadone.ae/ar/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "من نحن",
+     "item": "https://roadone.ae/ar/about/"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "title": "Tax Readiness & Compliance Review in the UAE | Road One",
+ "description": "A structured advisory review of your tax information and procedures to highlight improvements, documents and deadlines that need attention.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Service",
+   "@id": "https://roadone.ae/en/services/tax-compliance/#service",
+   "name": "Tax Readiness & Compliance Review",
+   "description": "We conduct a structured review of available tax information and procedures to highlight areas for improvement and identify documents, updates or deadlines that may require attention. This advisory review is not a statutory audit and does not certify that the business has no violations or outstanding liabilities.",
+   "serviceType": "Tax Readiness & Compliance Review",
+   "provider": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Arab Emirates"
+   },
+   "url": "https://roadone.ae/en/services/tax-compliance/",
+   "inLanguage": "en"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://roadone.ae/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Services",
+     "item": "https://roadone.ae/en/services/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Tax Readiness & Compliance Review",
+     "item": "https://roadone.ae/en/services/tax-compliance/"
+    }
+   ]
+  }
+ ]
+}

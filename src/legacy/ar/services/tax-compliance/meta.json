@@ -1,0 +1,48 @@
+{
+ "title": "فحص الجاهزية والامتثال الضريبي في الإمارات | روود ون",
+ "description": "مراجعة استشارية منظمة للبيانات والإجراءات الضريبية لتحديد مجالات التحسين والمستندات والمواعيد التي تحتاج إلى متابعة.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Service",
+   "@id": "https://roadone.ae/ar/services/tax-compliance/#service",
+   "name": "فحص الجاهزية والامتثال الضريبي",
+   "description": "نُجري مراجعة منظمة للمعلومات والإجراءات الضريبية المتاحة بهدف إبراز نقاط التحسين وتحديد المستندات أو التحديثات أو المواعيد التي تحتاج إلى اهتمام. الفحص الاستشاري ليس تدقيقاً قانونياً أو تأكيداً بخلو المنشأة من المخالفات.",
+   "serviceType": "فحص الجاهزية والامتثال الضريبي",
+   "provider": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Arab Emirates"
+   },
+   "url": "https://roadone.ae/ar/services/tax-compliance/",
+   "inLanguage": "ar"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "الرئيسية",
+     "item": "https://roadone.ae/ar/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "خدماتنا",
+     "item": "https://roadone.ae/ar/services/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "فحص الجاهزية والامتثال الضريبي",
+     "item": "https://roadone.ae/ar/services/tax-compliance/"
+    }
+   ]
+  }
+ ]
+}

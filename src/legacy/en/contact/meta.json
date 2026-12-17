@@ -1,0 +1,41 @@
+{
+ "title": "Contact Road One | Tax Consultation in Abu Dhabi and the UAE",
+ "description": "Send a tax consultation enquiry to Road One and tell us about your business and the service you need.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "ContactPage",
+   "@id": "https://roadone.ae/en/contact/#webpage",
+   "url": "https://roadone.ae/en/contact/",
+   "name": "Contact Road One | Tax Consultation in Abu Dhabi and the UAE",
+   "description": "Send a tax consultation enquiry to Road One and tell us about your business and the service you need.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://roadone.ae/#website"
+   },
+   "about": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "dateModified": "2026-11-14"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://roadone.ae/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Contact Road One",
+     "item": "https://roadone.ae/en/contact/"
+    }
+   ]
+  }
+ ]
+}

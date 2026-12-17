@@ -1,0 +1,59 @@
+{
+ "title": "تأسيس شركة جديدة في الإمارات: قائمة ضريبية من اليوم الأول | روود ون",
+ "description": "قد يكون التركيز في أيام التأسيس على الترخيص والمبيعات والتوظيف، لكن من المهم بالتوازي فهم وضع المنشأة بالنسبة إلى ضريبة الشركات والقيمة المضافة ومتطلبات…",
+ "og_type": "article",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "@id": "https://roadone.ae/ar/insights/new-company-tax-checklist/#article",
+   "headline": "تأسيس شركة جديدة في الإمارات: قائمة ضريبية من اليوم الأول",
+   "description": "قد يكون التركيز في أيام التأسيس على الترخيص والمبيعات والتوظيف، لكن من المهم بالتوازي فهم وضع المنشأة بالنسبة إلى ضريبة الشركات والقيمة المضافة ومتطلبات…",
+   "inLanguage": "ar",
+   "datePublished": "2026-11-14",
+   "dateModified": "2026-11-14",
+   "articleSection": "الشركات الجديدة",
+   "keywords": "تأسيس شركة, ضريبة الشركات, VAT للشركات الجديدة",
+   "author": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "publisher": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "mainEntityOfPage": "https://roadone.ae/ar/insights/new-company-tax-checklist/",
+   "image": "https://roadone.ae/assets/img/og-ar.png",
+   "citation": [
+    "https://tax.gov.ae/ar/",
+    "https://mof.gov.ae/ar/"
+   ],
+   "about": {
+    "@type": "Thing",
+    "name": "الشركات الجديدة"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "الرئيسية",
+     "item": "https://roadone.ae/ar/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "المقالات",
+     "item": "https://roadone.ae/ar/insights/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "تأسيس شركة جديدة في الإمارات: قائمة ضريبية من اليوم الأول",
+     "item": "https://roadone.ae/ar/insights/new-company-tax-checklist/"
+    }
+   ]
+  }
+ ]
+}

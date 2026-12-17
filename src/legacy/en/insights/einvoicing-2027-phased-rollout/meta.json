@@ -1,0 +1,59 @@
+{
+ "title": "E-Invoicing in the UAE: What Does the Phased Rollout in 2027 Mean? | Road One",
+ "description": "The Ministry of Finance has clarified that an e-invoice consists of structured invoice data issued, exchanged and reported electronically through a defined…",
+ "og_type": "article",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "@id": "https://roadone.ae/en/insights/einvoicing-2027-phased-rollout/#article",
+   "headline": "E-Invoicing in the UAE: What Does the Phased Rollout in 2027 Mean?",
+   "description": "The Ministry of Finance has clarified that an e-invoice consists of structured invoice data issued, exchanged and reported electronically through a defined…",
+   "inLanguage": "en",
+   "datePublished": "2026-11-14",
+   "dateModified": "2026-11-14",
+   "articleSection": "E-Invoicing",
+   "keywords": "UAE eInvoicing, implementation timeline, Accredited Service Provider",
+   "author": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "publisher": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "mainEntityOfPage": "https://roadone.ae/en/insights/einvoicing-2027-phased-rollout/",
+   "image": "https://roadone.ae/assets/img/og-en.png",
+   "citation": [
+    "https://mof.gov.ae/en/about-us/initiatives/einvoicing/",
+    "https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/"
+   ],
+   "about": {
+    "@type": "Thing",
+    "name": "E-Invoicing"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://roadone.ae/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Insights & Articles",
+     "item": "https://roadone.ae/en/insights/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "E-Invoicing in the UAE: What Does the Phased Rollout in 2027 Mean?",
+     "item": "https://roadone.ae/en/insights/einvoicing-2027-phased-rollout/"
+    }
+   ]
+  }
+ ]
+}

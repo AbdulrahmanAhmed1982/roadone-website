@@ -1,0 +1,48 @@
+{
+ "title": "VAT Consultancy in the UAE | Road One",
+ "description": "Understand VAT registration thresholds and conditions, and review records, invoices and VAT returns in the UAE.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Service",
+   "@id": "https://roadone.ae/en/services/vat/#service",
+   "name": "Value Added Tax (VAT)",
+   "description": "We support business owners in assessing their VAT position and understanding registration, return, invoicing, input tax and output tax record requirements in light of their supplies and business operations.",
+   "serviceType": "Value Added Tax (VAT)",
+   "provider": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Arab Emirates"
+   },
+   "url": "https://roadone.ae/en/services/vat/",
+   "inLanguage": "en"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://roadone.ae/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Services",
+     "item": "https://roadone.ae/en/services/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Value Added Tax (VAT)",
+     "item": "https://roadone.ae/en/services/vat/"
+    }
+   ]
+  }
+ ]
+}

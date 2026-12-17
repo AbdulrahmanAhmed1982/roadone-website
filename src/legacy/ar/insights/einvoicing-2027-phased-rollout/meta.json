@@ -1,0 +1,59 @@
+{
+ "title": "الفوترة الإلكترونية في الإمارات: ماذا يعني التطبيق المرحلي في 2027؟ | روود ون",
+ "description": "أوضحت وزارة المالية أن الفاتورة الإلكترونية هي بيانات فاتورة منظمة تُصدر وتُتبادل وتُبلّغ إلكترونياً وفق منظومة محددة؛ فلا يُعد إرسال ملف PDF أو صورة فاتورة…",
+ "og_type": "article",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "@id": "https://roadone.ae/ar/insights/einvoicing-2027-phased-rollout/#article",
+   "headline": "الفوترة الإلكترونية في الإمارات: ماذا يعني التطبيق المرحلي في 2027؟",
+   "description": "أوضحت وزارة المالية أن الفاتورة الإلكترونية هي بيانات فاتورة منظمة تُصدر وتُتبادل وتُبلّغ إلكترونياً وفق منظومة محددة؛ فلا يُعد إرسال ملف PDF أو صورة فاتورة…",
+   "inLanguage": "ar",
+   "datePublished": "2026-11-14",
+   "dateModified": "2026-11-14",
+   "articleSection": "الفوترة الإلكترونية",
+   "keywords": "eInvoicing UAE, موعد التطبيق, مزود خدمة معتمد",
+   "author": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "publisher": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "mainEntityOfPage": "https://roadone.ae/ar/insights/einvoicing-2027-phased-rollout/",
+   "image": "https://roadone.ae/assets/img/og-ar.png",
+   "citation": [
+    "https://mof.gov.ae/ar/about-us/initiatives/einvoicing/",
+    "https://mof.gov.ae/ar/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/"
+   ],
+   "about": {
+    "@type": "Thing",
+    "name": "الفوترة الإلكترونية"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "الرئيسية",
+     "item": "https://roadone.ae/ar/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "المقالات",
+     "item": "https://roadone.ae/ar/insights/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "الفوترة الإلكترونية في الإمارات: ماذا يعني التطبيق المرحلي في 2027؟",
+     "item": "https://roadone.ae/ar/insights/einvoicing-2027-phased-rollout/"
+    }
+   ]
+  }
+ ]
+}

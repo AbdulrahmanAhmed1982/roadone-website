@@ -1,0 +1,48 @@
+{
+ "title": "تعديل التسجيل الضريبي وإلغاؤه في الإمارات | روود ون",
+ "description": "توضيح إجراءات تعديل بيانات التسجيل الضريبي أو إلغائه وتجهيز المتطلبات والمستندات الداعمة.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Service",
+   "@id": "https://roadone.ae/ar/services/registration-updates/#service",
+   "name": "تعديل البيانات وإلغاء التسجيل الضريبي",
+   "description": "عند تغير بيانات المنشأة أو نشاطها أو وضعها الضريبي، قد يلزم تحديث السجل الضريبي أو النظر في إلغاء التسجيل وفق الشروط والمواعيد المطبقة. نساعد في فهم الخطوات وتجهيز المتطلبات، دون افتراض قبول الطلب قبل مراجعته من الجهة المختصة.",
+   "serviceType": "تعديل البيانات وإلغاء التسجيل الضريبي",
+   "provider": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Arab Emirates"
+   },
+   "url": "https://roadone.ae/ar/services/registration-updates/",
+   "inLanguage": "ar"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "الرئيسية",
+     "item": "https://roadone.ae/ar/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "خدماتنا",
+     "item": "https://roadone.ae/ar/services/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "تعديل البيانات وإلغاء التسجيل الضريبي",
+     "item": "https://roadone.ae/ar/services/registration-updates/"
+    }
+   ]
+  }
+ ]
+}

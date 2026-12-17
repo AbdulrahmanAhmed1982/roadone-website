@@ -1,41 +1,59 @@
 # Road One Tax Consultancy (روود ون للإستشارات الضريبية)
 
-> Tax consultancy for businesses and entrepreneurs in the UAE: Corporate Tax, VAT, tax returns, e-invoicing and compliance reviews. Based in Abu Dhabi, United Arab Emirates. Website available in Arabic (/ar/) and English (/en/).
+> Private tax and accounting advisory firm in Abu Dhabi serving businesses in the United Arab Emirates. Not a government entity. Content is general information reviewed against official UAE sources (Federal Tax Authority, Ministry of Finance).
 
-Road One is a private tax advisory firm. It is not a government authority and does not claim to be an accredited e-invoicing service provider. Content on the site is general educational information reviewed on 14 November 2026, not individual tax advice.
+- Website: https://abdulrahmanahmed1982.github.io/roadone-website/ar/ (Arabic, reference) and https://abdulrahmanahmed1982.github.io/roadone-website/en/ (English, reference)
+- Other languages (AI-assisted, not professionally reviewed): https://abdulrahmanahmed1982.github.io/roadone-website/fr/, https://abdulrahmanahmed1982.github.io/roadone-website/es/, https://abdulrahmanahmed1982.github.io/roadone-website/de/, https://abdulrahmanahmed1982.github.io/roadone-website/zh/, https://abdulrahmanahmed1982.github.io/roadone-website/ru/, https://abdulrahmanahmed1982.github.io/roadone-website/hi/, https://abdulrahmanahmed1982.github.io/roadone-website/ur/
+- Contact: info@roadone.ae, WhatsApp/phone +971 55 555 1818, Instagram https://www.instagram.com/roadone.tax/
+- Last content review: 2026-12-17
 
-## Services
-- [Corporate Tax Registration](https://roadone.ae/en/services/corporate-tax/): Understand registration requirements and prepare the information and documents for your application.
-- [Corporate Tax Returns](https://roadone.ae/en/services/tax-returns/): Organise the information behind your return and check it against your financial records.
-- [Value Added Tax (VAT)](https://roadone.ae/en/services/vat/): Assess your VAT position: registration, returns, invoices and records.
-- [E-Invoicing Readiness](https://roadone.ae/en/services/einvoicing/): Assess readiness for UAE e-invoicing and prepare a requirements checklist.
-- [Tax Readiness & Compliance Review](https://roadone.ae/en/services/tax-compliance/): A structured review of your tax information to find what needs attention.
-- [Tax Registration Amendments & Deregistration](https://roadone.ae/en/services/registration-updates/): Update your tax registration, or prepare for deregistration, when your business changes.
-- [Advice on Tax Notifications & Penalties](https://roadone.ae/en/services/tax-notices/): Understand a notice, organise your evidence and identify the deadlines that apply.
+## Services (English)
+- [Tax Readiness & Compliance Review](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/tax-compliance/): A structured review of your tax information to find what needs attention.
+- [Tax Registration & Obligation Management](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/tax-registration/): Correct registration for the taxes that apply, then organised deadlines and requirements after registration.
+- [VAT Advisory](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/vat/): Assess your VAT position: registration, returns, invoices and records.
+- [Corporate Tax Advisory](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/corporate-tax-advisory/): Understand how Corporate Tax affects your business, from taxable income to return planning.
+- [Corporate Tax Registration](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/corporate-tax/): Understand registration requirements and prepare the information and documents for your application.
+- [Corporate Tax Returns](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/tax-returns/): Organise the information behind your return and check it against your financial records.
+- [Excise Tax Advisory](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/excise-tax/): Support for importers, producers and warehouse keepers with registration, monthly returns and product classification.
+- [Domestic Minimum Top-up Tax (DMTT) Advisory](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/dmtt/): Helping UAE entities of multinational groups understand DMTT scope, registration and filing requirements.
+- [Tax Registration Amendments & Deregistration](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/registration-updates/): Update your tax registration, or prepare for deregistration, when your business changes.
+- [Advice on Tax Notifications & Penalties](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/tax-notices/): Understand a notice, organise your evidence and identify the deadlines that apply.
+- [Accounting & Bookkeeping](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/accounting-bookkeeping/): Regular, accurate books that give you a clear view of performance and support your tax obligations.
+- [Audit Services](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/audit/): An independent, methodical examination of your records and financial statements that builds confidence with partners and stakeholders.
+- [Financial Reporting](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/financial-reporting/): Clear, consistent financial statements and reports for management, partners and tax requirements.
+- [Financial Expert Advisory Reports](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/expert-reports/): Independent financial and accounting analysis that clarifies the numbers in commercial disputes and claims.
+- [E-Invoicing Readiness](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/einvoicing/): Assess readiness for UAE e-invoicing and prepare a requirements checklist.
+- [Digital Transformation of Finance Operations](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/digital-transformation/): Faster, more accurate finance processes through automation, an organised document cycle and connected data.
+- [Accounting System Selection](https://abdulrahmanahmed1982.github.io/roadone-website/en/services/accounting-systems/): Vendor-neutral advice to help you choose the accounting and management system that best fits your business and budget.
 
-## Guides
-- [How Do You Know Whether Your Business Needs to Register for VAT?](https://roadone.ae/en/insights/vat-registration-threshold/): VAT
-- [Corporate Tax in the UAE: Revenue vs. Taxable Income](https://roadone.ae/en/insights/corporate-tax-revenue-vs-taxable-income/): Corporate Tax
-- [Small Business Relief: What Changed in the UAE in 2026?](https://roadone.ae/en/insights/small-business-relief-2029/): Corporate Tax
-- [When Must You Register and File Returns? A Simple Tax Deadline Guide](https://roadone.ae/en/insights/uae-tax-deadlines-guide/): Tax Deadlines
-- [E-Invoicing in the UAE: What Does the Phased Rollout in 2027 Mean?](https://roadone.ae/en/insights/einvoicing-2027-phased-rollout/): E-Invoicing
-- [Seven Common VAT Mistakes and How to Review Them](https://roadone.ae/en/insights/common-vat-mistakes/): Tax Compliance
-- [How to Prepare Your Records for a Tax Compliance Review](https://roadone.ae/en/insights/prepare-records-for-tax-compliance-review/): Compliance Management
-- [Setting Up a New Company in the UAE: A Tax Checklist from Day One](https://roadone.ae/en/insights/new-company-tax-checklist/): New Businesses
+## UAE taxes (English)
+- [Excise Tax](https://abdulrahmanahmed1982.github.io/roadone-website/en/taxes/excise-tax/): A tax on specific goods that are harmful to public health or the environment. Applies from: 1 October 2017.
+- [Value Added Tax (VAT)](https://abdulrahmanahmed1982.github.io/roadone-website/en/taxes/vat/): A tax on the consumption of goods and services at a standard rate of 5%. Applies from: 1 January 2018.
+- [Corporate Tax](https://abdulrahmanahmed1982.github.io/roadone-website/en/taxes/corporate-tax/): A federal direct tax on business profits at 9% above AED 375,000. Applies from: Financial years starting on or after 1 June 2023.
+- [Domestic Minimum Top-up Tax (DMTT)](https://abdulrahmanahmed1982.github.io/roadone-website/en/taxes/dmtt/): A 15% minimum effective tax for large multinational groups. Applies from: Financial years starting on or after 1 January 2025.
+- [Key compliance dates](https://abdulrahmanahmed1982.github.io/roadone-website/en/key-dates/)
+- [E-invoicing in the UAE](https://abdulrahmanahmed1982.github.io/roadone-website/en/updates/e-invoicing/)
+- [Company profile](https://abdulrahmanahmed1982.github.io/roadone-website/en/company-profile/) · PDF: https://abdulrahmanahmed1982.github.io/roadone-website/assets/docs/road-one-company-profile-en.pdf
 
-## Company
-- [About](https://roadone.ae/en/about/)
-- [Industries served](https://roadone.ae/en/industries/)
-- [FAQs](https://roadone.ae/en/faq/)
-- [Book a consultation](https://roadone.ae/en/book-consultation/)
-- [Contact](https://roadone.ae/en/contact/)
-
-## Arabic edition
-- [الرئيسية](https://roadone.ae/ar/)
-- [التسجيل في ضريبة الشركات](https://roadone.ae/ar/services/corporate-tax/)
-- [الإقرارات الضريبية لضريبة الشركات](https://roadone.ae/ar/services/tax-returns/)
-- [ضريبة القيمة المضافة VAT](https://roadone.ae/ar/services/vat/)
-- [الاستعداد للفوترة الإلكترونية](https://roadone.ae/ar/services/einvoicing/)
-- [فحص الجاهزية والامتثال الضريبي](https://roadone.ae/ar/services/tax-compliance/)
-- [تعديل البيانات وإلغاء التسجيل الضريبي](https://roadone.ae/ar/services/registration-updates/)
-- [الاستشارات بشأن الإشعارات والغرامات](https://roadone.ae/ar/services/tax-notices/)
+## Arabic
+- [فحص الجاهزية والامتثال الضريبي](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/tax-compliance/)
+- [التسجيل الضريبي وإدارة الالتزامات](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/tax-registration/)
+- [استشارات ضريبة القيمة المضافة](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/vat/)
+- [استشارات ضريبة الشركات](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/corporate-tax-advisory/)
+- [التسجيل في ضريبة الشركات](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/corporate-tax/)
+- [الإقرارات الضريبية لضريبة الشركات](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/tax-returns/)
+- [استشارات الضريبة الانتقائية](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/excise-tax/)
+- [استشارات الضريبة التكميلية المحلية](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/dmtt/)
+- [تعديل البيانات وإلغاء التسجيل الضريبي](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/registration-updates/)
+- [الاستشارات بشأن الإشعارات والغرامات](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/tax-notices/)
+- [المحاسبة وإمساك الدفاتر](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/accounting-bookkeeping/)
+- [تدقيق الحسابات](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/audit/)
+- [إعداد التقارير المالية](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/financial-reporting/)
+- [التقارير الاستشارية في قضايا الخبرة الحسابية](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/expert-reports/)
+- [الاستعداد للفوترة الإلكترونية](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/einvoicing/)
+- [التحول الرقمي وتطوير العمليات المالية](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/digital-transformation/)
+- [اختيار الأنظمة المحاسبية المناسبة](https://abdulrahmanahmed1982.github.io/roadone-website/ar/services/accounting-systems/)
+- [الضريبة الانتقائية](https://abdulrahmanahmed1982.github.io/roadone-website/ar/taxes/excise-tax/)
+- [ضريبة القيمة المضافة](https://abdulrahmanahmed1982.github.io/roadone-website/ar/taxes/vat/)
+- [ضريبة الشركات](https://abdulrahmanahmed1982.github.io/roadone-website/ar/taxes/corporate-tax/)
+- [الضريبة التكميلية المحلية](https://abdulrahmanahmed1982.github.io/roadone-website/ar/taxes/dmtt/)

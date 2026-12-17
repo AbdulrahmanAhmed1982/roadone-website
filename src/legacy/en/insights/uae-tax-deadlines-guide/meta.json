@@ -1,0 +1,59 @@
+{
+ "title": "When Must You Register and File Returns? A Simple Tax Deadline Guide | Road One",
+ "description": "Businesses may have several tax obligations, and registration deadlines can differ from return filing or payment deadlines. Maintain a separate tax calendar…",
+ "og_type": "article",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "@id": "https://roadone.ae/en/insights/uae-tax-deadlines-guide/#article",
+   "headline": "When Must You Register and File Returns? A Simple Tax Deadline Guide",
+   "description": "Businesses may have several tax obligations, and registration deadlines can differ from return filing or payment deadlines. Maintain a separate tax calendar…",
+   "inLanguage": "en",
+   "datePublished": "2026-11-14",
+   "dateModified": "2026-11-14",
+   "articleSection": "Tax Deadlines",
+   "keywords": "Corporate Tax return 9 months, VAT return 28 days",
+   "author": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "publisher": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "mainEntityOfPage": "https://roadone.ae/en/insights/uae-tax-deadlines-guide/",
+   "image": "https://roadone.ae/assets/img/og-en.png",
+   "citation": [
+    "https://tax.gov.ae/en/services/corporate.tax.registration.aspx",
+    "https://tax.gov.ae/en/taxes/Vat/vat.topics/filing.vat.returns.and.making.payments.aspx"
+   ],
+   "about": {
+    "@type": "Thing",
+    "name": "Tax Deadlines"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://roadone.ae/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Insights & Articles",
+     "item": "https://roadone.ae/en/insights/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "When Must You Register and File Returns? A Simple Tax Deadline Guide",
+     "item": "https://roadone.ae/en/insights/uae-tax-deadlines-guide/"
+    }
+   ]
+  }
+ ]
+}

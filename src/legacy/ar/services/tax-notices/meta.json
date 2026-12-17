@@ -1,0 +1,48 @@
+{
+ "title": "استشارات الإشعارات والغرامات الضريبية | روود ون",
+ "description": "فهم الإشعار الضريبي وتنظيم المستندات الداعمة وتحديد المواعيد والخيارات الإجرائية المتاحة.",
+ "og_type": "website",
+ "ld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Service",
+   "@id": "https://roadone.ae/ar/services/tax-notices/#service",
+   "name": "الاستشارات بشأن الإشعارات والغرامات",
+   "description": "نتعامل مع الإشعارات الضريبية بوصفها مسألة تتطلب قراءة دقيقة للوقائع والمواعيد. نساعد على فهم محتوى الإشعار وجمع المستندات والخيارات الإجرائية المتاحة، مع تحديد متطلبات إحالة التمثيل الرسمي إلى وكيل ضريبي معتمد عند لزوم ذلك.",
+   "serviceType": "الاستشارات بشأن الإشعارات والغرامات",
+   "provider": {
+    "@id": "https://roadone.ae/#organization"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Arab Emirates"
+   },
+   "url": "https://roadone.ae/ar/services/tax-notices/",
+   "inLanguage": "ar"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "الرئيسية",
+     "item": "https://roadone.ae/ar/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "خدماتنا",
+     "item": "https://roadone.ae/ar/services/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "الاستشارات بشأن الإشعارات والغرامات",
+     "item": "https://roadone.ae/ar/services/tax-notices/"
+    }
+   ]
+  }
+ ]
+}
