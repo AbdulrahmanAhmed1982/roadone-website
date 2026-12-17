@@ -142,7 +142,9 @@
   var cloned = false;
   function startTicker() {
     if (!track) return;
-    if (reduceMotion()) { track.classList.remove('is-running'); return; }
+    // The ticker keeps moving under the OS reduced-motion setting (slower, pausable); the site's own
+    // accessibility switch "Reduce motion" stops it completely.
+    if (doc.classList.contains('a11y-motion')) { track.classList.remove('is-running'); return; }
     if (!cloned) {
       $$('li', track).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('a', c).forEach(function (a) { a.tabIndex = -1; }); track.appendChild(c); });
       cloned = true;
@@ -174,7 +176,8 @@
       });
     }).catch(function () {}).then(startTicker);
   }
-  if (track) { if (document.readyState === 'complete') mergeAutoNews(); else window.addEventListener('load', mergeAutoNews); }
+  // Start right away (the script is deferred): waiting for every image to load left the ticker still for seconds.
+  if (track) mergeAutoNews();
 
   // ---------------------------------------------------------------- reveal on scroll + counters + timeline
   var reveals = $$('.reveal');
@@ -383,7 +386,24 @@
     sp.addEventListener('submit', function (e) { e.preventDefault(); history.replaceState(null, '', '?q=' + encodeURIComponent(spi.value)); go(); });
   }
 
-  // ---------------------------------------------------------------- enquiry forms (validation, spam guard, WhatsApp hand-off)
+  // Package buttons preselect the service in the enquiry form below.
+  $$('[data-pick-service]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-pick-service'); var sel = $('#enquire select[name="service"]'); if (!sel) return;
+      for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === v) { sel.selectedIndex = i; break; } }
+    });
+  });
+
+  // ---------------------------------------------------------------- enquiry forms (validation, spam guard, CRM / WhatsApp hand-off)
+  // Remember campaign parameters for the session so leads can be attributed in the CRM.
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+  try {
+    var qs = new URLSearchParams(location.search), seen = JSON.parse(sessionStorage.getItem('ro-utm') || '{}');
+    UTM_KEYS.forEach(function (k) { if (qs.get(k)) seen[k] = qs.get(k); });
+    if (!seen.landing_page) seen.landing_page = location.pathname;
+    if (!seen.referrer && document.referrer && document.referrer.indexOf(location.host) < 0) seen.referrer = document.referrer;
+    sessionStorage.setItem('ro-utm', JSON.stringify(seen));
+  } catch (e) {}
   var F = RO.form || {};
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var phoneRe = /^\+?[0-9\s\-()]{7,20}$/;
@@ -429,9 +449,15 @@
       var fd = new FormData(form); var payload = {};
       fd.forEach(function (val, key) { if (key !== 'company_website') payload[key] = String(val); });
       payload.consent = true; payload.language = RO.lang; payload.page = location.pathname;
+      payload.source = 'website'; payload.form_id = form.id || form.getAttribute('data-enquiry-form') || 'enquiry';
+      payload.submitted_at = new Date().toISOString();
+      try { var attr = JSON.parse(sessionStorage.getItem('ro-utm') || '{}'); Object.keys(attr).forEach(function (k) { payload[k] = attr[k]; }); } catch (e2) {}
+      (window.dataLayer = window.dataLayer || []).push({ event: 'lead_submit', lead_service: payload.service || '', lead_language: RO.lang });
       if (RO.endpoint) {
         var label = submitBtn.innerHTML; submitBtn.disabled = true; submitBtn.textContent = F.sending;
-        fetch(RO.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+        var asForm = RO.endpointFormat === 'form';
+        fetch(RO.endpoint, { method: 'POST', headers: { 'Content-Type': asForm ? 'application/x-www-form-urlencoded' : 'application/json', Accept: 'application/json' },
+          body: asForm ? new URLSearchParams(payload).toString() : JSON.stringify(payload) })
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); })
           .then(function () { form.reset(); statusEl.className = 'form-status is-success'; statusEl.textContent = F.success; })
           .catch(function () { statusEl.className = 'form-status is-error'; statusEl.textContent = F.error; })
