@@ -25,7 +25,7 @@ from content_services import GROUPS, SERVICES, SVC  # noqa: E402
 from content_taxes import TAXES, TAX, KEY_DATES, NEWS, SRC, SRC_NAMES, REVIEWED, REVIEWED_TXT, src as src_of  # noqa: E402
 from content_pages import PAGES, FEATURES  # noqa: E402
 from content_intl import INTL, SLUGS  # noqa: E402
-from content_packages import PACKAGES, PKG_UI, PER, price_txt, all_plans  # noqa: E402
+from content_packages import PACKAGES, PKG_UI, PER, price_txt, all_plans, plan_highlights  # noqa: E402
 
 # ----------------------------------------------------------------------------- config
 SITE_URL = 'https://abdulrahmanahmed1982.github.io/roadone-website'  # change when roadone.ae goes live
@@ -526,7 +526,44 @@ def layout(lang, path, title, desc, body, *, nav_key='', og_type='website', ld=(
 '''
 
 
+DH_EN = re.compile(r'AED[ \u00a0]?(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)((?:[ \u00a0]?(?:m|bn)|[ \u00a0](?:million|billion))\b)?')
+DH_AR = re.compile(r'(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)((?:[ \u00a0](?:مليون|مليار|ألف))?)[ \u00a0]درهم(?:اً|ا)?')
+
+
+def dirham_prose(html_text, lang):
+    """Show dirham amounts written in the page text with the official Dirham symbol (owner's request, Dec 2026).
+    Only visible text inside <main> changes; titles, meta tags, structured data and attributes keep "AED"/"درهم"."""
+    if lang not in ('ar', 'en') or '<main' not in html_text:
+        return html_text
+    a = html_text.index('<main'); b = html_text.rindex('</main>')
+    label = E(PKG_UI[lang]['currency'])
+    sym = f'<span class="dh" role="img" aria-label="{label}"></span>'
+
+    def en(m):
+        return f'<span class="money money--inline" dir="ltr">{sym}<span class="money-n">{m.group(1)}{m.group(2) or ""}</span></span>'
+
+    def ar(m):
+        if m.group(2):  # "50 مليون درهم": number and word stay in Arabic order, the symbol takes the place of "درهم"
+            return f'<span class="money money--inline money--words" dir="rtl"><span class="money-n">{m.group(1)}{m.group(2)}</span>{sym}</span>'
+        return f'<span class="money money--inline" dir="ltr">{sym}<span class="money-n">{m.group(1)}</span></span>'
+
+    parts = re.split(r'(<[^>]+>)', html_text[a:b])
+    skip = 0
+    for i, part in enumerate(parts):
+        if part.startswith('<'):
+            tag = re.match(r'</?\s*([a-zA-Z0-9]+)', part)
+            name = tag.group(1).lower() if tag else ''
+            if name in ('script', 'style', 'textarea', 'select', 'title'):
+                skip += -1 if part.startswith('</') else (0 if part.endswith('/>') else 1)
+            continue
+        if skip or not part.strip():
+            continue
+        parts[i] = (DH_EN if lang == 'en' else DH_AR).sub(en if lang == 'en' else ar, part)
+    return html_text[:a] + ''.join(parts) + html_text[b:]
+
+
 def write_page(lang, path, html_text):
+    html_text = dirham_prose(html_text, lang)
     out = ROOT / lang / path / 'index.html' if path else ROOT / lang / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html_text)
@@ -923,22 +960,36 @@ def build_keydates(lang):
 
 
 # ----------------------------------------------------------------------------- pages: packages & pricing
+def money(n, lang, cls=''):
+    """A price with the official UAE Dirham symbol (CBUAE guideline: symbol to the left of the numerals, same height
+    and weight, never together with 'AED'). The symbol is announced to screen readers as the currency name."""
+    return (f'<span class="money{" " + cls if cls else ""}" dir="ltr"><span class="dh" role="img" aria-label="{E(PKG_UI[lang]["currency"])}"></span>'
+            f'<span class="money-n" data-n="{n}">{n:,}</span></span>')
+
+
+def money_text(text, lang):
+    """Escape a sentence and show its dirham amounts ("AED 1,000" / "1,000 درهم") with the Dirham symbol."""
+    pat = r'AED (\d{1,3}(?:,\d{3})*)' if lang == 'en' else r'(\d{1,3}(?:,\d{3})*) درهم'
+    return re.sub(pat, lambda m: money(int(m.group(1).replace(',', '')), lang, 'money--inline'), E(text))
+
+
 def pkg_price_html(n, per, lang):
     u = PER[lang][per]
-    return f'<span class="pk-price"><bdi>{E(price_txt(n, lang))}</bdi></span>{f"<span class=pk-per>{E(u)}</span>" if u else ""}'
+    return f'<span class="pk-price">{money(n, lang)}</span>{f"<span class=pk-per>{E(u)}</span>" if u else ""}'
 
 
 def pkg_list(items, cls='check-list'):
     return f'<ul class="{cls}">' + ''.join(f'<li>{icon("check", "icon icon-sm")}<span>{E(x)}</span></li>' for x in items) + '</ul>'
 
 
-def pkg_cell(v, lang):
+def pkg_cell(v, lang, hi=False, col=0):
     u = PKG_UI[lang]
+    c = f' data-col="{col}"' + (' class="is-hi"' if hi else '')
     if v is True:
-        return f'<td class="pm-yes">{icon("check", "icon icon-sm")}<span class="sr-only">{E(u["yes"])}</span></td>'
+        return f'<td{c}><span class="pm-ic pm-ic--yes">{icon("check")}</span><span class="sr-only">{E(u["yes"])}</span></td>'
     if v is False:
-        return f'<td class="pm-no">{icon("x", "icon icon-sm")}<span class="sr-only">{E(u["no"])}</span></td>'
-    return f'<td class="pm-val"><bdi>{E(v)}</bdi></td>'
+        return f'<td{c}><span class="pm-ic pm-ic--no">{icon("x")}</span><span class="sr-only">{E(u["no"])}</span></td>'
+    return f'<td{c}><span class="pm-v"><bdi>{E(v)}</bdi></span></td>'
 
 
 def pkg_cards(lang, R, h='h3'):
@@ -948,9 +999,45 @@ def pkg_cards(lang, R, h='h3'):
     for pk in PACKAGES:
         d = pk[lang]
         out.append(f'<li class="pk-card reveal"><a href="{L}packages/#{pk["id"]}"><span class="pk-ic">{icon(pk["icon"])}</span><{h}>{E(d["title"])}</{h}>'
-                   f'<p>{E(d["lead"])}</p><p class="pk-from"><span>{E(u["from_"])}</span> <strong><bdi>{E(price_txt(pk["from_price"], lang))}</bdi></strong></p>'
+                   f'<p>{E(d["lead"])}</p><p class="pk-from"><span>{E(u["from_"])}</span> <strong>{money(pk["from_price"], lang)}</strong></p>'
                    f'<span class="link-arrow">{E(T(lang)["learn_more"])} {dirarrow(lang)}</span></a></li>')
     return '<ul class="pk-cards">' + ''.join(out) + '</ul>'
+
+
+def pkg_plan(pk, j, lang):
+    """One pricing card. The last of several plans is the most complete one and is featured."""
+    u = PKG_UI[lang]
+    pl = pk['plans'][j]
+    n = len(pk['plans'])
+    hi = n > 1 and j == n - 1
+    badge = f'<p class="pk-badge">{icon("spark", "icon icon-sm")}<span>{E(u["badge"])}</span></p>' if hi else ''
+    feats = ''
+    if 'matrix' in pk:
+        intro, rows = plan_highlights(pk, j, lang)
+        shown, extra = rows[:5], len(rows) - 5
+        items = ''.join(f'<li>{icon("check", "icon icon-sm")}<span>{E(lab)}{f": <strong><bdi>{E(v)}</bdi></strong>" if v else ""}</span></li>' for lab, v in shown)
+        more = f'<a class="pk-more" href="#{pk["id"]}-cmp">{E(u["more"].format(n=extra))}</a>' if extra > 0 else ''
+        feats = f'<div class="pk-feats"><p class="pk-feats-h">{E(intro)}</p><ul class="pk-incl">{items}</ul>{more}</div>'
+    per = PER[lang][pl['per']]
+    return (f'<li class="pk-plan{" pk-plan--hi" if hi else ""} reveal" data-col="{j}">{badge}'
+            f'<h3 class="pk-plan-name">{E(pl["name"][lang])}</h3>'
+            f'<p class="pk-price-row"><span class="pk-price">{money(pl["price"], lang)}</span>{f"<span class=pk-per>{E(per)}</span>" if per else ""}</p>'
+            f'<p class="pk-time">{icon("clock", "icon icon-sm")}<span>{E(u["time"])}: {E(pl["time"][lang])}</span></p>{feats}'
+            f'<a class="btn btn-block {"btn-gold" if hi or n == 1 else "btn-outline"}" href="#enquire" data-pick-service="{E(all_plans(pk, lang)[j][0])}">'
+            f'<span>{E(u["choose"])}</span>{dirarrow(lang)}</a></li>')
+
+
+def pkg_matrix(pk, lang):
+    u = PKG_UI[lang]
+    d = pk[lang]
+    n = len(pk['plans'])
+    ths = ''.join(f'<th scope="col" data-col="{j}"{" class=is-hi" if j == n - 1 else ""}><span class="pm-name">{E(pl["name"][lang])}</span>'
+                  f'<span class="pm-price">{money(pl["price"], lang)}</span></th>' for j, pl in enumerate(pk['plans']))
+    rows = ''.join(f'<tr><th scope="row">{E(lab[lang])}</th>{"".join(pkg_cell(v, lang, j == n - 1, j) for j, v in enumerate(vals))}</tr>' for lab, vals in pk['matrix'])
+    cols = '<col class="pm-col-feat">' + ''.join(f'<col class="pm-col-plan{" is-hi" if j == n - 1 else ""}">' for j in range(n))
+    return (f'<h3 class="pk-sub" id="{pk["id"]}-cmp">{E(u["features"])}</h3><div class="table-wrap pm-wrap" tabindex="0" role="region" aria-label="{E(u["features"])}: {E(d["title"])}">'
+            f'<table class="pm-table pm-table--{n} reveal"><colgroup>{cols}</colgroup><thead><tr><th scope="col" class="pm-feat-h">{E(u["feature"])}</th>{ths}</tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
 
 
 def build_packages(lang):
@@ -963,38 +1050,33 @@ def build_packages(lang):
     rows = []
     for pk in PACKAGES:
         for n, price, per, tm in all_plans(pk, lang):
-            rows.append(f'<tr><th scope="row"><a href="#{pk["id"]}">{E(n)}</a></th><td>{pkg_price_html(price, per, lang)}</td><td>{E(tm)}</td></tr>')
+            rows.append(f'<tr><th scope="row"><a href="#{pk["id"]}">{E(n)}</a></th><td data-label="{E(u["col_fee"])}">{pkg_price_html(price, per, lang)}</td>'
+                        f'<td data-label="{E(u["col_time"])}">{icon("clock", "icon icon-sm")}<span>{E(tm)}</span></td></tr>')
     body += f"""<section class="section"><div class="container">
-  <h2>{E(u["overview_h"])}</h2>
-  <div class="table-wrap" tabindex="0" role="region" aria-label="{E(u["overview_h"])}"><table class="kd-table pk-table">
+  <div class="section-head section-head--solo reveal"><div><p class="eyebrow">{E(u["kicker"])}</p><h2>{E(u["overview_h"])}</h2></div></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="{E(u["overview_h"])}"><table class="kd-table pk-table reveal">
     <thead><tr><th scope="col">{E(u["col_service"])}</th><th scope="col">{E(u["col_fee"])}</th><th scope="col">{E(u["col_time"])}</th></tr></thead>
     <tbody>{"".join(rows)}</tbody></table></div>
-  <p class="small muted">{E(u["note"])}</p>
+  <p class="small muted pk-note">{E(u["note"])}</p>
 </div></section>"""
     offers = []
     for i, pk in enumerate(PACKAGES):
         d = pk[lang]
         alt = ' section--alt' if i % 2 == 0 else ''
-        parts = [f'<div class="pk-head"><span class="pk-ic">{icon(pk["icon"])}</span><div><h2 id="{pk["id"]}-h">{E(d["title"])}</h2><p class="lead">{E(d["lead"])}</p></div></div>']
+        parts = [f'<div class="pk-head reveal"><span class="pk-ic">{icon(pk["icon"])}</span><div><h2 id="{pk["id"]}-h">{E(d["title"])}</h2><p class="lead">{E(d["lead"])}</p></div></div>']
         if 'plans' in pk:
-            plans = ''.join(f'<li class="pk-plan{" pk-plan--hi" if j == len(pk["plans"]) - 1 and len(pk["plans"]) > 1 else ""}"><h3>{E(pl["name"][lang])}</h3>'
-                            f'<p>{pkg_price_html(pl["price"], pl["per"], lang)}</p><p class="pk-time">{icon("clock", "icon icon-sm")}<span>{E(u["time"])}: {E(pl["time"][lang])}</span></p>'
-                            f'<a class="btn {"btn-gold" if j == len(pk["plans"]) - 1 else "btn-outline"}" href="#enquire" data-pick-service="{E(all_plans(pk, lang)[j][0])}">{E(u["choose"])}</a></li>'
-                            for j, pl in enumerate(pk['plans']))
-            parts.append(f'<ul class="pk-plans pk-plans--{len(pk["plans"])}">{plans}</ul>')
+            plans = ''.join(pkg_plan(pk, j, lang) for j in range(len(pk['plans'])))
+            parts.append(f'<ul class="pk-plans pk-plans--{len(pk["plans"])}" data-plans>{plans}</ul>')
         if 'matrix' in pk:
-            ths = ''.join(f'<th scope="col">{E(pl["name"][lang])}</th>' for pl in pk['plans'])
-            mrows = ''.join(f'<tr><th scope="row">{E(lab[lang])}</th>{"".join(pkg_cell(v, lang) for v in vals)}</tr>' for lab, vals in pk['matrix'])
-            parts.append(f'<h3 class="pk-sub">{E(u["features"])}</h3><div class="table-wrap" tabindex="0" role="region" aria-label="{E(u["features"])}: {E(d["title"])}">'
-                         f'<table class="pm-table"><thead><tr><th scope="col">{E(u["feature"])}</th>{ths}</tr></thead><tbody>{mrows}</tbody></table></div>')
+            parts.append(pkg_matrix(pk, lang))
         if 'subs' in pk:
             subs = []
             for sb in pk['subs']:
                 x = sb[lang]
-                subs.append(f'<li class="pk-subcard"><h3>{E(x["name"])}</h3><p>{E(x["text"])}</p>'
-                            f'<p class="pk-meta"><span>{pkg_price_html(sb["price"], sb["per"], lang)}</span><span class="pk-time">{icon("clock", "icon icon-sm")}{E(sb["time"][lang])}</span></p>'
-                            f'<div class="pk-cols"><div><h4>{E(u["req"])}</h4>{pkg_list(x["req"])}</div><div><h4>{E(u["out"])}</h4>{pkg_list(x["out"])}</div></div>'
-                            f'<a class="btn btn-outline" href="#enquire" data-pick-service="{E(x["name"])}">{E(u["choose"])}</a></li>')
+                subs.append(f'<li class="pk-subcard reveal"><div class="pk-sub-top"><div><h3>{E(x["name"])}</h3><p>{E(x["text"])}</p></div>'
+                            f'<div class="pk-sub-price"><p class="pk-price-row">{pkg_price_html(sb["price"], sb["per"], lang)}</p><p class="pk-time">{icon("clock", "icon icon-sm")}<span>{E(sb["time"][lang])}</span></p>'
+                            f'<a class="btn btn-outline btn-block" href="#enquire" data-pick-service="{E(x["name"])}"><span>{E(u["choose"])}</span>{dirarrow(lang)}</a></div></div>'
+                            f'<div class="pk-cols"><div><h4>{E(u["req"])}</h4>{pkg_list(x["req"])}</div><div><h4>{E(u["out"])}</h4>{pkg_list(x["out"])}</div></div></li>')
             parts.append(f'<ul class="pk-subs">{"".join(subs)}</ul>')
         cols = []
         if d.get('scope'):
@@ -1004,10 +1086,10 @@ def build_packages(lang):
         if d.get('out'):
             cols.append(f'<div><h3 class="pk-sub">{E(u["out"])}</h3>{pkg_list(d["out"])}</div>')
         if cols:
-            parts.append(f'<div class="pk-cols pk-cols--{len(cols)}">{"".join(cols)}</div>')
+            parts.append(f'<div class="pk-cols pk-cols--{len(cols)} reveal">{"".join(cols)}</div>')
         if d.get('notice'):
             src = f' <a href="{pk["src"]}" rel="noopener" target="_blank">{E(t["source"])}{icon("ext", "icon icon-sm")}</a>' if pk.get('src') else ''
-            parts.append(f'<p class="pk-notice" role="note">{icon("bell", "icon icon-sm")}<span>{E(d["notice"])}{src}</span></p>')
+            parts.append(f'<p class="pk-notice reveal" role="note">{icon("bell", "icon icon-sm")}<span>{money_text(d["notice"], lang)}{src}</span></p>')
         offers.append(f'<section class="section pk-sec{alt}" id="{pk["id"]}" aria-labelledby="{pk["id"]}-h"><div class="container">{"".join(parts)}</div></section>')
     body += ''.join(offers)
     body += cta_band(lang, R)
@@ -1215,7 +1297,7 @@ def hero(lang, R):
         card = ''
     strip_html = ''.join(f'<li>{icon("check", "icon icon-sm")}<span>{E(x)}</span></li>' for x in strip)
     return f'''<section class="hero hero--photo">
-  <div class="hero-bg" aria-hidden="true">{picture("1661630802951-9bf877543041", "", "hero-img", eager=True, widths=(640, 1024, 1600, 2200))}<span class="hero-shade"></span><span class="hero-grain"></span></div>
+  <div class="hero-bg" aria-hidden="true">{picture("1661630802951-9bf877543041", "", "hero-img", eager=True, widths=(640, 1024, 1600, 2200))}<span class="hero-shade"></span><span class="hero-grain"></span><svg class="hero-growth" viewBox="0 0 600 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false"><g class="hg-grid"><path d="M0 300H600M0 240H600M0 180H600M0 120H600M0 60H600"/></g><rect class="hg-bar" x="40" y="244" width="52" height="56" rx="6" style="--i:0"/><rect class="hg-bar" x="132" y="212" width="52" height="88" rx="6" style="--i:1"/><rect class="hg-bar" x="224" y="188" width="52" height="112" rx="6" style="--i:2"/><rect class="hg-bar" x="316" y="150" width="52" height="150" rx="6" style="--i:3"/><rect class="hg-bar" x="408" y="114" width="52" height="186" rx="6" style="--i:4"/><rect class="hg-bar" x="500" y="64" width="52" height="236" rx="6" style="--i:5"/><polyline class="hg-line" pathLength="1" points="66,218 158,186 250,162 342,124 434,88 526,38"/><circle class="hg-dot" cx="526" cy="38" r="7"/></svg></div>
   <div class="container hero-grid{" hero-grid--solo" if not card else ""}">
     <div class="hero-copy"><p class="eyebrow eyebrow--light">{E(eyebrow)}</p><h1>{E(h1)}</h1><p class="lead">{E(lead)}</p>
       <div class="btn-row"><a class="btn btn-gold btn-lg" href="{b1[0]}">{E(b1[1])}</a><a class="btn btn-outline-light btn-lg" href="{b2[0]}">{E(b2[1])}</a>
@@ -1482,7 +1564,7 @@ def build_assets():
     base = re.sub(r'(?<![-\w])color: var\(--navy\)', 'color: var(--ink)', base)
     base = re.sub(r'background(-color)?: var\(--white\)', r'background\1: var(--surface)', base)
     base = base.replace('background: rgb(248 247 244 / .94)', 'background: var(--header-bg)')
-    css = base + '\n' + (SRC_DIR / 'css' / 'premium.css').read_text()
+    css = base + '\n' + (SRC_DIR / 'css' / 'premium.css').read_text() + '\n' + (SRC_DIR / 'css' / 'experience.css').read_text()
     js = (SRC_DIR / 'js' / 'site.js').read_text()
     (ROOT / 'assets' / 'css' / 'site.css').write_text(css)
     (ROOT / 'assets' / 'js' / 'site.js').write_text(js)
