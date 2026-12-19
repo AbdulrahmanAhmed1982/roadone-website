@@ -358,4 +358,5 @@ html.a11y-motion .pk-plan:hover, html.a11y-motion .pk-plan:focus-within { transf
 }
 @media (max-width: 800px) { .section-head > .link-arrow { justify-self: start; } }
 .table-wrap { position: relative; } /* keeps absolutely positioned cell content inside the scrolling box (no page-wide sideways scroll on phones) */
-.money--inline { font-weight: 600; color: var(--ink); }
+.money--inline { font-weight: inherit; color: inherit; }
+.money--words { gap: .25em; }

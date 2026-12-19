@@ -526,7 +526,44 @@ def layout(lang, path, title, desc, body, *, nav_key='', og_type='website', ld=(
 '''
 
 
+DH_EN = re.compile(r'AED[ \u00a0]?(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)((?:[ \u00a0]?(?:m|bn)|[ \u00a0](?:million|billion))\b)?')
+DH_AR = re.compile(r'(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)((?:[ \u00a0](?:مليون|مليار|ألف))?)[ \u00a0]درهم(?:اً|ا)?')
+
+
+def dirham_prose(html_text, lang):
+    """Show dirham amounts written in the page text with the official Dirham symbol (owner's request, Dec 2026).
+    Only visible text inside <main> changes; titles, meta tags, structured data and attributes keep "AED"/"درهم"."""
+    if lang not in ('ar', 'en') or '<main' not in html_text:
+        return html_text
+    a = html_text.index('<main'); b = html_text.rindex('</main>')
+    label = E(PKG_UI[lang]['currency'])
+    sym = f'<span class="dh" role="img" aria-label="{label}"></span>'
+
+    def en(m):
+        return f'<span class="money money--inline" dir="ltr">{sym}<span class="money-n">{m.group(1)}{m.group(2) or ""}</span></span>'
+
+    def ar(m):
+        if m.group(2):  # "50 مليون درهم": number and word stay in Arabic order, the symbol takes the place of "درهم"
+            return f'<span class="money money--inline money--words" dir="rtl"><span class="money-n">{m.group(1)}{m.group(2)}</span>{sym}</span>'
+        return f'<span class="money money--inline" dir="ltr">{sym}<span class="money-n">{m.group(1)}</span></span>'
+
+    parts = re.split(r'(<[^>]+>)', html_text[a:b])
+    skip = 0
+    for i, part in enumerate(parts):
+        if part.startswith('<'):
+            tag = re.match(r'</?\s*([a-zA-Z0-9]+)', part)
+            name = tag.group(1).lower() if tag else ''
+            if name in ('script', 'style', 'textarea', 'select', 'title'):
+                skip += -1 if part.startswith('</') else (0 if part.endswith('/>') else 1)
+            continue
+        if skip or not part.strip():
+            continue
+        parts[i] = (DH_EN if lang == 'en' else DH_AR).sub(en if lang == 'en' else ar, part)
+    return html_text[:a] + ''.join(parts) + html_text[b:]
+
+
 def write_page(lang, path, html_text):
+    html_text = dirham_prose(html_text, lang)
     out = ROOT / lang / path / 'index.html' if path else ROOT / lang / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html_text)
