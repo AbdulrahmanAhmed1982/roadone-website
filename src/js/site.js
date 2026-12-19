@@ -181,9 +181,26 @@
 
   // ---------------------------------------------------------------- reveal on scroll + counters + timeline
   var reveals = $$('.reveal');
-  $$('.svc-cards, .ft-grid, .tax-cards, .values, .why-cards, .phases, .benefits').forEach(function (g) {
-    $$('.reveal', g).forEach(function (el, i) { el.style.setProperty('--d', Math.min(i, 6) * 70 + 'ms'); });
+  $$('.svc-cards, .ft-grid, .tax-cards, .values, .why-cards, .phases, .benefits, .pk-plans, .pk-cards, .pk-subs').forEach(function (g) {
+    $$('.reveal', g).forEach(function (el, i) { el.style.setProperty('--d', Math.min(i, 6) * 90 + 'ms'); });
   });
+  // Table rows and feature ticks settle in sequence (CSS reads --r / --k).
+  $$('.pm-table, .pk-table').forEach(function (t) { $$('tbody tr', t).forEach(function (tr, i) { tr.style.setProperty('--r', Math.min(i, 16)); }); });
+  $$('.pk-incl').forEach(function (ul) { $$('li', ul).forEach(function (li, i) { li.style.setProperty('--k', i); }); });
+  // Prices count up to their value once, when the card comes into view. The final figure is the page's own text,
+  // and screen readers only ever get the final figure.
+  function countMoney(scope) {
+    if (reduceMotion()) return;
+    $$('.money-n[data-n]', scope).forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-n'), 10); if (!target || el._counted) return; el._counted = true;
+      var final = el.textContent; var t0 = null; var dur = 900;
+      el.setAttribute('aria-hidden', 'true');
+      var live = document.createElement('span'); live.className = 'sr-only'; live.textContent = final; el.parentNode.appendChild(live);
+      function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / dur); var e = 1 - Math.pow(1 - p, 4);
+        el.textContent = p < 1 ? Math.round(target * e).toLocaleString('en-US') : final; if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }
   function countUp(el) {
     var raw = el.textContent.trim(); var m = raw.match(/^([\d,]+)(.*)$/); if (!m) return;
     var target = parseInt(m[1].replace(/,/g, ''), 10); if (!target || target < 10) return;
@@ -199,6 +216,7 @@
         if (!en.isIntersecting) return;
         var el = en.target; el.classList.add('is-in'); io.unobserve(el);
         if (el.classList.contains('glance')) $$('.fig-n', el).forEach(countUp);
+        if (el.classList.contains('pk-plan') || el.classList.contains('pk-card')) countMoney(el);
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
     reveals.forEach(function (el) { io.observe(el); });
@@ -386,12 +404,36 @@
     sp.addEventListener('submit', function (e) { e.preventDefault(); history.replaceState(null, '', '?q=' + encodeURIComponent(spi.value)); go(); });
   }
 
-  // Package buttons preselect the service in the enquiry form below.
+  // Package buttons preselect the service in the enquiry form below, and the field glows so the visitor sees what changed.
   $$('[data-pick-service]').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-pick-service'); var sel = $('#enquire select[name="service"]'); if (!sel) return;
       for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === v) { sel.selectedIndex = i; break; } }
+      var field = sel.closest('.field') || sel.parentNode; field.classList.remove('is-picked'); void field.offsetWidth; field.classList.add('is-picked');
+      clearTimeout(field._t); field._t = setTimeout(function () { field.classList.remove('is-picked'); }, 3200);
     });
+  });
+
+  // ---------------------------------------------------------------- pricing micro-interactions
+  // A soft light follows the pointer across a plan card; hovering or focusing a plan highlights its column in the comparison.
+  $$('[data-plans]').forEach(function (list) {
+    var sec = list.closest('section'); var table = sec && $('.pm-table', sec);
+    $$('.pk-plan', list).forEach(function (card) {
+      var col = card.getAttribute('data-col');
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect(); card.style.setProperty('--mx', (e.clientX - r.left) + 'px'); card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+      function mark(on) { if (!table) return; $$('[data-col="' + col + '"]', table).forEach(function (c) { c.classList.toggle('is-focus', on); }); }
+      card.addEventListener('pointerenter', function () { mark(true); }); card.addEventListener('pointerleave', function () { mark(false); });
+      card.addEventListener('focusin', function () { mark(true); }); card.addEventListener('focusout', function () { mark(false); });
+    });
+  });
+  // Pressed buttons ripple from the point of contact.
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest('.btn'); if (!b || reduceMotion() || b.disabled) return;
+    var r = b.getBoundingClientRect(); var s = document.createElement('span'); s.className = 'btn-ripple';
+    s.style.left = (e.clientX - r.left) + 'px'; s.style.top = (e.clientY - r.top) + 'px'; b.appendChild(s);
+    setTimeout(function () { s.remove(); }, 700);
   });
 
   // ---------------------------------------------------------------- enquiry forms (validation, spam guard, CRM / WhatsApp hand-off)

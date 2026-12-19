@@ -24,6 +24,8 @@ PKG_UI = {
         teaser_eb='باقات بأسعار واضحة', teaser_h='اعرف التكلفة والمدة قبل أن تبدأ',
         teaser_lead='باقات محاسبة وضريبة شركات وتدقيق وتصفية، لكل منها نطاق ومخرجات ومدة محددة.',
         from_='تبدأ من', all='كل الباقات والأسعار', group='الباقات',
+        badge='الأشمل', includes='تشمل:', plus='كل ما في {name}، بالإضافة إلى:', more='+{n} ضمن جدول المقارنة',
+        compare='قارن الباقات', currency='درهم إماراتي',
     ),
     'en': dict(
         title='Packages & Pricing | Road One Tax Consultancy',
@@ -41,6 +43,8 @@ PKG_UI = {
         teaser_eb='Clear packages', teaser_h='Know the cost and timeline before you start',
         teaser_lead='Accounting, Corporate Tax, audit and liquidation packages, each with a defined scope, deliverables and timeline.',
         from_='From', all='All packages & pricing', group='Packages',
+        badge='Most comprehensive', includes='Includes:', plus='Everything in {name}, plus:', more='+{n} more in the comparison',
+        compare='Compare packages', currency='UAE dirham',
     ),
 }
 
@@ -179,8 +183,25 @@ PER = {
 
 
 def price_txt(n, lang):
+    """Plain-text price, for places that cannot show the Dirham symbol (search index, structured data)."""
     s = f'{n:,}'
     return f'{s} درهم' if lang == 'ar' else f'AED {s}'
+
+
+def plan_highlights(pk, j, lang):
+    """What a plan adds, read from the comparison matrix: (intro, [(label, value|None)], total).
+    The first plan lists what it includes; each later plan lists what changes from the plan before it."""
+    u = PKG_UI[lang]
+    rows = []
+    for lab, vals in pk.get('matrix', []):
+        v = vals[j]
+        if v is False or v == '0':
+            continue
+        if j and vals[j - 1] == v:
+            continue
+        rows.append((lab[lang], None if v is True else v))
+    intro = u['plus'].format(name=pk['plans'][j - 1]['name'][lang]) if j else u['includes']
+    return intro, rows
 
 
 def all_plans(pk, lang):
