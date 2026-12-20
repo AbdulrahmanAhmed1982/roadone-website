@@ -272,10 +272,20 @@
         li.style.setProperty('--kd-p', Math.max(.04, Math.min(1, 1 - n / 365)).toFixed(3));
         li.style.setProperty('--i', shown - 1);
         if (shown === 1) li.classList.add('is-next');
-        if (left && n > 1 && I.days && !reduceMotion()) countUp(left, n);
+        if (left && n > 1 && I.days && !doc.classList.contains('a11y-motion')) countUp(left, n);
       }
     });
     var none = list.parentNode.querySelector('[data-kd-none]'); if (none) none.hidden = shown > 0;
+    // play the entrance when the list scrolls into view (cards, bars, icon); off under the site's "Reduce motion" switch
+    if (!doc.classList.contains('a11y-motion')) {
+      var cards = $$('.kd-card:not([hidden])', list);
+      var wrap = list.closest('.hero-card');
+      var go = function () { cards.forEach(function (c) { c.classList.add('kd-anim'); }); if (wrap) wrap.classList.add('kd-anim-wrap'); };
+      if ('IntersectionObserver' in window) {
+        var lo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { lo.disconnect(); go(); } }, { threshold: .1 });
+        lo.observe(list);
+      } else go();
+    }
   });
   $$('.kd-table [data-kd-left]').forEach(function (el) {
     var n = daysTo(el.getAttribute('data-kd-date')); el.textContent = n < 0 ? (I.past || '') : (n === 0 ? I.today : (I.days || '{n}').replace('{n}', n));

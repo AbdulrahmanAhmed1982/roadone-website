@@ -722,7 +722,8 @@ def kd_tax_name(kd, lang):
 
 
 SECTION_BG = {  # owner request (20 Dec 2026): photo backgrounds behind the About, Updates and FAQ sections of the home page
-    'approach': '1758518731706-be5d5230e5a5', 'updates': '1758691737568-a1572060ce5a', 'faq': '1772588627373-729b0f47e5bb'}
+    'approach': '1758518731706-be5d5230e5a5', 'updates': '1758691737568-a1572060ce5a', 'faq': '1554224155-8d04cb21cd6c',
+    'library': '1772588627373-729b0f47e5bb', 'library_hero': '1758518730151-cf64fddb4f0a'}
 
 
 def with_bg(section_html, key):
@@ -979,7 +980,7 @@ def build_library(lang):
     R = depth_prefix(lang, path)
     U, t = LIB_UI[lang], T(lang)
     crumbs = [(t['home'], ''), (U['h1'], path)]
-    body = page_hero(lang, R, crumbs, U['h1'], U['lead'], kicker=t['nav_taxes'], ic='gavel')
+    body = page_hero(lang, R, crumbs, U['h1'], U['lead'], kicker=t['nav_taxes'], img=SECTION_BG['library_hero'])
     ext = 'rel="noopener" target="_blank"' + ('' if lang in ('ar', 'en') else ' hreflang="en"')
     toc = ''.join(f'<li><a href="#lib-{g["key"]}">{icon(g["icon"])}<span>{E(g["name"][lang])}</span></a></li>' for g in LIB_GROUPS)
     secs = []
@@ -991,7 +992,8 @@ def build_library(lang):
                          f'<p>{E(it["d"][lang])}</p><a class="src-link" href="{lib_link(it["src"], lang)}" {ext}>{icon("file")}<span>{E(U["open"])}</span>{extra}</a></li>')
         secs.append(f'<section class="lib-group" id="lib-{g["key"]}" aria-labelledby="lib-{g["key"]}-h"><div class="lib-head"><span class="lib-ic">{icon(g["icon"])}</span>'
                     f'<h2 id="lib-{g["key"]}-h">{E(g["name"][lang])}</h2></div><ul class="lib-list">{"".join(cards)}</ul></section>')
-    body += f'''<section class="section"><div class="container">
+    lbg = SECTION_BG['library']
+    body += f'''<section class="section has-bg lib-page" style="--bg-sm:url('{img_url(lbg, 900)}');--bg-lg:url('{img_url(lbg, 1920)}')"><div class="container">
   <nav class="lib-toc" aria-label="{E(U["contents"])}"><ul>{toc}</ul></nav>
   {"".join(secs)}
   <div class="lib-all reveal"><div><h2>{E(U["all_h"])}</h2><p>{E(U["all_p"])}</p></div><a class="btn btn-primary" href="{fta_all(lang)}" {ext}>{E(U["all_btn"])}</a></div>
