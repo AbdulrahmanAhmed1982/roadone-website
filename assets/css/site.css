@@ -679,7 +679,7 @@ html.a11y-motion .reveal { opacity: 1 !important; transform: none !important; }
 [dir="rtl"] .mega { transform: translate(50%, 8px); }
 .mega::before { content: ""; position: absolute; inset-inline: 0; top: -14px; height: 14px; }
 .mega--sm { width: 340px; }
-@media (hover: hover) and (min-width: 1281px) { .has-dd:hover > .mega { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); } [dir="rtl"] .has-dd:hover > .mega { transform: translate(50%, 0); } }
+@media (hover: hover) and (min-width: 1281px) { html:not(.nav-collapse) .has-dd:hover > .mega { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); } html[dir="rtl"]:not(.nav-collapse) .has-dd:hover > .mega { transform: translate(50%, 0); } }
 .has-dd.is-open > .mega { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
 [dir="rtl"] .has-dd.is-open > .mega { transform: translate(50%, 0); }
 .mega-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-5); }
@@ -1194,7 +1194,7 @@ body { overflow-x: clip; }
 
 @media (max-width: 640px) { .btn { white-space: normal; text-align: center; max-width: 100%; } }
 .header-inner { position: relative; }
-@media (min-width: 1281px) { .site-nav .nav-list > li.has-dd--wide { position: static; } .has-dd--wide > .mega { top: calc(100% - 6px); } }
+@media (min-width: 1281px) { html:not(.nav-collapse) .site-nav .nav-list > li.has-dd--wide { position: static; } html:not(.nav-collapse) .has-dd--wide > .mega { top: calc(100% - 6px); } }
 .site-nav .mega ul { display: grid; gap: 0; }
 .site-nav .mega ul a { min-height: 0; font-weight: 500; position: static; }
 .site-nav .mega ul a::after { display: none; }
@@ -1270,6 +1270,31 @@ html { scroll-padding-top: calc(var(--hdr-h, 170px) + 12px); }
 .pk-table th a { color: var(--ink); }
 @media print { .site-header .ticker { display: none !important; } }
 .pk-plans--1 { max-width: 440px; }
+
+/* Header fit (Dec 2026): menu labels are longer in some languages. site.js measures the header and adds
+   .nav-tight (smaller menu) and, if the menu still does not fit, .nav-collapse (the mobile menu button). */
+html.nav-tight .brand-alt, html.nav-tight .header-cta { display: none; }
+html.nav-tight .header-inner { gap: var(--s-3); }
+html.nav-tight .site-nav .nav-list > li > a { padding-inline: 6px; font-size: .875rem; }
+html.js.nav-collapse .menu-toggle { display: inline-grid; }
+html.js.nav-collapse .header-inner { justify-content: space-between; }
+html.js.nav-collapse .site-nav { position: fixed; inset: auto 0 0 0; top: var(--hdr-h, 120px); display: none; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: var(--s-4) var(--gutter) var(--s-7); background: var(--paper); border-top: 1px solid var(--line); overflow-y: auto; z-index: 55; }
+html.js.nav-collapse .site-nav.is-open { display: flex; animation: drawer-in .28s var(--ease); }
+html.js.nav-collapse .nav-list { flex-direction: column; align-items: stretch; gap: 0; }
+html.js.nav-collapse .site-nav .nav-list > li { flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+html.js.nav-collapse .site-nav .nav-list > li > a { flex: 1; min-height: 54px; font-size: 1.0625rem; padding-inline: 0; }
+html.js.nav-collapse .site-nav .nav-list > li > a::after { display: none; }
+html.js.nav-collapse .site-nav .nav-list > li.is-current > a { color: var(--gold-ink); }
+html.js.nav-collapse .dd-btn { width: 48px; height: 48px; margin: 0; }
+html.js.nav-collapse .mega { position: static; transform: none !important; width: 100%; padding: 0 0 var(--s-4); border: 0; box-shadow: none; background: transparent; display: none; opacity: 1; visibility: visible; pointer-events: auto; }
+html.js.nav-collapse .has-dd.is-open > .mega { display: block; }
+html.js.nav-collapse .mega-grid { grid-template-columns: 1fr; gap: var(--s-4); }
+html.js.nav-collapse .mega::before { display: none; }
+html.js.nav-collapse .nav-cta-m { display: inline-flex; margin-top: var(--s-5); justify-content: center; }
+@keyframes drawer-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+/* The header's backdrop blur makes it the containing block of the fixed menu drawer, which then collapsed to a
+   few pixels high. Drop the blur while the menu is open so the drawer fills the screen. */
+html.menu-is-open .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 /* ==========================================================================
    Road One — experience layer (Dec 2026): type scale, pricing, comparison

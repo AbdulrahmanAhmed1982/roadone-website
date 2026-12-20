@@ -7,11 +7,23 @@ The pages in `ar/`, `en/`, `fr/` … and `assets/` are generated. Edit the sourc
 - Styles and script: `src/css/base.css`, `src/css/premium.css`, `src/js/site.js`
 
 ```
-pip install beautifulsoup4
+pip install beautifulsoup4 lxml
 python3 tools/build.py        # writes all pages, sitemap.xml, robots.txt, llms.txt
+python3 tools/build.py --translate   # same, and first machine-translates any new English text (needs internet)
 python3 tools/check_site.py   # links, anchors, meta, JSON-LD, hreflang checks
 python3 tools/profile_pdf.py && node tools/pdf.js  # (optional) regenerate Company Profile PDFs, needs Playwright
 ```
+
+## Every page in every language
+
+Arabic and English are written by hand. Every other language (fr, es, de, zh, ru, hi, ur) gets **every** page:
+the build renders the English page and `tools/translate_html.py` translates its text, so a page or section added
+to the English content appears in all languages with the same design. Translations are stored in
+`tools/translations/<lang>.json` (English → translation); existing hand translations (menus, legislative library,
+service names) are reused. New text is machine-translated by `build.py --translate`, and the
+`.github/workflows/translate.yml` workflow does this automatically whenever `tools/` or `src/` changes on main.
+To fix a translation, edit its value in the JSON file and rebuild. These languages show the "AI draft" notice
+that links to the reviewed Arabic and English pages.
 
 `SITE_URL` in `tools/build.py` sets canonicals. Change it to `https://roadone.ae` once that domain serves the site over HTTPS.
 

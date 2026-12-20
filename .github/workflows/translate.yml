@@ -1,0 +1,32 @@
+name: Translate and rebuild all languages
+# Owner rule (Dec 2026): anything added to the site must appear in every language.
+# When the site sources change on main, translate any new text into fr/es/de/zh/ru/hi/ur,
+# rebuild every page and commit the result.
+on:
+  push:
+    branches: [main]
+    paths: ['tools/**', 'src/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: translate
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4 lxml
+      - run: python3 tools/build.py --translate
+      - run: python3 tools/check_site.py
+      - name: Commit if changed
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Translate new text and rebuild all languages"
+          git push

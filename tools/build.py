@@ -13,6 +13,7 @@ import hashlib
 import html
 import json
 import re
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -27,6 +28,8 @@ from content_pages import PAGES, FEATURES  # noqa: E402
 from content_intl import INTL, SLUGS  # noqa: E402
 from content_library import GROUPS as LIB_GROUPS, KINDS as LIB_KINDS, UI as LIB_UI, PATH as LIB_PATH, link as lib_link, fta_all  # noqa: E402
 from content_packages import PACKAGES, PKG_UI, PER, price_txt, all_plans, plan_highlights  # noqa: E402
+import content_library, content_packages, content_pages, content_services, content_taxes  # noqa: E402,F401
+import translate_html as TR  # noqa: E402
 
 # ----------------------------------------------------------------------------- config
 SITE_URL = 'https://abdulrahmanahmed1982.github.io/roadone-website'  # change when roadone.ae goes live
@@ -49,6 +52,9 @@ LEG = SRC_DIR / 'legacy'
 MARK_D = (SRC_DIR / 'partials' / 'mark_d.txt').read_text().strip()
 FULL = ['ar', 'en']
 INTL_LANGS = [l for l in ORDER if l not in FULL]
+# While a translated language is being built, OUT holds its code: every page is rendered from the English content
+# and layout() translates it (see translate_html.py). Owner rule, Dec 2026: every page exists in every language.
+OUT = None
 
 E = html.escape
 
@@ -194,8 +200,8 @@ def legacy_paths(lang):
     return out
 
 
-for _l in FULL:
-    for _p in legacy_paths(_l):
+for _l in ORDER:
+    for _p in legacy_paths('en'):
         if _p in ('', 'services/', 'contact/'):
             continue
         register_alt('p:' + _p, _l, _p)
@@ -329,8 +335,8 @@ def header(lang, path, R, nav_key):
       <div class="pop"><button class="tool" type="button" aria-expanded="false" aria-controls="p-theme" data-pop aria-label="{E(t["theme_label"])}">{icon("palette")}</button>
         <div class="pop-panel pop-panel--theme" id="p-theme" role="group" aria-label="{E(t["theme_label"])}" hidden><p class="panel-h">{E(t["theme_label"])}</p><div class="swatches">{themes}</div>
         <button type="button" class="panel-reset" data-theme-reset>{icon("refresh")}<span>{E(t["theme_reset"])}</span></button></div></div>
-      <div class="pop"><button class="tool tool--lang" type="button" aria-expanded="false" aria-controls="p-lang" data-pop aria-label="{E(t["lang_label"])}: {E(info["name"])}">{icon("globe")}<span class="tool-lang-code" aria-hidden="true">{lang.upper()}</span></button>
-        <div class="pop-panel pop-panel--lang" id="p-lang" hidden><p class="panel-h">{E(t["lang_label"])}</p><ul class="lang-list">{lang_menu(lang, path, R)}</ul></div></div>
+      <div class="pop"><button class="tool tool--lang" type="button" aria-expanded="false" aria-controls="p-lang" data-pop aria-label="{E(T(OUT or lang)["lang_label"])}: {E(LANGS[OUT or lang]["name"])}" data-no-tr>{icon("globe")}<span class="tool-lang-code" aria-hidden="true">{(OUT or lang).upper()}</span></button>
+        <div class="pop-panel pop-panel--lang" id="p-lang" hidden><p class="panel-h">{E(t["lang_label"])}</p><ul class="lang-list"><!--keep-->{lang_menu(OUT or lang, path, R)}<!--/keep--></ul></div></div>
       <a class="btn btn-gold header-cta" href="{L}{"book-consultation/" if lang in FULL else "contact/"}">{E(t["cta_book"])}</a>
       <button class="tool menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="menu-open">{icon("menu")}<span class="sr-only">{E(t["menu"])}</span></span><span class="menu-close">{icon("close")}<span class="sr-only">{E(t["close"])}</span></span></button>
     </div>
@@ -457,36 +463,81 @@ def form_strings(lang):
 ASSET_V = {}
 
 
+def tr_ld(x, ol):
+    """JSON-LD of an English page, for the translated language ol: text values translated, /en/ URLs moved to /ol/."""
+    if isinstance(x, dict):
+        out = {}
+        for k, v in x.items():
+            if k == 'inLanguage':
+                out[k] = LANGS[ol]['html']
+            elif isinstance(v, str) and k in ('name', 'description', 'headline', 'text', 'alternativeHeadline', 'abstract', 'serviceType', 'articleSection', 'about'):
+                out[k] = TR.text_or_en(v, ol)
+            else:
+                out[k] = tr_ld(v, ol)
+        return out
+    if isinstance(x, list):
+        return [tr_ld(v, ol) for v in x]
+    if isinstance(x, str):
+        return x.replace(f'{SITE_URL}/en/', f'{SITE_URL}/{ol}/')
+    return x
+
+
+def localize_doc(doc, ol):
+    """Translate the <body> of a page rendered from English content into language ol (see translate_html.py)."""
+    a = doc.index('<body'); a = doc.index('>', a) + 1
+    b = doc.rindex('</body>')
+    body = doc[a:b]
+    held = []
+
+    def hold(m):
+        held.append(m.group(0))
+        return f'<x-keep data-i="{len(held) - 1}"></x-keep>'
+    body = re.sub(r'<!--keep-->.*?<!--/keep-->|<script\b.*?</script>', hold, body, flags=re.S)
+    body = re.sub(r'((?:href|action|src)=")((?:\.\./)+)en/', lambda m: f'{m.group(1)}{m.group(2)}{ol}/', body)
+    body = fix_svg_case(TR.fragment(body, ol))
+    body = re.sub(r'<x-keep data-i="(\d+)"></x-keep>', lambda m: held[int(m.group(1))].replace('<!--keep-->', '').replace('<!--/keep-->', ''), body)
+    return doc[:a] + body + doc[b:]
+
+
 def layout(lang, path, title, desc, body, *, nav_key='', og_type='website', ld=(), breadcrumbs=None, alt_key=None, robots=None, og_img=None):
+    ol = OUT or lang   # language of the page being written (lang is the content language: 'en' for translated pages)
+    if OUT:
+        body = dirham_prose('<main>' + body + '</main>', 'en')[len('<main>'):-len('</main>')]
+        title, desc = TR.text_or_en(title, ol), TR.text_or_en(desc, ol)
+        breadcrumbs = [(TR.text_or_en(n, ol), p) for n, p in breadcrumbs] if breadcrumbs else breadcrumbs
+        ld = [tr_ld(x, ol) for x in ld]
     R = depth_prefix(lang, path)
     t = T(lang)
-    info = LANGS[lang]
-    url = abs_url(lang, path)
+    info = LANGS[ol]
+    url = abs_url(ol, path)
     k = alt_key or key_for(lang, path)
-    alts = ALT.get(k, {lang: path}) if k else {lang: path}
+    alts = ALT.get(k, {ol: path}) if k else {ol: path}
     hl = ''.join(f'<link rel="alternate" hreflang="{LANGS[l]["html"].split("-")[0] if l != "zh" else "zh-Hans"}" href="{abs_url(l, p)}">' for l, p in alts.items())
     xdef = alts.get('ar', alts.get('en', path))
     hl += f'<link rel="alternate" hreflang="x-default" href="{abs_url("ar" if "ar" in alts else "en", xdef)}">'
-    og = og_img or f'{SITE_URL}/assets/img/og-{"ar" if lang in ("ar", "ur") else "en"}.png'
+    og = og_img or f'{SITE_URL}/assets/img/og-{"ar" if ol in ("ar", "ur") else "en"}.png'
     org_id = f'{SITE_URL}/#organization'
     webpage = {'@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title, 'description': desc,
                'inLanguage': info['html'], 'isPartOf': {'@id': f'{SITE_URL}/#website'}, 'about': {'@id': org_id}, 'dateModified': REVIEWED}
     lds = [webpage, ORG_LD, WEBSITE_LD] + list(ld)
     if breadcrumbs:
         lds.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': abs_url(lang, p)} for i, (n, p) in enumerate(breadcrumbs)]})
+            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': abs_url(ol, p)} for i, (n, p) in enumerate(breadcrumbs)]})
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>' for x in lds)
-    ro = dict(lang=lang, root=R, whatsapp=WHATSAPP, endpoint=FORM_ENDPOINT, endpointFormat=FORM_FORMAT, form=form_strings(lang),
-              i18n=dict(count=t['search_count'], other=t['search_other_lang'], days=P('ar' if lang == 'ar' else 'en')['kd_days'] if lang in FULL else '{n}',
-                        today=P(lang)['kd_today'] if lang in FULL else '', past=P(lang)['kd_past'] if lang in FULL else ''),
-              search=[lang] + ([x for x in ('ar', 'en') if x != lang] if lang in FULL else ['en']))
+    to = T(ol)
+    ro = dict(lang=ol, root=R, whatsapp=WHATSAPP, endpoint=FORM_ENDPOINT, endpointFormat=FORM_FORMAT, form=form_strings(ol),
+              i18n=dict(count=to['search_count'], other=to['search_other_lang'], days=TR.text_or_en(P(lang)['kd_days'], ol) if OUT else P(lang)['kd_days'],
+                        today=TR.text_or_en(P(lang)['kd_today'], ol) if OUT else P(lang)['kd_today'],
+                        past=TR.text_or_en(P(lang)['kd_past'], ol) if OUT else P(lang)['kd_past'],
+                        shown=(TR.text_or_en('Articles shown:', ol) if OUT else ('عدد المقالات المعروضة:' if lang == 'ar' else 'Articles shown:')) + ' '),
+              search=[ol] + [x for x in ('ar', 'en') if x != ol][:1 if OUT else 2])
     fonts = ('<link rel="preload" href="{R}assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>'
-             '<link rel="preload" href="{R}assets/fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>') if info['dir'] == 'rtl' and lang == 'ar' else \
+             '<link rel="preload" href="{R}assets/fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>') if info['dir'] == 'rtl' and ol == 'ar' else \
         '<link rel="preload" href="{R}assets/fonts/plex-latin-400.woff2" as="font" type="font/woff2" crossorigin>'
     fonts = fonts.replace('{R}', R)
     robots_tag = f'<meta name="robots" content="{robots}">' if robots else ''
-    loc_alt = ''.join(f'<meta property="og:locale:alternate" content="{LANGS[l]["og"]}">' for l in alts if l != lang)
-    return f'''<!DOCTYPE html>
+    loc_alt = ''.join(f'<meta property="og:locale:alternate" content="{LANGS[l]["og"]}">' for l in alts if l != ol)
+    doc = f'''<!DOCTYPE html>
 <html lang="{info["html"]}" dir="{info["dir"]}">
 <head>
 <meta charset="utf-8">
@@ -514,9 +565,9 @@ def layout(lang, path, title, desc, body, *, nav_key='', og_type='website', ld=(
 <link rel="stylesheet" href="{R}assets/css/site.css?v={ASSET_V["css"]}">
 {ld_html}
 </head>
-<body class="lang-{lang}">
+<body class="lang-{ol}">
 {header(lang, path, R, nav_key)}
-{mt_banner(lang, path, R)}
+<!--keep-->{mt_banner(ol, path, R)}<!--/keep-->
 <main id="main" tabindex="-1">
 {body}
 </main>
@@ -527,6 +578,7 @@ def layout(lang, path, title, desc, body, *, nav_key='', og_type='website', ld=(
 </body>
 </html>
 '''
+    return localize_doc(doc, ol) if OUT else doc.replace('<!--keep-->', '').replace('<!--/keep-->', '')
 
 
 DH_EN = re.compile(r'AED[ \u00a0]?(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)((?:[ \u00a0]?(?:m|bn)|[ \u00a0](?:million|billion))\b)?')
@@ -565,8 +617,17 @@ def dirham_prose(html_text, lang):
     return html_text[:a] + ''.join(parts) + html_text[b:]
 
 
+PAGE_TEXT = {}
+
+
 def write_page(lang, path, html_text):
+    lang = OUT or lang
     html_text = dirham_prose(html_text, lang)
+    if OUT:
+        m = BeautifulSoup(html_text[html_text.index('<main'):html_text.rindex('</main>') + 7], 'html.parser')
+        for f in m.find_all(['form', 'nav', 'script', 'style']):
+            f.decompose()
+        PAGE_TEXT[(lang, path)] = m.get_text(' ', strip=True)
     out = ROOT / lang / path / 'index.html' if path else ROOT / lang / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html_text)
@@ -574,6 +635,10 @@ def write_page(lang, path, html_text):
 
 
 def add_search(lang, path, title, desc, kind, extra=''):
+    if OUT:
+        lang = OUT
+        title, desc, kind = TR.text_or_en(title, lang), TR.text_or_en(desc, lang), TR.text_or_en(kind, lang)
+        extra = PAGE_TEXT.get((lang, path), '')
     SEARCH[lang].append(dict(t=title, u=f'{lang}/{path}', d=desc[:220], k=kind, x=extra[:1500]))
 
 
@@ -1284,15 +1349,17 @@ def build_profile(lang):
     c = profile_content(lang)
     crumbs = [(t['home'], ''), (c['h1'], path)]
     body = page_hero(lang, R, crumbs, c['h1'], c['lead'] or t['tagline'], kicker=t['brand'], img='1758518730384-be3d205838e8')
-    if lang in FULL:
+    ol = OUT or lang
+    if ol in FULL:
         dl = (f'<a class="btn btn-gold" href="{R}assets/docs/{pdf_name(lang)}" download type="application/pdf">{icon("download")}<span>{E(t["download_pdf"])}</span></a>'
               f'<p class="small muted">{E(P(lang)["pr_pdf_note"])}</p>')
-    else:
-        dl = (f'<a class="btn btn-gold" href="{R}assets/docs/{pdf_name(lang)}" download type="application/pdf">{icon("download")}<span>{E(t["download_pdf"])}</span></a>'
-              f'<p class="small muted">{E(t["pdf_draft"])}</p>'
+    else:  # translated languages: their own (draft) PDF plus the approved ar/en ones; text already in that language
+        to = T(ol)
+        dl = (f'<div data-no-tr><a class="btn btn-gold" href="{R}assets/docs/{pdf_name(ol)}" download type="application/pdf">{icon("download")}<span>{E(to["download_pdf"])}</span></a>'
+              f'<p class="small muted">{E(to["pdf_draft"])}</p>'
               f'<div class="btn-row"><a class="btn btn-outline btn-sm" href="{R}assets/docs/{pdf_name("ar")}" download hreflang="ar" lang="ar">{icon("download")}<span>PDF · العربية</span></a>'
-              f'<a class="btn btn-outline btn-sm" href="{R}assets/docs/{pdf_name("en")}" download hreflang="en" lang="en">{icon("download")}<span>PDF · English</span></a></div>')
-    others = ''.join(f'<li><a href="{R}assets/docs/{pdf_name(l)}" download hreflang="{LANGS[l]["html"]}" lang="{LANGS[l]["html"]}">{E(LANGS[l]["name"])}</a></li>' for l in ORDER if l != lang)
+              f'<a class="btn btn-outline btn-sm" href="{R}assets/docs/{pdf_name("en")}" download hreflang="en" lang="en">{icon("download")}<span>PDF · English</span></a></div></div>')
+    others = ''.join(f'<li><a href="{R}assets/docs/{pdf_name(l)}" download hreflang="{LANGS[l]["html"]}" lang="{LANGS[l]["html"]}">{E(LANGS[l]["name"])}</a></li>' for l in ORDER if l != ol)
     dl += f'<p class="small pr-other-h">{E(t["lang_label"])} · PDF</p><ul class="pr-other">{others}</ul>'
     vals = ''.join(f'<li class="reveal"><h3>{E(a)}</h3>{f"<p>{E(b)}</p>" if b else ""}</li>' for a, b in c['values'])
     grps = ''.join(f'<li class="reveal"><h3>{E(a)}</h3><p>{E(b)}</p><ul class="dot-list">{"".join(f"<li>{E(x)}</li>" for x in items)}</ul></li>' for a, b, items in c['groups'])
@@ -1472,57 +1539,6 @@ def intl_cta(lang, R):
 
 
 # ----------------------------------------------------------------------------- pages: intl services + contact
-def build_intl_services(lang):
-    path = 'services/'
-    R = depth_prefix(lang, path)
-    I, t = INTL[lang], T(lang)
-    crumbs = [(t['home'], ''), (t['nav_services'], path)]
-    body = page_hero(lang, R, crumbs, t['nav_services'], I['details'], kicker=t['tagline'], img='1758518730151-cf64fddb4f0a')
-    gs = []
-    for gi, g in enumerate(GROUPS):
-        lis = ''.join(f'<li class="svc-card reveal"><a href="{R}en/services/{s["slug"]}/" hreflang="en"><span class="svc-ic">{icon(s["icon"])}</span><h3 class="svc-t">{E(I["services"][SLUGS.index(s["slug"])])}</h3>'
-                      f'<p class="svc-s" lang="en" dir="ltr">{E(s["en"]["title"])}</p><span class="svc-more">English / <span lang="ar">العربية</span> {dirarrow(lang)}</span></a></li>'
-                      for s in SERVICES if s['group'] == g['key'])
-        gs.append(f'<div class="svc-group" id="g-{g["key"]}"><div class="sg-head"><div class="sg-txt"><h2>{E(I["groups"][gi][0])}</h2><p>{E(I["groups"][gi][1])}</p></div></div><ul class="svc-cards">{lis}</ul></div>')
-    body += f'<section class="section"><div class="container">{"".join(gs)}</div></section>{intl_cta(lang, R)}'
-    write_page(lang, path, layout(lang, path, f'{t["nav_services"]} | Road One', I['home_desc'], body, nav_key='services', breadcrumbs=crumbs))
-    add_search(lang, path, t['nav_services'], I['home_desc'], t['nav_services'], ' '.join(I['services']))
-
-
-def build_intl_contact(lang):
-    path = 'contact/'
-    R = depth_prefix(lang, path)
-    I, t = INTL[lang], T(lang)
-    f = I['f']
-    crumbs = [(t['home'], ''), (I['ct_h1'], path)]
-    body = page_hero(lang, R, crumbs, I['ct_h1'], I['ct_lead'], kicker=t['tagline'], img=PAGE_HERO_IMG['contact/'])
-    opts = f'<option value="">{E(f["choose"])}</option>' + ''.join(
-        f'<optgroup label="{E(I["groups"][gi][0])}">' + ''.join(f'<option value="{E(I["services"][SLUGS.index(s["slug"])])}">{E(I["services"][SLUGS.index(s["slug"])])}</option>' for s in SERVICES if s['group'] == g['key']) + '</optgroup>'
-        for gi, g in enumerate(GROUPS)) + f'<option value="{E(f["other"])}">{E(f["other"])}</option>'
-
-    def fld(name, label, inp):
-        return f'<div class="field" data-field="{name}"><label for="c-{name}">{E(label)} <span class="req" aria-hidden="true">*</span></label>{inp}<p class="field-error" id="c-{name}-err" hidden></p></div>'
-    form = f'''<form class="enquiry-form" data-enquiry-form novalidate aria-labelledby="c-title">
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
-  <h2 class="form-title" id="c-title">{E(f["title"])}</h2>
-  <p class="form-summary" tabindex="-1" role="alert" hidden></p>
-  <div class="form-grid">
-    {fld("name", f["name"], '<input id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-err">')}
-    {fld("mobile", f["mobile"], '<input id="c-mobile" name="mobile" type="tel" autocomplete="tel" dir="ltr" required aria-describedby="c-mobile-err">')}
-    {fld("email", f["email"], '<input id="c-email" name="email" type="email" autocomplete="email" dir="ltr" required aria-describedby="c-email-err">')}
-    {fld("service", f["service"], f'<select id="c-service" name="service" required aria-describedby="c-service-err">{opts}</select>')}
-    <div class="field field--wide" data-field="message"><label for="c-message">{E(f["message"])} <span class="req" aria-hidden="true">*</span></label><textarea id="c-message" name="message" rows="5" required aria-describedby="c-message-err"></textarea><p class="field-error" id="c-message-err" hidden></p></div>
-    <div class="field field--wide" data-field="consent"><label class="choice choice--consent"><input type="checkbox" name="consent" required aria-describedby="c-consent-err"><span>{E(f["consent"])}</span></label><p class="field-error" id="c-consent-err" hidden></p></div>
-  </div>
-  <div class="form-actions"><button class="btn btn-gold btn-lg" type="submit">{icon("wa")}<span>{E(f["submit"])}</span></button><p class="small muted">{E(f["note"])}</p></div>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>'''
-    body += f'''<section class="section"><div class="container form-layout"><div class="form-card">{form}</div>
-  <aside class="form-aside">{contact_cards(lang)}</aside></div></section>'''
-    write_page(lang, path, layout(lang, path, I['ct_title'], I['ct_desc'], body, nav_key='contact', breadcrumbs=crumbs))
-    add_search(lang, path, I['ct_h1'], I['ct_desc'], t['nav_contact'])
-
-
 # ----------------------------------------------------------------------------- pages: legacy wrappers
 def build_legacy(lang, rel):
     path = rel
@@ -1652,9 +1668,18 @@ def write_data():
         auto.write_text(json.dumps({'updated': None, 'items': []}))
 
 
-def main():
-    build_assets()
-    for lang in FULL:
+def intl_seed(lang):
+    """Hand-made translations already in the project, so the translated pages keep their wording."""
+    I = INTL[lang]
+    pairs = [(SVC[s]['en']['title'], I['services'][i]) for i, s in enumerate(SLUGS)]
+    pairs += [(g['en']['title'], I['groups'][i][0]) for i, g in enumerate(GROUPS)] + [(g['en']['desc'], I['groups'][i][1]) for i, g in enumerate(GROUPS)]
+    pairs += [(UI['en'][k], UI[lang][k]) for k in UI['en'] if k in UI[lang]]
+    TR.seed(lang, [UI, LIB_UI, LIB_KINDS, LIB_GROUPS, PKG_UI], pairs)
+
+
+def build_lang(lang):
+    """Every page of the site, from the content of lang ('ar' or 'en'). With OUT set, the English pages are translated into OUT."""
+    if True:
         build_home(lang)
         build_services_hub(lang)
         for s in SERVICES:
@@ -1673,15 +1698,30 @@ def main():
             if rel in ('', 'services/') or rel.startswith('services/'):
                 continue
             build_legacy(lang, rel)
+
+
+def main():
+    global OUT
+    build_assets()
+    for lang in FULL:
+        build_lang(lang)
     for lang in INTL_LANGS:
-        build_home(lang)
-        build_intl_services(lang)
-        build_library(lang)
-        build_profile(lang)
-        build_intl_contact(lang)
+        intl_seed(lang)
+        OUT = lang
+        try:
+            build_lang('en')
+        finally:
+            OUT = None
+    missing = sum(len(v) for v in TR.MISSING.values())
+    if missing and '--translate' in sys.argv:
+        print(f'machine-translating {missing} new strings…')
+        TR.fetch_missing()
+        os.execv(sys.executable, [sys.executable, __file__])  # build again with the new translations
     write_data()
     build_root()
     print(f'built {len(PAGES_OUT)} pages')
+    if missing:
+        print(f'WARNING: {missing} strings have no translation yet and show in English; run python3 tools/build.py --translate')
 
 
 if __name__ == '__main__':
