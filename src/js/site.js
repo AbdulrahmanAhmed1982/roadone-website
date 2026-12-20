@@ -315,8 +315,8 @@
     }
     var ctrl = document.createElement('div'); ctrl.className = 'kd-ctrl';
     var mk = function (cls, label, html) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label); b.innerHTML = html; return b; };
-    var prev = mk('kd-nav kd-prev', box.getAttribute('data-kd-prev') || 'Previous', '<span aria-hidden="true">‹</span>');
-    var next = mk('kd-nav kd-next', box.getAttribute('data-kd-next') || 'Next', '<span aria-hidden="true">›</span>');
+    var prev = mk('kd-nav kd-prev', box.getAttribute('data-kd-prev') || 'Previous', '<span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></span>');
+    var next = mk('kd-nav kd-next', box.getAttribute('data-kd-next') || 'Next', '<span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span>');
     var pp = mk('kd-nav kd-pp', box.getAttribute('data-kd-pause') || 'Pause', '<span aria-hidden="true" class="kd-pp-i"></span>');
     var dots = document.createElement('div'); dots.className = 'kd-dots';
     var dbs = cards.map(function (c, i) { var d = mk('kd-dot', c.getAttribute('aria-label'), ''); d.addEventListener('click', function () { show(i, true); }); dots.appendChild(d); return d; });
