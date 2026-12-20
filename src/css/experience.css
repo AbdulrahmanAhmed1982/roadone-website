@@ -441,7 +441,7 @@ html:not(.a11y-motion).js .kd-rot .kd-date::before { content: ""; position: abso
   background: conic-gradient(from 0deg, var(--gold-300) 0 22%, transparent 22% 30%, var(--gold) 30% 58%, transparent 58% 66%, rgb(255 255 255 / .85) 66% 74%, transparent 74%);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
   animation: kdSpin 5s linear infinite; }
-html:not(.a11y-motion).js .kd-rot .kd-date::after { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1px dashed rgb(220 199 154 / .45); opacity: 1; transform: none; animation: kdSpin 18s linear infinite reverse; }
+html:not(.a11y-motion).js .kd-rot .kd-date::after, html:not(.a11y-motion).js .kd-rot .kd-card.is-next .kd-date::after { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1px dashed rgb(220 199 154 / .45); opacity: 1; transform: none; animation: kdSpin 18s linear infinite reverse; }
 html:not(.a11y-motion).js .kd-rot .kd-day { font-size: 2.125rem; line-height: 1; }
 html:not(.a11y-motion).js .kd-rot .kd-card.is-on .kd-day { display: inline-block; animation: kdPop .9s var(--ease, ease) both, kdBeat 2.4s ease-in-out 1.2s infinite; }
 html:not(.a11y-motion).js .kd-rot .kd-card.is-on .kd-tax, html:not(.a11y-motion).js .kd-rot .kd-card.is-on h3, html:not(.a11y-motion).js .kd-rot .kd-card.is-on .kd-left, html:not(.a11y-motion).js .kd-rot .kd-card.is-on .kd-clock { animation: kdRise .7s var(--ease, ease) both; }
