@@ -1696,3 +1696,70 @@ html:not(.a11y-motion).js .kd-anim-wrap .hc-h .icon { animation: kdSwing 1.1s va
 @keyframes kdPulse { 0% { opacity: .95; transform: scale(1); } 75%, 100% { opacity: 0; transform: scale(1.22); } }
 @keyframes kdBeat { 0%, 60%, 100% { transform: scale(1); } 20% { transform: scale(1.12); } 40% { transform: scale(.98); } }
 @keyframes kdSwing { 0% { transform: rotate(0); } 25% { transform: rotate(-16deg); } 55% { transform: rotate(10deg); } 80% { transform: rotate(-4deg); } 100% { transform: rotate(0); } }
+
+/* ---------- Home hero: rotating deadline spotlight (owner request, 20 Dec 2026) ----------
+   One deadline at a time, a spinning gold ring around the date, a live d/h/m/s countdown,
+   a timer bar and dots. Built by site.js only when the site's "Reduce motion" switch is off. */
+html:not(.a11y-motion).js .kd-rot .kd-cards { display: grid; perspective: 900px; }
+html:not(.a11y-motion).js .kd-rot .kd-cards .kd-card { grid-area: 1 / 1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px; padding: 18px;
+  opacity: 0; visibility: hidden; transform: translateX(46px) rotateY(-28deg) scale(.94); transition: opacity .7s var(--ease, ease), transform .8s var(--ease, ease), visibility 0s .8s; }
+html:not(.a11y-motion)[dir="rtl"].js .kd-rot .kd-cards .kd-card { transform: translateX(-46px) rotateY(28deg) scale(.94); }
+html:not(.a11y-motion).js .kd-rot .kd-cards .kd-card.is-out { transform: translateX(-46px) rotateY(28deg) scale(.94); }
+html:not(.a11y-motion)[dir="rtl"].js .kd-rot .kd-cards .kd-card.is-out { transform: translateX(46px) rotateY(-28deg) scale(.94); }
+html:not(.a11y-motion).js .kd-rot .kd-cards .kd-card.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .7s var(--ease, ease) .1s, transform .8s var(--ease, ease) .1s, visibility 0s; }
+html:not(.a11y-motion).js .kd-rot .kd-cards .kd-card.kd-anim { animation: none; }
+html:not(.a11y-motion).js .kd-rot .kd-cards .kd-card:hover { transform: none; }
+html:not(.a11y-motion).js .kd-rot .kd-date { position: relative; width: 96px; height: 96px; min-width: 0; padding: 0; margin: 14px; border-radius: 50%; align-content: center; }
+html:not(.a11y-motion).js .kd-rot .kd-date::before { content: ""; position: absolute; inset: -7px; border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--gold-300) 0 22%, transparent 22% 30%, var(--gold) 30% 58%, transparent 58% 66%, rgb(255 255 255 / .85) 66% 74%, transparent 74%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+  animation: kdSpin 5s linear infinite; }
+html:not(.a11y-motion).js .kd-rot .kd-date::after { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1px dashed rgb(220 199 154 / .45); opacity: 1; transform: none; animation: kdSpin 18s linear infinite reverse; }
+html:not(.a11y-motion).js .kd-rot .kd-day { font-size: 2.125rem; line-height: 1; }
+html:not(.a11y-motion).js .kd-rot .kd-card.is-on .kd-day { display: inline-block; animation: kdPop .9s var(--ease, ease) both, kdBeat 2.4s ease-in-out 1.2s infinite; }
+html:not(.a11y-motion).js .kd-rot .kd-card.is-on .kd-tax, html:not(.a11y-motion).js .kd-rot .kd-card.is-on h3, html:not(.a11y-motion).js .kd-rot .kd-card.is-on .kd-left, html:not(.a11y-motion).js .kd-rot .kd-card.is-on .kd-clock { animation: kdRise .7s var(--ease, ease) both; }
+html:not(.a11y-motion).js .kd-rot .kd-card.is-on h3 { animation-delay: .12s; }
+html:not(.a11y-motion).js .kd-rot .kd-card.is-on .kd-left { animation-delay: .22s; }
+html:not(.a11y-motion).js .kd-rot .kd-card.is-on .kd-clock { animation-delay: .3s; }
+html:not(.a11y-motion).js .kd-rot .kd-card.is-on .kd-bar i { animation: kdFill 1.4s var(--ease, ease) .3s both; }
+html:not(.a11y-motion).js .kd-rot .kd-card h3 { font-size: 1.0625rem; }
+.kd-clock { display: flex; gap: 6px; margin-top: 10px; direction: ltr; justify-content: flex-start; }
+[dir="rtl"] .kd-clock { flex-direction: row-reverse; justify-content: flex-end; }
+.kd-clock span { display: grid; justify-items: center; min-width: 46px; padding: 5px 4px 4px; border-radius: 10px; background: rgb(6 18 42 / .45); border: 1px solid rgb(220 199 154 / .28); }
+.kd-clock b { font-size: 1.125rem; line-height: 1.1; color: var(--white); font-variant-numeric: tabular-nums; }
+.kd-clock b.flip { animation: kdFlip .45s var(--ease, ease); }
+.kd-clock small { font-size: .6875rem; color: var(--gold-300); font-weight: 600; }
+.kd-timer { display: block; height: 3px; margin-top: 12px; border-radius: 99px; background: rgb(255 255 255 / .14); overflow: hidden; }
+.kd-timer i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--gold-300)); border-radius: inherit; }
+.kd-timer.run i { animation: kdTimer var(--kd-dur, 5.5s) linear both; }
+[dir="rtl"] .kd-timer { transform: scaleX(-1); }
+.kd-paused .kd-timer i { width: 0; }
+.kd-ctrl { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.kd-nav { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgb(220 199 154 / .45); background: rgb(255 255 255 / .06); color: var(--gold-300); font-size: 1.25rem; line-height: 1; cursor: pointer; transition: background .2s, transform .2s; }
+.kd-nav:hover { background: rgb(220 199 154 / .2); transform: scale(1.08); }
+[dir="rtl"] .kd-nav > span { transform: scaleX(-1); }
+.kd-pp { margin-inline-start: auto; }
+.kd-pp-i { width: 10px; height: 12px; border-inline: 3px solid currentColor; box-sizing: border-box; }
+.kd-paused .kd-pp-i { width: 0; height: 0; border-inline: 0; border-block: 6px solid transparent; border-inline-start: 10px solid currentColor; }
+[dir="rtl"] .kd-paused .kd-pp-i { transform: scaleX(-1); }
+.kd-dots { display: flex; gap: 6px; }
+.kd-dot { width: 10px; height: 10px; padding: 0; border-radius: 99px; border: 0; background: rgb(255 255 255 / .3); cursor: pointer; transition: width .35s var(--ease, ease), background .35s; }
+.kd-dot[aria-current="true"] { width: 26px; background: var(--gold); }
+.kd-ctrl :focus-visible { outline: 2px solid var(--gold-300); outline-offset: 2px; }
+@media (max-width: 720px) { html.js .kd-rot .kd-cards .kd-card:nth-child(n) { display: grid; } html:not(.a11y-motion).js .kd-rot .kd-date { width: 78px; height: 78px; } html:not(.a11y-motion).js .kd-rot .kd-day { font-size: 1.75rem; } .kd-clock span { min-width: 40px; } }
+@keyframes kdSpin { to { transform: rotate(1turn); } }
+@keyframes kdPop { 0% { transform: scale(.4) rotate(-20deg); opacity: 0; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: none; } }
+@keyframes kdRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes kdFlip { 0% { transform: translateY(-40%) rotateX(80deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
+@keyframes kdTimer { from { width: 0; } to { width: 100%; } }
+
+/* ---------- Inner page headers: photo clearly visible and slowly drifting (owner request, 20 Dec 2026) ---------- */
+.page-hero--img .ph-img { opacity: .72; }
+.page-hero--img .ph-media { overflow: hidden; }
+.page-hero--img .ph-media::after { background: linear-gradient(100deg, rgb(6 18 42 / .88) 0%, rgb(6 18 42 / .55) 42%, rgb(6 18 42 / .12) 100%); }
+[dir="rtl"] .page-hero--img .ph-media::after { background: linear-gradient(260deg, rgb(6 18 42 / .88) 0%, rgb(6 18 42 / .55) 42%, rgb(6 18 42 / .12) 100%); }
+.page-hero--img h1, .page-hero--img .lead { text-shadow: 0 2px 14px rgb(0 0 0 / .45); }
+.page-hero--img .hero-road-line { z-index: 1; }
+html:not(.a11y-motion) .page-hero--img .ph-img { animation: phDrift 22s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+@keyframes phDrift { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.16) translate3d(-2.5%, -2%, 0); } }
+@media (forced-colors: active) { .page-hero--img .ph-media { display: none; } }
