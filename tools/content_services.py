@@ -9,7 +9,7 @@ GROUPS = [
     dict(key='tax', icon='scale', img='1611125832047-1d7ad1e8e48f',
          ar=dict(title='الاستشارات والامتثال الضريبي', desc='من التسجيل إلى الإقرارات والإشعارات: مسارات واضحة لكل ضريبة مطبقة في الدولة.'),
          en=dict(title='Tax Advisory & Compliance', desc='From registration to returns and notices: clear pathways for every tax that applies in the UAE.')),
-    dict(key='acc', icon='ledger', img='1772588627373-729b0f47e5bb',
+    dict(key='acc', icon='ledger', img='1762427354397-854a52e0ded7',
          ar=dict(title='المحاسبة والتدقيق والتقارير', desc='سجلات منظمة وقوائم مالية موثوقة وتقارير تدعم قراراتك والتزاماتك.'),
          en=dict(title='Accounting, Audit & Reporting', desc='Organised books, reliable financial statements and reports that support your decisions and obligations.')),
     dict(key='digital', icon='chip', img='1551288049-bebda4e38f71',
@@ -123,7 +123,7 @@ dict(slug='tax-notices', group='tax', icon='bell', legacy=True, num='10', img='1
     problems=['A notice or penalty with unclear reasons', 'Short deadlines to respond or request reconsideration', 'Scattered supporting documents'],
     outcomes=['A clear understanding of the notice and your options', 'An organised evidence file', 'A schedule of the deadlines that apply'])),
 # ------------------------------------------------------------------ accounting group
-dict(slug='accounting-bookkeeping', group='acc', icon='ledger', legacy=False, num='11', img='1772588627373-729b0f47e5bb',
+dict(slug='accounting-bookkeeping', group='acc', icon='ledger', legacy=False, num='11', img='1762427354397-854a52e0ded7',
   ar=dict(title='المحاسبة وإمساك الدفاتر', summary='سجلات محاسبية منتظمة ودقيقة تمنحك رؤية واضحة لأداء أعمالك وتدعم التزاماتك الضريبية.',
     headline='دفاتر منتظمة… قرارات أوضح',
     lead='السجلات المحاسبية الجيدة هي الأساس لكل إقرار ضريبي وكل قرار مالي. نتولى تنظيم قيودك وتصنيفها ومطابقتها بصورة دورية، لتعرف أين تقف أعمالك في أي وقت.',
