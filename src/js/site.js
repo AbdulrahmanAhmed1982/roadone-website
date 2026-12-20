@@ -249,12 +249,31 @@
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var I = RO.i18n || {};
   function daysTo(iso) { var p = iso.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return Math.round((d - today) / 864e5); }
+  function countUp(el, n) {
+    // the "in N days" figure counts up once the card is on screen (motion only)
+    var done = false;
+    function run() {
+      if (done) return; done = true; var t0 = null, dur = 1100;
+      (function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur); var v = Math.round(n * (1 - Math.pow(1 - k, 3)));
+        el.textContent = I.days.replace('{n}', v); if (k < 1) requestAnimationFrame(step); })(performance.now());
+    }
+    if ('IntersectionObserver' in window) {
+      var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); setTimeout(run, 350); } }, { threshold: .4 }); o.observe(el);
+    } else run();
+  }
   $$('[data-kd-list]').forEach(function (list) {
     var limit = +list.getAttribute('data-kd-limit') || 0; var shown = 0;
     $$('[data-kd-date]', list).forEach(function (li) {
       var n = daysTo(li.getAttribute('data-kd-date'));
       var past = n < 0; li.hidden = past || (limit && shown >= limit); if (!li.hidden) shown++;
       var left = $('[data-kd-left]', li); if (left && !past && I.days) left.textContent = n === 0 ? I.today : I.days.replace('{n}', n);
+      if (!li.hidden) {
+        // progress toward the deadline over the last 12 months, drawn by .kd-bar; first visible card is the next deadline
+        li.style.setProperty('--kd-p', Math.max(.04, Math.min(1, 1 - n / 365)).toFixed(3));
+        li.style.setProperty('--i', shown - 1);
+        if (shown === 1) li.classList.add('is-next');
+        if (left && n > 1 && I.days && !reduceMotion()) countUp(left, n);
+      }
     });
     var none = list.parentNode.querySelector('[data-kd-none]'); if (none) none.hidden = shown > 0;
   });

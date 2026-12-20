@@ -25,6 +25,7 @@ from content_services import GROUPS, SERVICES, SVC  # noqa: E402
 from content_taxes import TAXES, TAX, KEY_DATES, NEWS, SRC, SRC_NAMES, REVIEWED, REVIEWED_TXT, src as src_of  # noqa: E402
 from content_pages import PAGES, FEATURES  # noqa: E402
 from content_intl import INTL, SLUGS  # noqa: E402
+from content_library import GROUPS as LIB_GROUPS, KINDS as LIB_KINDS, UI as LIB_UI, PATH as LIB_PATH, link as lib_link, fta_all  # noqa: E402
 from content_packages import PACKAGES, PKG_UI, PER, price_txt, all_plans, plan_highlights  # noqa: E402
 
 # ----------------------------------------------------------------------------- config
@@ -179,7 +180,7 @@ def register_alt(key, lang, path):
 
 
 # Pages that exist in every language
-ALL_LANG_KEYS = {'home': '', 'services': 'services/', 'profile': 'company-profile/', 'contact': 'contact/'}
+ALL_LANG_KEYS = {'home': '', 'services': 'services/', 'library': 'legislation/', 'profile': 'company-profile/', 'contact': 'contact/'}
 for _k, _p in ALL_LANG_KEYS.items():
     for _l in ORDER:
         register_alt(_k, _l, _p)
@@ -246,6 +247,7 @@ def nav_items(lang, R):
             f'<li data-nav-key="about"><a href="{L}about/">{E(t["nav_about"])}</a></li>',
             dd('services', t['nav_services'], svc_menu, f'{L}services/'),
             dd('taxes', t['nav_taxes'], tax_menu, f'{L}taxes/'),
+            f'<li data-nav-key="library"><a href="{L}{LIB_PATH}">{E(LIB_UI[lang]["nav"])}</a></li>',
             dd('updates', t['nav_updates'], upd_menu, f'{L}updates/'),
             f'<li data-nav-key="profile"><a href="{L}company-profile/">{E(t["nav_profile"])}</a></li>',
             f'<li data-nav-key="contact"><a href="{L}contact/">{E(t["nav_contact"])}</a></li>',
@@ -254,6 +256,7 @@ def nav_items(lang, R):
         items = [
             f'<li data-nav-key="home"><a href="{L}">{E(t["nav_home"])}</a></li>',
             f'<li data-nav-key="services"><a href="{L}services/">{E(t["nav_services"])}</a></li>',
+            f'<li data-nav-key="library"><a href="{L}{LIB_PATH}">{E(LIB_UI[lang]["nav"])}</a></li>',
             f'<li data-nav-key="profile"><a href="{L}company-profile/">{E(t["nav_profile"])}</a></li>',
             f'<li data-nav-key="contact"><a href="{L}contact/">{E(t["nav_contact"])}</a></li>',
         ]
@@ -377,7 +380,7 @@ def footer(lang, R):
     if full:
         svc = ''.join(f'<li><a href="{L}services/#g-{g["key"]}">{E(g[lang]["title"])}</a></li>' for g in GROUPS)
         svc += ''.join(f'<li><a href="{L}services/{s}/">{E(SVC[s][lang]["title"])}</a></li>' for s in ('accounting-bookkeeping', 'einvoicing', 'accounting-systems'))
-        tax = ''.join(f'<li><a href="{L}taxes/{x["slug"]}/">{E(x[lang]["name"])}</a></li>' for x in TAXES) + f'<li><a href="{L}key-dates/">{E(t["nav_keydates"])}</a></li>'
+        tax = ''.join(f'<li><a href="{L}taxes/{x["slug"]}/">{E(x[lang]["name"])}</a></li>' for x in TAXES) + f'<li><a href="{L}key-dates/">{E(t["nav_keydates"])}</a></li><li><a href="{L}{LIB_PATH}">{E(LIB_UI[lang]["nav"])}</a></li>'
         co = (f'<li><a href="{L}about/">{E(t["nav_about"])}</a></li><li><a href="{L}company-profile/">{E(t["nav_profile"])}</a></li>'
               f'<li><a href="{L}industries/">{E(t["nav_industries"])}</a></li><li><a href="{L}updates/">{E(t["nav_updates"])}</a></li>'
               f'<li><a href="{L}faq/">{E(t["nav_faq"])}</a></li><li><a href="{L}contact/">{E(t["nav_contact"])}</a></li>')
@@ -388,7 +391,7 @@ def footer(lang, R):
     else:
         I = INTL[lang]
         svc = ''.join(f'<li><a href="{L}services/#g-{g["key"]}">{E(I["groups"][i][0])}</a></li>' for i, g in enumerate(GROUPS))
-        co = (f'<li><a href="{L}company-profile/">{E(t["nav_profile"])}</a></li><li><a href="{L}contact/">{E(t["nav_contact"])}</a></li>'
+        co = (f'<li><a href="{L}{LIB_PATH}">{E(LIB_UI[lang]["nav"])}</a></li><li><a href="{L}company-profile/">{E(t["nav_profile"])}</a></li><li><a href="{L}contact/">{E(t["nav_contact"])}</a></li>'
               f'<li><a href="{R}en/" hreflang="en" lang="en">English</a></li><li><a href="{R}ar/" hreflang="ar" lang="ar">العربية</a></li>')
         cols = (f'<div><h2 class="footer-h">{E(t["footer_services"])}</h2><ul class="footer-links">{svc}</ul></div>'
                 f'<div><h2 class="footer-h">{E(t["footer_company"])}</h2><ul class="footer-links">{co}</ul></div>')
@@ -718,6 +721,17 @@ def kd_tax_name(kd, lang):
     return TAX[kd['tax']][lang]['name']
 
 
+SECTION_BG = {  # owner request (20 Dec 2026): photo backgrounds behind the About, Updates and FAQ sections of the home page
+    'approach': '1758518731706-be5d5230e5a5', 'updates': '1758691737568-a1572060ce5a', 'faq': '1772588627373-729b0f47e5bb'}
+
+
+def with_bg(section_html, key):
+    """Give a section a soft photo background (decorative, under a paper-coloured veil so text keeps its contrast)."""
+    pid = SECTION_BG[key]
+    style = f' style="--bg-sm:url(\'{img_url(pid, 900)}\');--bg-lg:url(\'{img_url(pid, 1920)}\')"'
+    return re.sub(r'<section([^>]*?)class="section ', lambda m: f'<section{m.group(1)}{style} class="section has-bg ', section_html, count=1)
+
+
 def keydates_cards(lang, R, limit=4):
     p = P(lang)
     fixed = sorted([k for k in KEY_DATES if k['kind'] == 'fixed'], key=lambda k: k['date'])
@@ -727,7 +741,7 @@ def keydates_cards(lang, R, limit=4):
         lis.append(f'<li class="kd-card" data-kd-date="{k["date"]}"{" hidden" if past else ""}><time datetime="{k["date"]}" class="kd-date">'
                    f'<span class="kd-day">{dt.date.fromisoformat(k["date"]).day}</span><span class="kd-my">{E(fmt_date(k["date"], lang).split(" ", 1)[1])}</span></time>'
                    f'<div><p class="kd-tax">{E(kd_tax_name(k, lang))}</p><h3>{E(k[lang]["name"])}</h3><p class="small muted">{E(k[lang]["desc"])}</p>'
-                   f'<p class="kd-left" data-kd-left></p></div></li>')
+                   f'<p class="kd-left" data-kd-left></p><span class="kd-bar" aria-hidden="true"><i></i></span></div></li>')
     return f'<ul class="kd-cards" data-kd-list data-kd-limit="{limit}">{"".join(lis)}</ul>'
 
 
@@ -957,6 +971,35 @@ def build_keydates(lang):
     body += cta_band(lang, R)
     write_page(lang, path, layout(lang, path, p['kd_title'], p['kd_desc'], body, nav_key='taxes', breadcrumbs=crumbs))
     add_search(lang, path, p['kd_h1'], p['kd_page_lead'], t['nav_taxes'], ' '.join(k[lang]['name'] + ' ' + k[lang]['desc'] for k in KEY_DATES))
+
+
+# ----------------------------------------------------------------------------- pages: legislative library (all languages)
+def build_library(lang):
+    path = LIB_PATH
+    R = depth_prefix(lang, path)
+    U, t = LIB_UI[lang], T(lang)
+    crumbs = [(t['home'], ''), (U['h1'], path)]
+    body = page_hero(lang, R, crumbs, U['h1'], U['lead'], kicker=t['nav_taxes'], ic='gavel')
+    ext = 'rel="noopener" target="_blank"' + ('' if lang in ('ar', 'en') else ' hreflang="en"')
+    toc = ''.join(f'<li><a href="#lib-{g["key"]}">{icon(g["icon"])}<span>{E(g["name"][lang])}</span></a></li>' for g in LIB_GROUPS)
+    secs = []
+    for g in LIB_GROUPS:
+        cards = []
+        for it in g['items']:
+            extra = f' <span class="lib-pdf">({E(U["pdf"])})</span>' if it.get('pdf') else ''
+            cards.append(f'<li class="lib-card reveal"><span class="kd-badge">{E(LIB_KINDS[it["kind"]][lang])}</span><h3>{E(it["t"][lang])}</h3>'
+                         f'<p>{E(it["d"][lang])}</p><a class="src-link" href="{lib_link(it["src"], lang)}" {ext}>{icon("file")}<span>{E(U["open"])}</span>{extra}</a></li>')
+        secs.append(f'<section class="lib-group" id="lib-{g["key"]}" aria-labelledby="lib-{g["key"]}-h"><div class="lib-head"><span class="lib-ic">{icon(g["icon"])}</span>'
+                    f'<h2 id="lib-{g["key"]}-h">{E(g["name"][lang])}</h2></div><ul class="lib-list">{"".join(cards)}</ul></section>')
+    body += f'''<section class="section"><div class="container">
+  <nav class="lib-toc" aria-label="{E(U["contents"])}"><ul>{toc}</ul></nav>
+  {"".join(secs)}
+  <div class="lib-all reveal"><div><h2>{E(U["all_h"])}</h2><p>{E(U["all_p"])}</p></div><a class="btn btn-primary" href="{fta_all(lang)}" {ext}>{E(U["all_btn"])}</a></div>
+  <p class="small muted lib-note">{E(U["reviewed"])}. {E(U["note"])}</p>
+</div></section>'''
+    body += cta_band(lang, R) if lang in FULL else intl_cta(lang, R)
+    write_page(lang, path, layout(lang, path, U['title'], U['desc'], body, nav_key='library', breadcrumbs=crumbs))
+    add_search(lang, path, U['h1'], U['desc'], t['nav_taxes'], ' '.join(it['t'][lang] for g in LIB_GROUPS for it in g['items']))
 
 
 # ----------------------------------------------------------------------------- pages: packages & pricing
@@ -1333,7 +1376,7 @@ def build_home(lang):
         cta = fix_forms(legacy_section(lang, 'cta-band'), lang)
         dig_pts = ''.join(f'<li>{icon("check")}<span>{E(x)}</span></li>' for x in p['dig_points'])
         body = hero(lang, R)
-        body += f'<div id="after-hero"></div>{approach}'
+        body += f'<div id="after-hero"></div>{with_bg(approach, "approach")}'
         body += f'''<section class="section svc-home" id="services"><div class="container">
   {sec_head(p["svc_eyebrow"], p["svc_h2"], p["svc_lead"], (f"{L}services/", t["all_services"], dirarrow(lang)))}
   {services_groups(lang, R)}
@@ -1348,7 +1391,7 @@ def build_home(lang):
   {timeline_block(lang, R)}
 </div></section>
 {glance}
-<section class="section updates-home"><div class="container">
+<section class="section has-bg updates-home" style="--bg-sm:url('{img_url(SECTION_BG["updates"], 900)}');--bg-lg:url('{img_url(SECTION_BG["updates"], 1920)}')"><div class="container">
   {sec_head(p["upd_eyebrow"], p["upd_h2"], p["upd_lead"], (f"{L}updates/", p["upd_more"], dirarrow(lang)))}
   {feature_cards(lang, R, 3)}
 </div></section>
@@ -1369,7 +1412,7 @@ def build_home(lang):
     <div class="btn-row"><a class="btn btn-primary" href="{L}company-profile/">{E(p["prof_view"])}</a><a class="btn btn-outline" href="{R}assets/docs/{pdf_name(lang)}" download>{icon("download")}<span>{E(t["download_pdf"])}</span></a></div></div>
 </div></section>
 {process}
-{faq}
+{with_bg(faq, "faq")}
 {cta}'''
         body = fix_svg_case(tr_legacy_urls(body))
         title, desc = p['home_title'], p['home_desc']
@@ -1382,7 +1425,7 @@ def build_home(lang):
         body += f'''<div id="after-hero"></div>
 <section class="section"><div class="container">{sec_head(t["nav_services"], I["svc_h2"], "", (f"{L}services/", t["all_services"], dirarrow(lang)))}<ul class="intl-groups">{grp}</ul></div></section>
 <section class="section section--navy taxes-home"><div class="container">{sec_head(t["nav_taxes"], I["tax_h2"], I["details"], None, light=True)}{timeline_block(lang, R)}</div></section>
-<section class="section section--alt"><div class="container narrow-wide">{sec_head(t["ticker_label"], I["news_h2"])}{news_list(lang, 5)}</div></section>
+<section class="section section--alt has-bg" style="--bg-sm:url('{img_url(SECTION_BG["updates"], 900)}');--bg-lg:url('{img_url(SECTION_BG["updates"], 1920)}')"><div class="container narrow-wide">{sec_head(t["ticker_label"], I["news_h2"])}{news_list(lang, 5)}</div></section>
 <section class="section profile-home"><div class="container prof-grid">
   <div class="prof-media reveal">{picture("1758518730384-be3d205838e8", "", "", sizes="(min-width: 900px) 40vw, 100vw", widths=(480, 800, 1200), ratio=.7)}</div>
   <div class="reveal"><p class="eyebrow">{E(t["nav_profile"])}</p><h2>{E(I["prof_h2"])}</h2><p class="lead">{E(I["overview"][0])}</p><a class="btn btn-primary" href="{L}company-profile/">{E(t["nav_profile"])}</a></div>
@@ -1593,6 +1636,7 @@ def main():
         for i, x in enumerate(TAXES):
             build_tax(lang, x, i)
         build_keydates(lang)
+        build_library(lang)
         build_packages(lang)
         build_updates(lang)
         build_einvoicing(lang)
@@ -1605,6 +1649,7 @@ def main():
     for lang in INTL_LANGS:
         build_home(lang)
         build_intl_services(lang)
+        build_library(lang)
         build_profile(lang)
         build_intl_contact(lang)
     write_data()

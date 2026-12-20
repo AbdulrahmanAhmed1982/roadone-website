@@ -360,3 +360,54 @@ html.a11y-motion .pk-plan:hover, html.a11y-motion .pk-plan:focus-within { transf
 .table-wrap { position: relative; } /* keeps absolutely positioned cell content inside the scrolling box (no page-wide sideways scroll on phones) */
 .money--inline { font-weight: inherit; color: inherit; }
 .money--words { gap: .25em; direction: rtl; } /* Arabic "50 مليون ⃀": number, word, then the symbol, read right to left */
+
+/* Legislative library (legislation/) */
+.lib-toc ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 var(--s-6, 40px); padding: 0; }
+.lib-toc a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: .9375rem; background: var(--white); }
+.lib-toc a:hover, .lib-toc a:focus-visible { border-color: var(--gold-ink); color: var(--gold-ink); }
+.lib-toc .icon { width: 18px; height: 18px; }
+.lib-group { scroll-margin-top: 180px; margin-bottom: var(--s-6, 40px); }
+.lib-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.lib-head h2 { margin: 0; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.625rem); }
+.lib-ic { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--navy); color: var(--gold, #c9a961); flex: none; }
+.lib-ic .icon { width: 22px; height: 22px; }
+.lib-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.lib-card { display: grid; gap: 10px; align-content: start; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+.lib-card h3 { margin: 0; font-size: 1.0625rem; line-height: 1.5; }
+.lib-card p { margin: 0; color: var(--text-2); }
+.lib-pdf { font-weight: 400; color: var(--text-2); font-size: .875rem; }
+.lib-all { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 28px; border-radius: 18px; background: var(--sand-50); border: 1px solid var(--line); margin-top: 8px; }
+.lib-all h2 { margin: 0 0 6px; font-size: 1.25rem; }
+.lib-all p { margin: 0; max-width: 60ch; }
+.lib-note { margin-top: 20px; }
+
+/* Photo backgrounds for home sections (About / Updates / FAQ). The veil uses the page colour so text contrast is unchanged in every theme. */
+.has-bg { position: relative; isolation: isolate; }
+.has-bg::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--bg-sm) center / cover no-repeat; }
+@media (min-width: 900px) { .has-bg::before { background-image: var(--bg-lg); background-attachment: fixed; } }
+.has-bg::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 94%, transparent) 0%, color-mix(in srgb, var(--paper) 84%, transparent) 50%, color-mix(in srgb, var(--paper) 94%, transparent) 100%); }
+.section--alt.has-bg::after { background: linear-gradient(180deg, color-mix(in srgb, var(--sand-50) 94%, transparent), color-mix(in srgb, var(--sand-50) 85%, transparent) 50%, color-mix(in srgb, var(--sand-50) 94%, transparent)); }
+@media (forced-colors: active) { .has-bg::before, .has-bg::after { display: none; } }
+
+/* Key-date cards: progress bar toward the deadline (static without motion) */
+.kd-bar { display: block; height: 4px; margin-top: 10px; border-radius: 99px; background: color-mix(in srgb, var(--gold) 18%, transparent); overflow: hidden; }
+.kd-bar i { display: block; height: 100%; width: calc(var(--kd-p, 0) * 100%); border-radius: inherit; background: linear-gradient(90deg, var(--gold), var(--gold-300, #e2c993)); }
+[dir="rtl"] .kd-bar i { margin-inline-start: 0; background: linear-gradient(270deg, var(--gold), var(--gold-300, #e2c993)); }
+.kd-card { position: relative; }
+.kd-card.is-next .kd-date { position: relative; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* cards slide in one after another, bars fill, and the next deadline's date gently pulses */
+  html:not(.a11y-motion).js .kd-cards .kd-card:not([hidden]) { animation: kdIn .7s var(--ease, ease) both; animation-delay: calc(var(--i, 0) * 140ms + .25s); }
+  html:not(.a11y-motion).js .kd-bar i { animation: kdFill 1.3s var(--ease, ease) both; animation-delay: calc(var(--i, 0) * 140ms + .7s); transform-origin: left; }
+  html:not(.a11y-motion)[dir="rtl"].js .kd-bar i { transform-origin: right; }
+  html:not(.a11y-motion).js .kd-card.is-next .kd-date::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 2px solid var(--gold); opacity: 0; animation: kdPulse 2.4s ease-out 1.4s infinite; pointer-events: none; }
+  html:not(.a11y-motion).js .kd-card { transition: transform .3s var(--ease, ease), border-color .3s, background-color .3s; }
+  html:not(.a11y-motion).js .kd-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+  html:not(.a11y-motion).js .hero-card .hc-h .icon { animation: kdSwing 1s var(--ease, ease) .3s both; transform-origin: 50% 10%; }
+}
+@keyframes kdIn { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes kdFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes kdPulse { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.18); } }
+@keyframes kdSwing { 0% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 55% { transform: rotate(9deg); } 80% { transform: rotate(-4deg); } 100% { transform: rotate(0); } }
