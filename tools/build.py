@@ -25,6 +25,7 @@ from content_services import GROUPS, SERVICES, SVC  # noqa: E402
 from content_taxes import TAXES, TAX, KEY_DATES, NEWS, SRC, SRC_NAMES, REVIEWED, REVIEWED_TXT, src as src_of  # noqa: E402
 from content_pages import PAGES, FEATURES  # noqa: E402
 from content_intl import INTL, SLUGS  # noqa: E402
+from content_library import GROUPS as LIB_GROUPS, KINDS as LIB_KINDS, UI as LIB_UI, PATH as LIB_PATH, link as lib_link, fta_all  # noqa: E402
 from content_packages import PACKAGES, PKG_UI, PER, price_txt, all_plans, plan_highlights  # noqa: E402
 
 # ----------------------------------------------------------------------------- config
@@ -179,7 +180,7 @@ def register_alt(key, lang, path):
 
 
 # Pages that exist in every language
-ALL_LANG_KEYS = {'home': '', 'services': 'services/', 'profile': 'company-profile/', 'contact': 'contact/'}
+ALL_LANG_KEYS = {'home': '', 'services': 'services/', 'library': 'legislation/', 'profile': 'company-profile/', 'contact': 'contact/'}
 for _k, _p in ALL_LANG_KEYS.items():
     for _l in ORDER:
         register_alt(_k, _l, _p)
@@ -246,6 +247,7 @@ def nav_items(lang, R):
             f'<li data-nav-key="about"><a href="{L}about/">{E(t["nav_about"])}</a></li>',
             dd('services', t['nav_services'], svc_menu, f'{L}services/'),
             dd('taxes', t['nav_taxes'], tax_menu, f'{L}taxes/'),
+            f'<li data-nav-key="library"><a href="{L}{LIB_PATH}">{E(LIB_UI[lang]["nav"])}</a></li>',
             dd('updates', t['nav_updates'], upd_menu, f'{L}updates/'),
             f'<li data-nav-key="profile"><a href="{L}company-profile/">{E(t["nav_profile"])}</a></li>',
             f'<li data-nav-key="contact"><a href="{L}contact/">{E(t["nav_contact"])}</a></li>',
@@ -254,6 +256,7 @@ def nav_items(lang, R):
         items = [
             f'<li data-nav-key="home"><a href="{L}">{E(t["nav_home"])}</a></li>',
             f'<li data-nav-key="services"><a href="{L}services/">{E(t["nav_services"])}</a></li>',
+            f'<li data-nav-key="library"><a href="{L}{LIB_PATH}">{E(LIB_UI[lang]["nav"])}</a></li>',
             f'<li data-nav-key="profile"><a href="{L}company-profile/">{E(t["nav_profile"])}</a></li>',
             f'<li data-nav-key="contact"><a href="{L}contact/">{E(t["nav_contact"])}</a></li>',
         ]
@@ -377,7 +380,7 @@ def footer(lang, R):
     if full:
         svc = ''.join(f'<li><a href="{L}services/#g-{g["key"]}">{E(g[lang]["title"])}</a></li>' for g in GROUPS)
         svc += ''.join(f'<li><a href="{L}services/{s}/">{E(SVC[s][lang]["title"])}</a></li>' for s in ('accounting-bookkeeping', 'einvoicing', 'accounting-systems'))
-        tax = ''.join(f'<li><a href="{L}taxes/{x["slug"]}/">{E(x[lang]["name"])}</a></li>' for x in TAXES) + f'<li><a href="{L}key-dates/">{E(t["nav_keydates"])}</a></li>'
+        tax = ''.join(f'<li><a href="{L}taxes/{x["slug"]}/">{E(x[lang]["name"])}</a></li>' for x in TAXES) + f'<li><a href="{L}key-dates/">{E(t["nav_keydates"])}</a></li><li><a href="{L}{LIB_PATH}">{E(LIB_UI[lang]["nav"])}</a></li>'
         co = (f'<li><a href="{L}about/">{E(t["nav_about"])}</a></li><li><a href="{L}company-profile/">{E(t["nav_profile"])}</a></li>'
               f'<li><a href="{L}industries/">{E(t["nav_industries"])}</a></li><li><a href="{L}updates/">{E(t["nav_updates"])}</a></li>'
               f'<li><a href="{L}faq/">{E(t["nav_faq"])}</a></li><li><a href="{L}contact/">{E(t["nav_contact"])}</a></li>')
@@ -388,7 +391,7 @@ def footer(lang, R):
     else:
         I = INTL[lang]
         svc = ''.join(f'<li><a href="{L}services/#g-{g["key"]}">{E(I["groups"][i][0])}</a></li>' for i, g in enumerate(GROUPS))
-        co = (f'<li><a href="{L}company-profile/">{E(t["nav_profile"])}</a></li><li><a href="{L}contact/">{E(t["nav_contact"])}</a></li>'
+        co = (f'<li><a href="{L}{LIB_PATH}">{E(LIB_UI[lang]["nav"])}</a></li><li><a href="{L}company-profile/">{E(t["nav_profile"])}</a></li><li><a href="{L}contact/">{E(t["nav_contact"])}</a></li>'
               f'<li><a href="{R}en/" hreflang="en" lang="en">English</a></li><li><a href="{R}ar/" hreflang="ar" lang="ar">العربية</a></li>')
         cols = (f'<div><h2 class="footer-h">{E(t["footer_services"])}</h2><ul class="footer-links">{svc}</ul></div>'
                 f'<div><h2 class="footer-h">{E(t["footer_company"])}</h2><ul class="footer-links">{co}</ul></div>')
@@ -957,6 +960,35 @@ def build_keydates(lang):
     body += cta_band(lang, R)
     write_page(lang, path, layout(lang, path, p['kd_title'], p['kd_desc'], body, nav_key='taxes', breadcrumbs=crumbs))
     add_search(lang, path, p['kd_h1'], p['kd_page_lead'], t['nav_taxes'], ' '.join(k[lang]['name'] + ' ' + k[lang]['desc'] for k in KEY_DATES))
+
+
+# ----------------------------------------------------------------------------- pages: legislative library (all languages)
+def build_library(lang):
+    path = LIB_PATH
+    R = depth_prefix(lang, path)
+    U, t = LIB_UI[lang], T(lang)
+    crumbs = [(t['home'], ''), (U['h1'], path)]
+    body = page_hero(lang, R, crumbs, U['h1'], U['lead'], kicker=t['nav_taxes'], ic='gavel')
+    ext = 'rel="noopener" target="_blank"' + ('' if lang in ('ar', 'en') else ' hreflang="en"')
+    toc = ''.join(f'<li><a href="#lib-{g["key"]}">{icon(g["icon"])}<span>{E(g["name"][lang])}</span></a></li>' for g in LIB_GROUPS)
+    secs = []
+    for g in LIB_GROUPS:
+        cards = []
+        for it in g['items']:
+            extra = f' <span class="lib-pdf">({E(U["pdf"])})</span>' if it.get('pdf') else ''
+            cards.append(f'<li class="lib-card reveal"><span class="kd-badge">{E(LIB_KINDS[it["kind"]][lang])}</span><h3>{E(it["t"][lang])}</h3>'
+                         f'<p>{E(it["d"][lang])}</p><a class="src-link" href="{lib_link(it["src"], lang)}" {ext}>{icon("file")}<span>{E(U["open"])}</span>{extra}</a></li>')
+        secs.append(f'<section class="lib-group" id="lib-{g["key"]}" aria-labelledby="lib-{g["key"]}-h"><div class="lib-head"><span class="lib-ic">{icon(g["icon"])}</span>'
+                    f'<h2 id="lib-{g["key"]}-h">{E(g["name"][lang])}</h2></div><ul class="lib-list">{"".join(cards)}</ul></section>')
+    body += f'''<section class="section"><div class="container">
+  <nav class="lib-toc" aria-label="{E(U["contents"])}"><ul>{toc}</ul></nav>
+  {"".join(secs)}
+  <div class="lib-all reveal"><div><h2>{E(U["all_h"])}</h2><p>{E(U["all_p"])}</p></div><a class="btn btn-primary" href="{fta_all(lang)}" {ext}>{E(U["all_btn"])}</a></div>
+  <p class="small muted lib-note">{E(U["reviewed"])}. {E(U["note"])}</p>
+</div></section>'''
+    body += cta_band(lang, R) if lang in FULL else intl_cta(lang, R)
+    write_page(lang, path, layout(lang, path, U['title'], U['desc'], body, nav_key='library', breadcrumbs=crumbs))
+    add_search(lang, path, U['h1'], U['desc'], t['nav_taxes'], ' '.join(it['t'][lang] for g in LIB_GROUPS for it in g['items']))
 
 
 # ----------------------------------------------------------------------------- pages: packages & pricing
@@ -1593,6 +1625,7 @@ def main():
         for i, x in enumerate(TAXES):
             build_tax(lang, x, i)
         build_keydates(lang)
+        build_library(lang)
         build_packages(lang)
         build_updates(lang)
         build_einvoicing(lang)
@@ -1605,6 +1638,7 @@ def main():
     for lang in INTL_LANGS:
         build_home(lang)
         build_intl_services(lang)
+        build_library(lang)
         build_profile(lang)
         build_intl_contact(lang)
     write_data()

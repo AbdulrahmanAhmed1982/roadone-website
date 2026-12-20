@@ -1633,3 +1633,23 @@ html.a11y-motion .pk-plan:hover, html.a11y-motion .pk-plan:focus-within { transf
 .table-wrap { position: relative; } /* keeps absolutely positioned cell content inside the scrolling box (no page-wide sideways scroll on phones) */
 .money--inline { font-weight: inherit; color: inherit; }
 .money--words { gap: .25em; direction: rtl; } /* Arabic "50 مليون ⃀": number, word, then the symbol, read right to left */
+
+/* Legislative library (legislation/) */
+.lib-toc ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 var(--s-6, 40px); padding: 0; }
+.lib-toc a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: .9375rem; background: var(--white); }
+.lib-toc a:hover, .lib-toc a:focus-visible { border-color: var(--gold-ink); color: var(--gold-ink); }
+.lib-toc .icon { width: 18px; height: 18px; }
+.lib-group { scroll-margin-top: 180px; margin-bottom: var(--s-6, 40px); }
+.lib-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.lib-head h2 { margin: 0; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.625rem); }
+.lib-ic { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--navy); color: var(--gold, #c9a961); flex: none; }
+.lib-ic .icon { width: 22px; height: 22px; }
+.lib-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.lib-card { display: grid; gap: 10px; align-content: start; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+.lib-card h3 { margin: 0; font-size: 1.0625rem; line-height: 1.5; }
+.lib-card p { margin: 0; color: var(--text-2); }
+.lib-pdf { font-weight: 400; color: var(--text-2); font-size: .875rem; }
+.lib-all { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 28px; border-radius: 18px; background: var(--sand-50); border: 1px solid var(--line); margin-top: 8px; }
+.lib-all h2 { margin: 0 0 6px; font-size: 1.25rem; }
+.lib-all p { margin: 0; max-width: 60ch; }
+.lib-note { margin-top: 20px; }
