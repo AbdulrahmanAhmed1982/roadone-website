@@ -721,6 +721,17 @@ def kd_tax_name(kd, lang):
     return TAX[kd['tax']][lang]['name']
 
 
+SECTION_BG = {  # owner request (20 Dec 2026): photo backgrounds behind the About, Updates and FAQ sections of the home page
+    'approach': '1758518731706-be5d5230e5a5', 'updates': '1758691737568-a1572060ce5a', 'faq': '1772588627373-729b0f47e5bb'}
+
+
+def with_bg(section_html, key):
+    """Give a section a soft photo background (decorative, under a paper-coloured veil so text keeps its contrast)."""
+    pid = SECTION_BG[key]
+    style = f' style="--bg-sm:url(\'{img_url(pid, 900)}\');--bg-lg:url(\'{img_url(pid, 1920)}\')"'
+    return re.sub(r'<section([^>]*?)class="section ', lambda m: f'<section{m.group(1)}{style} class="section has-bg ', section_html, count=1)
+
+
 def keydates_cards(lang, R, limit=4):
     p = P(lang)
     fixed = sorted([k for k in KEY_DATES if k['kind'] == 'fixed'], key=lambda k: k['date'])
@@ -730,7 +741,7 @@ def keydates_cards(lang, R, limit=4):
         lis.append(f'<li class="kd-card" data-kd-date="{k["date"]}"{" hidden" if past else ""}><time datetime="{k["date"]}" class="kd-date">'
                    f'<span class="kd-day">{dt.date.fromisoformat(k["date"]).day}</span><span class="kd-my">{E(fmt_date(k["date"], lang).split(" ", 1)[1])}</span></time>'
                    f'<div><p class="kd-tax">{E(kd_tax_name(k, lang))}</p><h3>{E(k[lang]["name"])}</h3><p class="small muted">{E(k[lang]["desc"])}</p>'
-                   f'<p class="kd-left" data-kd-left></p></div></li>')
+                   f'<p class="kd-left" data-kd-left></p><span class="kd-bar" aria-hidden="true"><i></i></span></div></li>')
     return f'<ul class="kd-cards" data-kd-list data-kd-limit="{limit}">{"".join(lis)}</ul>'
 
 
@@ -1365,7 +1376,7 @@ def build_home(lang):
         cta = fix_forms(legacy_section(lang, 'cta-band'), lang)
         dig_pts = ''.join(f'<li>{icon("check")}<span>{E(x)}</span></li>' for x in p['dig_points'])
         body = hero(lang, R)
-        body += f'<div id="after-hero"></div>{approach}'
+        body += f'<div id="after-hero"></div>{with_bg(approach, "approach")}'
         body += f'''<section class="section svc-home" id="services"><div class="container">
   {sec_head(p["svc_eyebrow"], p["svc_h2"], p["svc_lead"], (f"{L}services/", t["all_services"], dirarrow(lang)))}
   {services_groups(lang, R)}
@@ -1380,7 +1391,7 @@ def build_home(lang):
   {timeline_block(lang, R)}
 </div></section>
 {glance}
-<section class="section updates-home"><div class="container">
+<section class="section has-bg updates-home" style="--bg-sm:url('{img_url(SECTION_BG["updates"], 900)}');--bg-lg:url('{img_url(SECTION_BG["updates"], 1920)}')"><div class="container">
   {sec_head(p["upd_eyebrow"], p["upd_h2"], p["upd_lead"], (f"{L}updates/", p["upd_more"], dirarrow(lang)))}
   {feature_cards(lang, R, 3)}
 </div></section>
@@ -1401,7 +1412,7 @@ def build_home(lang):
     <div class="btn-row"><a class="btn btn-primary" href="{L}company-profile/">{E(p["prof_view"])}</a><a class="btn btn-outline" href="{R}assets/docs/{pdf_name(lang)}" download>{icon("download")}<span>{E(t["download_pdf"])}</span></a></div></div>
 </div></section>
 {process}
-{faq}
+{with_bg(faq, "faq")}
 {cta}'''
         body = fix_svg_case(tr_legacy_urls(body))
         title, desc = p['home_title'], p['home_desc']
@@ -1414,7 +1425,7 @@ def build_home(lang):
         body += f'''<div id="after-hero"></div>
 <section class="section"><div class="container">{sec_head(t["nav_services"], I["svc_h2"], "", (f"{L}services/", t["all_services"], dirarrow(lang)))}<ul class="intl-groups">{grp}</ul></div></section>
 <section class="section section--navy taxes-home"><div class="container">{sec_head(t["nav_taxes"], I["tax_h2"], I["details"], None, light=True)}{timeline_block(lang, R)}</div></section>
-<section class="section section--alt"><div class="container narrow-wide">{sec_head(t["ticker_label"], I["news_h2"])}{news_list(lang, 5)}</div></section>
+<section class="section section--alt has-bg" style="--bg-sm:url('{img_url(SECTION_BG["updates"], 900)}');--bg-lg:url('{img_url(SECTION_BG["updates"], 1920)}')"><div class="container narrow-wide">{sec_head(t["ticker_label"], I["news_h2"])}{news_list(lang, 5)}</div></section>
 <section class="section profile-home"><div class="container prof-grid">
   <div class="prof-media reveal">{picture("1758518730384-be3d205838e8", "", "", sizes="(min-width: 900px) 40vw, 100vw", widths=(480, 800, 1200), ratio=.7)}</div>
   <div class="reveal"><p class="eyebrow">{E(t["nav_profile"])}</p><h2>{E(I["prof_h2"])}</h2><p class="lead">{E(I["overview"][0])}</p><a class="btn btn-primary" href="{L}company-profile/">{E(t["nav_profile"])}</a></div>
