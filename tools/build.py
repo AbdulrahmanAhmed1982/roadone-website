@@ -229,9 +229,9 @@ def nav_items(lang, R):
         svc_menu = (f'<div class="mega" id="m-services"><div class="mega-grid">{"".join(svc_cols)}</div>'
                     f'<a class="mega-all" href="{L}services/">{E(t["all_services"])} {dirarrow(lang)}</a></div>')
         tax_items = ''.join(f'<li><a href="{L}taxes/{x["slug"]}/"><strong>{E(x[lang]["name"])}</strong><span>{E(x[lang]["start_txt"])}</span></a></li>' for x in TAXES)
-        tax_menu = (f'<div class="mega mega--sm" id="m-taxes"><ul class="mega-list">{tax_items}'
-                    f'<li><a href="{L}key-dates/"><strong>{E(t["nav_keydates"])}</strong></a></li></ul>'
-                    f'<a class="mega-all" href="{L}taxes/">{E(t["all_taxes"])} {dirarrow(lang)}</a></div>')
+        tax_menu = (f'<div class="mega mega--sm" id="m-taxes"><ul class="mega-list">'
+                    f'<li><a href="{L}taxes/"><strong>{E(t["all_taxes"])}</strong></a></li>{tax_items}'
+                    f'<li><a href="{L}key-dates/"><strong>{E(t["nav_keydates"])}</strong></a></li></ul></div>')
         upd_menu = (f'<div class="mega mega--sm" id="m-updates"><ul class="mega-list">'
                     f'<li><a href="{L}updates/"><strong>{E(t["nav_news"])}</strong></a></li>'
                     f'<li><a href="{L}updates/e-invoicing/"><strong>{E(FEATURES[0][lang]["tag"])}</strong></a></li>'
