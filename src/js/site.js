@@ -39,6 +39,25 @@
 
   // Current nav item
   var nav = $('[data-nav]');
+  // Fit the header menu: some languages have longer labels. Try a tighter menu, then fall back to the menu button.
+  var hdrInner = $('.header-inner');
+  function desktopNav() { return window.innerWidth > 1280 && !doc.classList.contains('nav-collapse'); }
+  function fitNav() {
+    if (!hdrInner) return;
+    doc.classList.remove('nav-tight', 'nav-collapse');
+    if (window.innerWidth <= 1280) return;
+    var out = function (b, r) { return b.width > 0 && (b.left < r.left - 1 || b.right > r.right + 1); };
+    var over = function () {
+      var r = { left: 0, right: doc.clientWidth }, bad = false;  // the header may run past its container, not past the window
+      Array.prototype.forEach.call(hdrInner.children, function (c) { if (out(c.getBoundingClientRect(), r)) bad = true; });
+      if (nav) { var nr = nav.getBoundingClientRect(); $$('.nav-list > li', nav).forEach(function (li) { if (out(li.getBoundingClientRect(), nr)) bad = true; }); }
+      return bad;
+    };
+    if (over()) { doc.classList.add('nav-tight'); if (over()) doc.classList.add('nav-collapse'); }
+  }
+  fitNav();
+  var fitT; window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitNav, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
   if (nav) {
     var cur = nav.getAttribute('data-current');
     if (cur) { var li = nav.querySelector('[data-nav-key="' + cur + '"]'); if (li) { li.classList.add('is-current'); var a = li.querySelector('a'); if (a) a.setAttribute('aria-current', 'page'); } }
@@ -57,7 +76,7 @@
       if (e.key === 'Escape' && li.classList.contains('is-open')) { li.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
     });
     li.addEventListener('focusout', function (e) {
-      if (window.innerWidth > 1280 && !li.contains(e.relatedTarget)) { li.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+      if (desktopNav() && !li.contains(e.relatedTarget)) { li.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
     });
   });
 
@@ -68,12 +87,13 @@
       setHdrH();
       toggle.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
+      doc.classList.toggle('menu-is-open', open);
       document.body.style.overflow = open ? 'hidden' : '';
     };
     toggle.addEventListener('click', function () { setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); } });
     nav.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && !a.classList.contains('dd-link')) setOpen(false); else if (a) setOpen(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 1280) setOpen(false); });
+    window.addEventListener('resize', function () { if (desktopNav()) setOpen(false); });
   }
 
   // Popover panels (accessibility, colours, language)
@@ -400,7 +420,7 @@
       $$('button', filter).forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
       var n = 0;
       cards.forEach(function (c) { var show = !v || c.getAttribute('data-category') === v; c.hidden = !show; if (show) n++; });
-      if (status) status.textContent = (RO.lang === 'ar' ? 'عدد المقالات المعروضة: ' : 'Articles shown: ') + n;
+      if (status) status.textContent = ((RO.i18n && RO.i18n.shown) || 'Articles shown: ') + n;
     });
   }
 

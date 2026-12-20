@@ -1,8 +1,8 @@
-"""Core pages in additional languages (AI-assisted drafts, NOT professionally reviewed).
+"""Hand-written strings for the additional languages (AI-assisted drafts, NOT professionally reviewed).
 
-Every page in these languages shows the `mt_notice` banner from i18n.UI and links to
-the Arabic and English versions as the reference text. Tax and legal detail pages are
-not translated: they link to the reviewed Arabic/English pages instead.
+Since Dec 2026 every page exists in every language: the pages are rendered from the English content and
+translated by tools/translate_html.py. This file is still used for the form messages, the Company Profile PDFs
+and as hand translations of service/group names (they override the machine translation).
 Service titles follow the slugs in content_services.SERVICES.
 """
 

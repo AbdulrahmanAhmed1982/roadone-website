@@ -29,7 +29,7 @@ for p in pages:
     t = s.title.string if s.title else ''
     if not t: errors.append(f'{rel}: no title')
     d = s.find('meta', attrs={'name': 'description'})
-    if not d or len(d['content']) < 50: warns.append(f'{rel}: short/missing description')
+    if not d or len(d['content']) < (20 if rel.parts[0] == 'zh' else 50): warns.append(f'{rel}: short/missing description')
     if len(s.find_all('h1')) != 1: errors.append(f'{rel}: h1 count {len(s.find_all("h1"))}')
     can = s.find('link', rel='canonical')
     if not can: errors.append(f'{rel}: no canonical')
