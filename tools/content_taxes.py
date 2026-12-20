@@ -37,7 +37,7 @@ def src(key, lang):
 # ------------------------------------------------------------------------------ TAXES
 # Ordered by actual start of application (oldest first).
 TAXES = [
-dict(slug='excise-tax', icon='bottle', start='2017-10-01', img='1554224155-8d04cb21cd6c', service='excise-tax',
+dict(slug='excise-tax', icon='bottle', start='2017-10-01', img=None, service='excise-tax',
   sources=['fta_excise', 'fta_excise_sugar', 'mof_sugar'],
   ar=dict(name='الضريبة الانتقائية', short='Excise Tax', start_txt='1 أكتوبر 2017',
     tagline='ضريبة على سلع محددة تضر بالصحة العامة أو البيئة.',

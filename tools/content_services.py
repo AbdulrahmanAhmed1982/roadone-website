@@ -6,13 +6,13 @@ from this file. Wording is original to Road One: no text is taken from other sit
 """
 
 GROUPS = [
-    dict(key='tax', icon='scale', img='1611125832047-1d7ad1e8e48f',
+    dict(key='tax', icon='scale', img=None,
          ar=dict(title='الاستشارات والامتثال الضريبي', desc='من التسجيل إلى الإقرارات والإشعارات: مسارات واضحة لكل ضريبة مطبقة في الدولة.'),
          en=dict(title='Tax Advisory & Compliance', desc='From registration to returns and notices: clear pathways for every tax that applies in the UAE.')),
-    dict(key='acc', icon='ledger', img='1762427354397-854a52e0ded7',
+    dict(key='acc', icon='ledger', img=None,
          ar=dict(title='المحاسبة والتدقيق والتقارير', desc='سجلات منظمة وقوائم مالية موثوقة وتقارير تدعم قراراتك والتزاماتك.'),
          en=dict(title='Accounting, Audit & Reporting', desc='Organised books, reliable financial statements and reports that support your decisions and obligations.')),
-    dict(key='digital', icon='chip', img='1551288049-bebda4e38f71',
+    dict(key='digital', icon='chip', img=None,
          ar=dict(title='التحول الرقمي للعمليات المالية', desc='الاستعداد للفوترة الإلكترونية واختيار الأنظمة وتطوير الإجراءات المالية.'),
          en=dict(title='Digital Finance Transformation', desc='E-invoicing readiness, system selection and better finance processes.')),
 ]
@@ -78,7 +78,7 @@ dict(slug='tax-returns', group='tax', icon='file', legacy=True, num='06', img='1
   en=dict(title='Corporate Tax Returns', summary='Organise the information behind your return and check it against your financial records.',
     problems=['Financial data not ready ahead of the return deadline', 'Tax adjustments to accounting profit not worked out', 'Time pressure in the final weeks before the deadline'],
     outcomes=['A return based on reviewed data', 'Documented key adjustments', 'Timely filing without a last-minute rush'])),
-dict(slug='excise-tax', group='tax', icon='bottle', legacy=False, num='07', img='1554224155-8d04cb21cd6c', tax='excise-tax',
+dict(slug='excise-tax', group='tax', icon='bottle', legacy=False, num='07', img=None, tax='excise-tax',
   ar=dict(title='استشارات الضريبة الانتقائية', summary='دعم المستوردين والمنتجين وأصحاب المستودعات في التسجيل والإقرارات الشهرية وتصنيف المنتجات.',
     headline='تحكّم في التزامات الضريبة الانتقائية شهراً بشهر',
     lead='الضريبة الانتقائية تُدار بإيقاع شهري وتتطلب دقة في تصنيف السلع وحساب الأسعار وتتبع المخزون. نساعدك على فهم ما ينطبق على منتجاتك، وتنظيم الإقرارات والسجلات، ومواكبة التغييرات مثل النموذج الحجمي المتدرج للمشروبات المحلاة.',
@@ -138,7 +138,7 @@ dict(slug='accounting-bookkeeping', group='acc', icon='ledger', legacy=False, nu
     deliverables=['Recording and classifying entries on a chart of accounts suited to your business', 'Bank, receivables and payables reconciliations', 'Concise monthly or quarterly management reports', 'Data prepared for VAT and Corporate Tax returns', 'Supporting documents organised for easier review later'],
     benefits=[('Numbers you can rely on', 'Up-to-date, reconciled records.'), ('Easier compliance', 'Data ready for every return deadline.'), ('More time to lead', 'Focus on growth, not detail.')],
     cta='Request an accounting proposal')),
-dict(slug='audit', group='acc', icon='shield', legacy=False, num='12', img='1611125832047-1d7ad1e8e48f',
+dict(slug='audit', group='acc', icon='shield', legacy=False, num='12', img=None,
   ar=dict(title='تدقيق الحسابات', summary='فحص مستقل ومنهجي لسجلاتك وقوائمك المالية يعزز الثقة لدى الشركاء والجهات المعنية.',
     headline='ثقة تستند إلى فحص منهجي',
     lead='يمنح التدقيق الإدارة والشركاء والجهات المعنية ثقة أكبر في المعلومات المالية. نخطط للمهمة وفق طبيعة نشاطك، ونفحص السجلات والضوابط، ونعرض النتائج والملاحظات بوضوح.',

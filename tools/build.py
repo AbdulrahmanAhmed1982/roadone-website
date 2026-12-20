@@ -64,6 +64,13 @@ def img_url(pid, w, h=None):
     return u + (f'&h={h}' if h else '')
 
 
+def photo_or_icon(pid, ic, cls='', **kw):
+    """A photo, or (owner, 20 Dec 2026: no off-topic photos such as calculators) a plain navy panel with the topic icon."""
+    if pid:
+        return picture(pid, '', cls, **kw)
+    return f'<div class="{cls} img-ph" aria-hidden="true">{icon(ic or "file")}</div>'
+
+
 def picture(pid, alt, cls='', sizes='100vw', eager=False, widths=(480, 768, 1200, 1800), ratio=None):
     srcset = ', '.join(f'{img_url(pid, w, int(w * ratio) if ratio else None)} {w}w' for w in widths)
     mid = widths[len(widths) // 2]
@@ -788,7 +795,7 @@ def kd_tax_name(kd, lang):
 
 SECTION_BG = {  # owner request (20 Dec 2026): photo backgrounds behind the About, Updates and FAQ sections of the home page
     'approach': '1758518731706-be5d5230e5a5', 'updates': '1585829365295-ab7cd400c167', 'faq': '1665789318391-6057c533005e',
-    'library': '1611125832047-1d7ad1e8e48f', 'library_hero': '1767972463877-b64ba4283cd0'}
+    'library_hero': '1767972463877-b64ba4283cd0'}
 
 # owner request (20 Dec 2026): every inner page header carries a clearly visible photo (about, updates, FAQ, library ...)
 PAGE_HERO_IMG = {
@@ -847,7 +854,7 @@ def services_groups(lang, R, h='h3', with_imgs=True):
     for g in GROUPS:
         items = [s for s in SERVICES if s['group'] == g['key']]
         cards = ''.join(service_card(lang, R, s, 'h3' if h == 'h2' else 'h4') for s in items)
-        img = f'<div class="sg-img">{picture(g["img"], "", "", sizes="(min-width: 1000px) 30vw, 100vw", widths=(480, 800, 1200), ratio=.62)}</div>' if with_imgs else ''
+        img = f'<div class="sg-img">{photo_or_icon(g["img"], g["icon"], "", sizes="(min-width: 1000px) 30vw, 100vw", widths=(480, 800, 1200), ratio=.62)}</div>' if with_imgs else ''
         out.append(f'''<div class="svc-group" id="g-{g["key"]}">
   <div class="sg-head reveal">{img}<div class="sg-txt"><p class="sg-count">{icon(g["icon"])}<span>{E(P(lang)["svc_count"].replace("{n}", str(len(items))))}</span></p>
     <{h}>{E(g[lang]["title"])}</{h}><p>{E(g[lang]["desc"])}</p></div></div>
@@ -915,7 +922,7 @@ def build_new_service(lang, s):
     d, p, t = s[lang], P(lang), T(lang)
     g = next(x for x in GROUPS if x['key'] == s['group'])
     crumbs = [(t['home'], ''), (p['svch_h1'], 'services/'), (d['title'], path)]
-    body = page_hero(lang, R, crumbs, d['title'], d['summary'], kicker=g[lang]['title'], img=s['img'])
+    body = page_hero(lang, R, crumbs, d['title'], d['summary'], kicker=g[lang]['title'], ic=s['icon'], img=s['img'])
     probs = ''.join(f'<li>{icon("flag")}<span>{E(x)}</span></li>' for x in d['problems'])
     deliv = ''.join(f'<li>{icon("check")}<span>{E(x)}</span></li>' for x in d['deliverables'])
     bens = ''.join(f'<li class="reveal"><h3>{E(a)}</h3><p>{E(b)}</p></li>' for a, b in d['benefits'])
@@ -959,7 +966,7 @@ def build_taxes_hub(lang):
     p, t = P(lang), T(lang)
     crumbs = [(t['home'], ''), (p['taxh_h1'], path)]
     body = page_hero(lang, R, crumbs, p['taxh_h1'], p['taxh_lead'], kicker=t['tagline'], img='1661630802951-9bf877543041')
-    cards = ''.join(f'''<li class="tax-card reveal"><a href="{L}taxes/{x["slug"]}/">{picture(x["img"], "", "tax-img", sizes="(min-width: 900px) 25vw, 100vw", widths=(400, 700, 1000), ratio=.6)}
+    cards = ''.join(f'''<li class="tax-card reveal"><a href="{L}taxes/{x["slug"]}/">{photo_or_icon(x["img"], x["icon"], "tax-img", sizes="(min-width: 900px) 25vw, 100vw", widths=(400, 700, 1000), ratio=.6)}
   <div class="tax-body"><p class="tax-start">{icon("calendar", "icon icon-sm")}<span>{E(x[lang]["start_txt"])}</span></p><h2 class="h3">{E(x[lang]["name"])}</h2><p>{E(x[lang]["tagline"])}</p>
   <span class="svc-more">{E(t["learn_more"])} {dirarrow(lang)}</span></div></a></li>''' for x in TAXES)
     body += f'''<section class="section"><div class="container">
@@ -979,7 +986,7 @@ def build_tax(lang, x, i):
     L = R + lang + '/'
     d, p, t = x[lang], P(lang), T(lang)
     crumbs = [(t['home'], ''), (p['taxh_h1'], 'taxes/'), (d['name'], path)]
-    body = page_hero(lang, R, crumbs, d['name'], d['tagline'], kicker=f'{p["tp_applies"]}: {d["start_txt"]}', img=x['img'])
+    body = page_hero(lang, R, crumbs, d['name'], d['tagline'], kicker=f'{p["tp_applies"]}: {d["start_txt"]}', ic=x['icon'], img=x['img'])
     toc, secs = [], []
     for j, (h, paras) in enumerate(d['sections']):
         sid = f's{j + 1}'
@@ -1080,8 +1087,8 @@ def build_library(lang):
                          f'<p>{E(it["d"][lang])}</p><a class="src-link" href="{lib_link(it["src"], lang)}" {ext}>{icon("file")}<span>{E(U["open"])}</span>{extra}</a></li>')
         secs.append(f'<section class="lib-group" id="lib-{g["key"]}" aria-labelledby="lib-{g["key"]}-h"><div class="lib-head"><span class="lib-ic">{icon(g["icon"])}</span>'
                     f'<h2 id="lib-{g["key"]}-h">{E(g["name"][lang])}</h2></div><ul class="lib-list">{"".join(cards)}</ul></section>')
-    lbg = SECTION_BG['library']
-    body += f'''<section class="section has-bg lib-page" style="--bg-sm:url('{img_url(lbg, 900)}');--bg-lg:url('{img_url(lbg, 1920)}')"><div class="container">
+    # owner (20 Dec 2026): no photo behind the library list (a calculator photo was off-topic); plain, professional surface
+    body += f'''<section class="section section--alt lib-page"><div class="container">
   <nav class="lib-toc" aria-label="{E(U["contents"])}"><ul>{toc}</ul></nav>
   {"".join(secs)}
   <div class="lib-all reveal"><div><h2>{E(U["all_h"])}</h2><p>{E(U["all_p"])}</p></div><a class="btn btn-primary" href="{fta_all(lang)}" {ext}>{E(U["all_btn"])}</a></div>
@@ -1179,7 +1186,7 @@ def build_packages(lang):
     L = R + lang + '/'
     t, u = T(lang), PKG_UI[lang]
     crumbs = [(t['home'], ''), (t['nav_services'], 'services/'), (u['h1'], path)]
-    body = page_hero(lang, R, crumbs, u['h1'], u['lead'], kicker=u['kicker'], img='1554224155-8d04cb21cd6c')
+    body = page_hero(lang, R, crumbs, u['h1'], u['lead'], kicker=u['kicker'], ic='tag')
     rows = []
     for pk in PACKAGES:
         for n, price, per, tm in all_plans(pk, lang):
@@ -1247,7 +1254,7 @@ def feature_cards(lang, R, n=None):
     for i, f in enumerate(FEATURES[:n] if n else FEATURES):
         d = f[lang]
         cls = 'ft-card ft-card--lead' if f.get('priority') else 'ft-card'
-        out.append(f'''<li class="{cls} reveal"><a href="{L}{f["href"]}">{picture(f["img"], "", "ft-img", sizes="(min-width: 900px) 50vw, 100vw", widths=(480, 800, 1200), ratio=.56 if f.get("priority") else .6)}
+        out.append(f'''<li class="{cls} reveal"><a href="{L}{f["href"]}">{photo_or_icon(f["img"], f.get("icon"), "ft-img", sizes="(min-width: 900px) 50vw, 100vw", widths=(480, 800, 1200), ratio=.56 if f.get("priority") else .6)}
   <div class="ft-body">{f'<p class="ft-flag">{icon("spark", "icon icon-sm")}<span>{E(P(lang)["upd_featured"])}</span></p>' if f.get("priority") else ''}<p class="article-cat">{E(d["tag"])}</p><h3>{E(d["title"])}</h3><p>{E(d["text"])}</p>
   <span class="svc-more">{E(t["read_more"])} {dirarrow(lang)}</span></div></a></li>''')
     return f'<ul class="ft-grid">{"".join(out)}</ul>'
