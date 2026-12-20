@@ -725,6 +725,29 @@ SECTION_BG = {  # owner request (20 Dec 2026): photo backgrounds behind the Abou
     'approach': '1758518731706-be5d5230e5a5', 'updates': '1758691737568-a1572060ce5a', 'faq': '1554224155-8d04cb21cd6c',
     'library': '1611125832047-1d7ad1e8e48f', 'library_hero': '1758518730151-cf64fddb4f0a'}
 
+# owner request (20 Dec 2026): every inner page header carries a clearly visible photo (about, updates, FAQ, library ...)
+PAGE_HERO_IMG = {
+    'about/': '1758518731706-be5d5230e5a5', 'faq/': '1554224155-8d04cb21cd6c', 'updates/': '1785140629208-a069992af83b',
+    'key-dates/': '1611125832047-1d7ad1e8e48f', 'contact/': '1758518730384-be3d205838e8', 'book-consultation/': '1758518730151-cf64fddb4f0a',
+    'industries/': '1661630802951-9bf877543041', 'insights/': '1762427354397-854a52e0ded7', 'privacy/': '1611095790444-1dfa35e37b52',
+    'terms/': '1611095790444-1dfa35e37b52'}
+PAGE_HERO_DEFAULT = '1758691737568-a1572060ce5a'
+
+
+def page_hero_img(rel):
+    if rel in PAGE_HERO_IMG:
+        return PAGE_HERO_IMG[rel]
+    top = rel.split('/')[0] + '/'
+    return PAGE_HERO_IMG.get(top, PAGE_HERO_DEFAULT)
+
+
+def legacy_hero_photo(body, rel):
+    """Turn a legacy plain page header into the photo header used by generated pages."""
+    if '<section class="page-hero">' not in body:
+        return body
+    media = f'<div class="ph-media" aria-hidden="true">{picture(page_hero_img(rel), "", "ph-img", widths=(640, 1024, 1600, 2000))}</div>'
+    return body.replace('<section class="page-hero">', f'<section class="page-hero page-hero--img">{media}', 1)
+
 
 def with_bg(section_html, key):
     """Give a section a soft photo background (decorative, under a paper-coloured veil so text keeps its contrast)."""
@@ -941,7 +964,7 @@ def build_keydates(lang):
     L = R + lang + '/'
     p, t = P(lang), T(lang)
     crumbs = [(t['home'], ''), (p['kd_h1'], path)]
-    body = page_hero(lang, R, crumbs, p['kd_h1'], p['kd_page_lead'], kicker=t['nav_taxes'], ic='calendar')
+    body = page_hero(lang, R, crumbs, p['kd_h1'], p['kd_page_lead'], kicker=t['nav_taxes'], img=PAGE_HERO_IMG['key-dates/'])
     taxes = []
     for k in KEY_DATES:
         n = kd_tax_name(k, lang)
@@ -1179,7 +1202,7 @@ def build_updates(lang):
     L = R + lang + '/'
     p, t = P(lang), T(lang)
     crumbs = [(t['home'], ''), (p['upd_h1'], path)]
-    body = page_hero(lang, R, crumbs, p['upd_h1'], p['upd_page_lead'], kicker=p['upd_eyebrow'], ic='news')
+    body = page_hero(lang, R, crumbs, p['upd_h1'], p['upd_page_lead'], kicker=p['upd_eyebrow'], img=PAGE_HERO_IMG['updates/'])
     ins = rebase(legacy_section(lang, 'insights'), R)
     body += f'''<section class="section"><div class="container"><div class="section-head"><div><h2>{E(p["upd_topics_h"])}</h2></div></div>{feature_cards(lang, R)}</div></section>
 <section class="section section--alt"><div class="container narrow-wide"><div class="section-head"><div><h2>{E(p["upd_news_h"])}</h2><p class="lead">{E(p["news_lead"])}</p></div></div>
@@ -1330,8 +1353,10 @@ def hero(lang, R):
         b1 = (f'{L}book-consultation/', t['cta_book'])
         b2 = (f'{L}services/', {'ar': 'استكشف خدماتنا', 'en': 'Explore our services'}[lang])
         strip = [li.get_text(' ', strip=True) for li in s.select('.value-strip li')]
-        card = f'''<aside class="hero-card" aria-labelledby="hc-h"><p class="hc-h" id="hc-h">{icon("calendar")}<span>{E(p["hero_card"])}</span></p>
-      {keydates_cards(lang, R, 3)}
+        KR = {'ar': ('يوم|ساعة|دقيقة|ثانية', 'الموعد السابق', 'الموعد التالي', 'إيقاف التبديل التلقائي', 'تشغيل التبديل التلقائي', 'الموعد {i} من {n}'),
+              'en': ('days|hrs|min|sec', 'Previous deadline', 'Next deadline', 'Pause auto-rotation', 'Play auto-rotation', 'Deadline {i} of {n}')}[lang]
+        card = f'''<aside class="hero-card" aria-labelledby="hc-h" data-kd-rotator data-kd-units="{E(KR[0])}" data-kd-prev="{E(KR[1])}" data-kd-next="{E(KR[2])}" data-kd-pause="{E(KR[3])}" data-kd-play="{E(KR[4])}" data-kd-of="{E(KR[5])}"><p class="hc-h" id="hc-h">{icon("calendar")}<span>{E(p["hero_card"])}</span></p>
+      {keydates_cards(lang, R, 6)}
       <p class="hc-note">{E(p["hero_card_note"])}</p><a class="link-arrow link-arrow--light" href="{L}key-dates/">{E(p["hero_card_all"])} {dirarrow(lang)}</a></aside>'''
     else:
         I = INTL[lang]
@@ -1470,7 +1495,7 @@ def build_intl_contact(lang):
     I, t = INTL[lang], T(lang)
     f = I['f']
     crumbs = [(t['home'], ''), (I['ct_h1'], path)]
-    body = page_hero(lang, R, crumbs, I['ct_h1'], I['ct_lead'], kicker=t['tagline'], ic='mail')
+    body = page_hero(lang, R, crumbs, I['ct_h1'], I['ct_lead'], kicker=t['tagline'], img=PAGE_HERO_IMG['contact/'])
     opts = f'<option value="">{E(f["choose"])}</option>' + ''.join(
         f'<optgroup label="{E(I["groups"][gi][0])}">' + ''.join(f'<option value="{E(I["services"][SLUGS.index(s["slug"])])}">{E(I["services"][SLUGS.index(s["slug"])])}</option>' for s in SERVICES if s['group'] == g['key']) + '</optgroup>'
         for gi, g in enumerate(GROUPS)) + f'<option value="{E(f["other"])}">{E(f["other"])}</option>'
@@ -1502,7 +1527,7 @@ def build_intl_contact(lang):
 def build_legacy(lang, rel):
     path = rel
     meta = json.loads((LEG / lang / (rel.strip('/') or '_home') / 'meta.json').read_text())
-    body = fix_forms(fix_svg_case(tr_legacy_urls(legacy_soup(lang, rel).decode())), lang)
+    body = legacy_hero_photo(fix_forms(fix_svg_case(tr_legacy_urls(legacy_soup(lang, rel).decode())), lang), rel)
     ld = json.loads(tr_legacy_urls(json.dumps(meta['ld'], ensure_ascii=False)))
     nav = {'about/': 'about', 'contact/': 'contact', 'faq/': 'updates', 'insights/': 'updates', 'industries/': 'about', 'book-consultation/': 'contact'}.get(rel, 'updates' if rel.startswith('insights/') else '')
     write_page(lang, path, layout(lang, path, meta['title'], meta['description'], body, nav_key=nav, og_type=meta.get('og_type', 'website'), ld=ld))

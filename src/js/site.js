@@ -287,6 +287,76 @@
       } else go();
     }
   });
+  // Home hero: deadlines rotate one at a time with a spinning ring and a live countdown (owner request, Dec 2026).
+  // Plays for every visitor like the ticker; the site's own "Reduce motion" switch shows the plain list of three instead.
+  $$('[data-kd-rotator]').forEach(function (box) {
+    var list = $('[data-kd-list]', box); if (!list) return;
+    var cards = $$('.kd-card:not([hidden])', list);
+    if (doc.classList.contains('a11y-motion') || !cards.length) { cards.forEach(function (c, i) { if (i >= 3) c.hidden = true; }); return; }
+    var units = (box.getAttribute('data-kd-units') || 'd|h|m|s').split('|');
+    box.classList.add('kd-rot');
+    var cur = 0, timer = null, userPaused = false, hover = false, DUR = 5500;
+    cards.forEach(function (c, i) {
+      var iso = c.getAttribute('data-kd-date').split('-');
+      // deadline = end of that day, UAE time (UTC+4)
+      c._end = Date.UTC(+iso[0], +iso[1] - 1, +iso[2], 23 - 4, 59, 59);
+      var clk = document.createElement('div'); clk.className = 'kd-clock'; clk.setAttribute('aria-hidden', 'true');
+      clk.innerHTML = units.map(function (u) { return '<span><b>0</b><small>' + u + '</small></span>'; }).join('');
+      var host = $('.kd-bar', c); host.parentNode.insertBefore(clk, host);
+      c._clk = $$('b', clk);
+      c.setAttribute('aria-roledescription', 'slide');
+      c.setAttribute('aria-label', (box.getAttribute('data-kd-of') || '{i}/{n}').replace('{i}', i + 1).replace('{n}', cards.length));
+    });
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    function tick() {
+      var c = cards[cur], s = Math.max(0, Math.floor((c._end - Date.now()) / 1000));
+      var v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+      c._clk.forEach(function (b, i) { var t = i ? pad(v[i]) : '' + v[i]; if (b.textContent !== t) { b.textContent = t; b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip'); } });
+    }
+    var ctrl = document.createElement('div'); ctrl.className = 'kd-ctrl';
+    var mk = function (cls, label, html) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label); b.innerHTML = html; return b; };
+    var prev = mk('kd-nav kd-prev', box.getAttribute('data-kd-prev') || 'Previous', '<span aria-hidden="true">‹</span>');
+    var next = mk('kd-nav kd-next', box.getAttribute('data-kd-next') || 'Next', '<span aria-hidden="true">›</span>');
+    var pp = mk('kd-nav kd-pp', box.getAttribute('data-kd-pause') || 'Pause', '<span aria-hidden="true" class="kd-pp-i"></span>');
+    var dots = document.createElement('div'); dots.className = 'kd-dots';
+    var dbs = cards.map(function (c, i) { var d = mk('kd-dot', c.getAttribute('aria-label'), ''); d.addEventListener('click', function () { show(i, true); }); dots.appendChild(d); return d; });
+    var bar = document.createElement('span'); bar.className = 'kd-timer'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>';
+    ctrl.appendChild(prev); ctrl.appendChild(dots); ctrl.appendChild(next); ctrl.appendChild(pp);
+    list.parentNode.insertBefore(bar, list.nextSibling); list.parentNode.insertBefore(ctrl, bar.nextSibling);
+    if (cards.length < 2) { ctrl.hidden = true; bar.hidden = true; }
+    function show(i, byUser) {
+      var old = cur; cur = (i + cards.length) % cards.length;
+      cards.forEach(function (c, k) {
+        var on = k === cur; c.classList.toggle('is-on', on); c.classList.toggle('is-out', k === old && !on);
+        c.setAttribute('aria-hidden', on ? 'false' : 'true'); if ('inert' in c) c.inert = !on;
+      });
+      dbs.forEach(function (d, k) { d.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+      list.setAttribute('aria-live', byUser ? 'polite' : 'off');
+      tick(); restart();
+    }
+    function running() { return !userPaused && !hover && cards.length > 1; }
+    function restart() {
+      clearTimeout(timer); bar.classList.remove('run'); void bar.offsetWidth;
+      if (running()) { bar.style.setProperty('--kd-dur', DUR + 'ms'); bar.classList.add('run'); timer = setTimeout(function () { show(cur + 1); }, DUR); }
+    }
+    prev.addEventListener('click', function () { show(cur - 1, true); });
+    next.addEventListener('click', function () { show(cur + 1, true); });
+    pp.addEventListener('click', function () {
+      userPaused = !userPaused; box.classList.toggle('kd-paused', userPaused);
+      pp.setAttribute('aria-label', box.getAttribute(userPaused ? 'data-kd-play' : 'data-kd-pause') || ''); restart();
+    });
+    box.addEventListener('mouseenter', function () { hover = true; restart(); });
+    box.addEventListener('mouseleave', function () { hover = false; restart(); });
+    box.addEventListener('focusin', function () { hover = true; restart(); });
+    box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) { hover = false; restart(); } });
+    var sx = null;
+    list.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    list.addEventListener('touchend', function (e) {
+      if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) < 40) return;
+      var fwd = doc.dir === 'rtl' ? dx > 0 : dx < 0; show(cur + (fwd ? 1 : -1), true);
+    });
+    show(0); setInterval(tick, 1000);
+  });
   $$('.kd-table [data-kd-left]').forEach(function (el) {
     var n = daysTo(el.getAttribute('data-kd-date')); el.textContent = n < 0 ? (I.past || '') : (n === 0 ? I.today : (I.days || '{n}').replace('{n}', n));
   });
