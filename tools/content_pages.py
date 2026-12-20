@@ -197,7 +197,7 @@ FEATURES = [
     dict(key='vat2026', href='taxes/vat/', img='1785140629208-a069992af83b',
          ar=dict(tag='القيمة المضافة', title='تعديلات ضريبة القيمة المضافة النافذة منذ 1 يناير 2026', text='إلغاء الفوترة الذاتية في الاحتساب العكسي، ومدة خمس سنوات لطلبات استرداد الرصيد الفائض، والتحقق من الموردين.', date='2025-12-03'),
          en=dict(tag='VAT', title='VAT amendments in force since 1 January 2026', text='No self-invoicing under reverse charge, a five-year window for excess-refund claims, and supplier verification duties.', date='2025-12-03')),
-    dict(key='excise2026', href='taxes/excise-tax/', img='1554224155-8d04cb21cd6c',
+    dict(key='excise2026', href='taxes/excise-tax/', img=None, icon='bottle',
          ar=dict(tag='الضريبة الانتقائية', title='النموذج الحجمي المتدرج للمشروبات المحلاة', text='منذ 1 يناير 2026 يُحتسب المبلغ حسب نسبة السكر لكل 100 مل بدلاً من نسبة ثابتة من السعر.', date='2026-01-01'),
          en=dict(tag='Excise Tax', title='The tiered volumetric model for sweetened drinks', text='Since 1 January 2026 the amount depends on sugar content per 100 ml instead of a fixed percentage of price.', date='2026-01-01')),
 ]

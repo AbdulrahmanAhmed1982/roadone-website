@@ -1789,3 +1789,11 @@ html:not(.a11y-motion).js .kd-rot .kd-card h3 { font-size: 1.0625rem; }
 html:not(.a11y-motion) .page-hero--img .ph-img { animation: phDrift 22s ease-in-out infinite alternate; transform-origin: 60% 40%; }
 @keyframes phDrift { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.16) translate3d(-2.5%, -2%, 0); } }
 @media (forced-colors: active) { .page-hero--img .ph-media { display: none; } }
+
+/* Plain panel used where an off-topic photo was removed (owner, 20 Dec 2026): navy surface with the topic icon. */
+.img-ph { display: grid; place-items: center; width: 100%; height: 100%; min-height: 160px; background:
+  radial-gradient(120% 90% at 85% 10%, rgb(197 164 102 / .22), transparent 55%), linear-gradient(135deg, var(--navy, #102C54), #0A1F3D); color: var(--gold, #C5A466); }
+.img-ph .icon { width: clamp(44px, 6vw, 72px); height: clamp(44px, 6vw, 72px); stroke-width: 1.4; }
+.tax-img.img-ph { aspect-ratio: 5 / 3; min-height: 0; }
+.ft-img.img-ph { aspect-ratio: 16 / 9; min-height: 0; }
+.sg-img .img-ph { aspect-ratio: 16 / 9; }
