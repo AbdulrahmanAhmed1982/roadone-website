@@ -147,6 +147,16 @@ def _tr_fragment(inner, lang):
     if v is None:
         return None
     v = re.sub(r'<([a-zA-Z][a-zA-Z0-9-]*) i="(\d+)"(/?)>', lambda m: f'<{m.group(1)}{held[int(m.group(2))]}{m.group(3)}>' if int(m.group(2)) < len(held) else f'<{m.group(1)}>', v)
+    # <bdi> holds identifiers (Instagram handle, phone, email): never translated, so restore it verbatim
+    # (machine translation once turned @roadone.tax into "@roadone.taxe").
+    orig = re.findall(r'(<bdi\b[^>]*>)(.*?)</bdi>', inner, re.S)
+    if orig:
+        it = iter(orig)
+
+        def keep(m):
+            o = next(it, None)
+            return m.group(0) if o is None else o[0] + o[1] + '</bdi>'
+        v = re.sub(r'<bdi\b[^>]*>.*?</bdi>', keep, v, flags=re.S)
     return lead + v + trail
 
 
@@ -176,7 +186,7 @@ def _walk_el(el, lang):
                 if t is not None:
                     child.replace_with(BeautifulSoup(t, 'html.parser'))
             continue
-        if not isinstance(child, Tag) or child.name in SKIP or child.get('translate') == 'no' or child.has_attr('lang') or child.has_attr('data-no-tr'):
+        if not isinstance(child, Tag) or child.name in SKIP or child.name == 'bdi' or child.get('translate') == 'no' or child.has_attr('lang') or child.has_attr('data-no-tr'):
             continue
         if _is_unit(child):
             inner = child.decode_contents()
