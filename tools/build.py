@@ -30,9 +30,9 @@ from content_packages import PACKAGES, PKG_UI, PER, price_txt, all_plans, plan_h
 # ----------------------------------------------------------------------------- config
 SITE_URL = 'https://abdulrahmanahmed1982.github.io/roadone-website'  # change when roadone.ae goes live
 LEGACY_URL = 'https://roadone.ae'
-WHATSAPP = '971555551818'
-PHONE = '+971 55 555 1818'
-PHONE_HREF = '+971555551818'
+WHATSAPP = '971504059633'
+PHONE = '+971 50 405 9633'
+PHONE_HREF = '+971504059633'
 EMAIL = 'info@roadone.ae'
 INSTAGRAM = 'https://www.instagram.com/roadone.tax/'
 INSTAGRAM_HANDLE = '@roadone.tax'
