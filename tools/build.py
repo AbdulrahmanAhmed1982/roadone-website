@@ -722,13 +722,13 @@ def kd_tax_name(kd, lang):
 
 
 SECTION_BG = {  # owner request (20 Dec 2026): photo backgrounds behind the About, Updates and FAQ sections of the home page
-    'approach': '1758518731706-be5d5230e5a5', 'updates': '1758691737568-a1572060ce5a', 'faq': '1554224155-8d04cb21cd6c',
-    'library': '1611125832047-1d7ad1e8e48f', 'library_hero': '1758518730151-cf64fddb4f0a'}
+    'approach': '1758518731706-be5d5230e5a5', 'updates': '1585829365295-ab7cd400c167', 'faq': '1665789318391-6057c533005e',
+    'library': '1611125832047-1d7ad1e8e48f', 'library_hero': '1767972463877-b64ba4283cd0'}
 
 # owner request (20 Dec 2026): every inner page header carries a clearly visible photo (about, updates, FAQ, library ...)
 PAGE_HERO_IMG = {
-    'about/': '1758518731706-be5d5230e5a5', 'faq/': '1554224155-8d04cb21cd6c', 'updates/': '1785140629208-a069992af83b',
-    'key-dates/': '1611125832047-1d7ad1e8e48f', 'contact/': '1758518730384-be3d205838e8', 'book-consultation/': '1758518730151-cf64fddb4f0a',
+    'about/': '1638198962699-d2bd67f81ba5', 'faq/': '1665789318391-6057c533005e', 'updates/': '1585829365295-ab7cd400c167',
+    'key-dates/': '1435527173128-983b87201f4d', 'contact/': '1758518730384-be3d205838e8', 'book-consultation/': '1758518730151-cf64fddb4f0a',
     'industries/': '1661630802951-9bf877543041', 'insights/': '1762427354397-854a52e0ded7', 'privacy/': '1611095790444-1dfa35e37b52',
     'terms/': '1611095790444-1dfa35e37b52'}
 PAGE_HERO_DEFAULT = '1758691737568-a1572060ce5a'

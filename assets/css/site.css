@@ -1737,6 +1737,7 @@ html:not(.a11y-motion).js .kd-rot .kd-card h3 { font-size: 1.0625rem; }
 .kd-ctrl { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
 .kd-nav { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgb(220 199 154 / .45); background: rgb(255 255 255 / .06); color: var(--gold-300); font-size: 1.25rem; line-height: 1; cursor: pointer; transition: background .2s, transform .2s; }
 .kd-nav:hover { background: rgb(220 199 154 / .2); transform: scale(1.08); }
+.kd-nav > span { display: inline-block; }
 [dir="rtl"] .kd-nav > span { transform: scaleX(-1); }
 .kd-pp { margin-inline-start: auto; }
 .kd-pp-i { width: 10px; height: 12px; border-inline: 3px solid currentColor; box-sizing: border-box; }
