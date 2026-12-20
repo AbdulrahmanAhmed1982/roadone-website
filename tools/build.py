@@ -723,7 +723,7 @@ def kd_tax_name(kd, lang):
 
 SECTION_BG = {  # owner request (20 Dec 2026): photo backgrounds behind the About, Updates and FAQ sections of the home page
     'approach': '1758518731706-be5d5230e5a5', 'updates': '1758691737568-a1572060ce5a', 'faq': '1554224155-8d04cb21cd6c',
-    'library': '1772588627373-729b0f47e5bb', 'library_hero': '1758518730151-cf64fddb4f0a'}
+    'library': '1611125832047-1d7ad1e8e48f', 'library_hero': '1758518730151-cf64fddb4f0a'}
 
 
 def with_bg(section_html, key):
